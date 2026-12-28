@@ -11,4 +11,4 @@ run_worker_first = ["/api/*", "/admin", "/admin/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "mextension-emails"
-database_id = "local"
+database_id = "94e218ff-6305-4e15-8aed-e182ea503043"
