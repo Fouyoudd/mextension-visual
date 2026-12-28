@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
-const SITE='https://mextension.shop';
+const SITE=process.env.SITE||'https://mextension.shop';   // a test copy can use its own address
 const EMAIL='clydebusinessnarido@gmail.com';   // shown publicly in "Want this on your site?"
 
 const src=n=>fs.readFileSync(new URL('src/'+n,import.meta.url),'utf8');
