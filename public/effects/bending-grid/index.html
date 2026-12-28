@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bending grid: free animated background in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A flat grid that bulges around your pointer like stretched rubber. Tap to send a shock wave through it. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/bending-grid/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Bending grid: free animated background in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A flat grid that bulges around your pointer like stretched rubber. Tap to send a shock wave through it. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/bending-grid/"><meta property="og:image" content="https://mextension.shop/shots/bending-grid.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Bending grid animated background","description":"A flat grid that bulges around your pointer like stretched rubber. Tap to send a shock wave through it.","url":"https://mextension.shop/effects/bending-grid/","image":"https://mextension.shop/shots/bending-grid.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="bending-grid">
+ <header><a href="../../">Mextension</a><nav><a href="../../#bending-grid" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Bending grid</h1><p class="soft"><b class="lv">Advanced</b> A flat grid that bulges around your pointer like stretched rubber. Tap to send a shock wave through it.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/bending-grid.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;bending-grid&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.bending-grid {
+  --glow: #ff9478;      /* line color near the pointer */
+  --line: #2a37c8;      /* line color everywhere else */
+  --cell: 36;         /* square size in pixels */
+  --speed: 1;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: #000;
+  touch-action: pan-y;
+}
+.bending-grid canvas { position: absolute; inset: 0; width: 100%; height: 100%; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.bending-grid').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const glow = css.getPropertyValue('--glow'), line = css.getPropertyValue('--line');
+  const cell = +css.getPropertyValue('--cell'), speed = +css.getPropertyValue('--speed');
+  const canvas = box.appendChild(document.createElement('canvas'));
+  const ctx = canvas.getContext('2d');
+  const REACH = 170, PUSH = 62;
+  let w, h, cols, rows, points, running = false, last = 0;
+  const mouse = { x: 0, y: 0, on: 0, want: 0 };
+
+  function build() {
+    const dpr = Math.min(2, devicePixelRatio);
+    w = box.clientWidth;
+    h = box.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / cell) + 3;
+    rows = Math.ceil(h / cell) + 3;
+    points = [];
+    for (let r = 0; r &lt; rows; r++) for (let c = 0; c &lt; cols; c++) {
+      const hx = (c - 1) * cell, hy = (r - 1) * cell;
+      points.push({ hx, hy, x: hx, y: hy, vx: 0, vy: 0 });
+    }
+    wake();
+  }
+
+  // Every crossing is tied to its home by a spring and pushed away by the pointer
+  function move(dt) {
+    let energy = 0;
+    mouse.on += (mouse.want - mouse.on) * Math.min(1, dt * 8);
+    for (const p of points) {
+      const dx = p.hx - mouse.x, dy = p.hy - mouse.y, d = Math.hypot(dx, dy) || 1;
+      const push = d &lt; REACH ? (1 - d / REACH) ** 1.5 * PUSH * mouse.on * Math.min(1, d / 20) : 0;
+      const tx = p.hx + dx / d * push, ty = p.hy + dy / d * push;
+      p.vx += ((tx - p.x) * 190 - p.vx * 9) * dt;
+      p.vy += ((ty - p.y) * 190 - p.vy * 9) * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      energy += Math.abs(p.vx) + Math.abs(p.vy);
+    }
+    return energy / points.length;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const light = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 60 + 200 * mouse.on);
+    light.addColorStop(0, mouse.on &gt; .02 ? glow : line);
+    light.addColorStop(1, line);
+    ctx.strokeStyle = light;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    const thread = (count, at) =&gt; {   // one smooth line through a row or column
+      ctx.moveTo(at(0).x, at(0).y);
+      for (let n = 1; n &lt; count - 1; n++) {
+        const a = at(n), b = at(n + 1);
+        ctx.quadraticCurveTo(a.x, a.y, (a.x + b.x) / 2, (a.y + b.y) / 2);
+      }
+    };
+    for (let r = 0; r &lt; rows; r++) thread(cols, n =&gt; points[r * cols + n]);
+    for (let c = 0; c &lt; cols; c++) thread(rows, n =&gt; points[n * cols + c]);
+    ctx.stroke();
+  }
+
+  function frame(now) {
+    const dt = Math.min(.032, (now - last) / 1000) * speed;
+    last = now;
+    const energy = Math.max(move(dt / 2), move(dt / 2));
+    draw();
+    running = energy &gt; .05 || Math.abs(mouse.want - mouse.on) &gt; .01;
+    if (running) requestAnimationFrame(frame);
+  }
+  function wake() {
+    if (calm) return draw();
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+
+  const point = e =&gt; {
+    const r = box.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+    mouse.want = 1;
+    wake();
+  };
+  box.addEventListener('pointermove', point);
+  box.addEventListener('pointerdown', e =&gt; {
+    point(e);
+    if (calm) return;
+    for (const p of points) {   // shock wave
+      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy) || 1;
+      const kick = 1500 * Math.exp(-d / 130);
+      p.vx += dx / d * kick;
+      p.vy += dy / d * kick;
+    }
+  });
+  const leave = () =&gt; { mouse.want = 0; wake(); };
+  box.addEventListener('pointerleave', leave);
+  box.addEventListener('pointercancel', leave);
+  new ResizeObserver(build).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Bending grid&quot; background in plain HTML, CSS and JavaScript with no libraries. Draw a grid of 36px squares on a canvas with thin #2a37c8 lines on black. Every crossing is a point tied to its home position by a damped spring. The pointer or finger pushes points within 170px away from it, so the grid bulges around it like rubber and wobbles back afterward. Lines near the pointer glow #ff9478. Clicking or tapping sends a shock wave outward. Run the springs at 1x speed, draw smooth curves through the points, stop the loop when nothing moves, rebuild on resize, and show a flat still grid when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Backgrounds</h2><div class="more"><a href="../northern-lights/"><div class="media"><img src="../../shots/northern-lights.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Northern lights</h3></a><a href="../topographic-lines/"><div class="media"><img src="../../shots/topographic-lines.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Topographic lines</h3></a><a href="../starfield-warp/"><div class="media"><img src="../../shots/starfield-warp.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Starfield warp</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

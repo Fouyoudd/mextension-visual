@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smoke trail: free cursor effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Your pointer gives off thick smoke that curls, rises and thins out into the dark. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/smoke-trail/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Smoke trail: free cursor effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Your pointer gives off thick smoke that curls, rises and thins out into the dark. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/smoke-trail/"><meta property="og:image" content="https://mextension.shop/shots/smoke-trail.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Smoke trail cursor effect","description":"Your pointer gives off thick smoke that curls, rises and thins out into the dark.","url":"https://mextension.shop/effects/smoke-trail/","image":"https://mextension.shop/shots/smoke-trail.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="smoke-trail">
+ <header><a href="../../">Mextension</a><nav><a href="../../#smoke-trail" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Smoke trail</h1><p class="soft"><b class="lv">Advanced</b> Your pointer gives off thick smoke that curls, rises and thins out into the dark.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/smoke-trail.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;smoke-trail&quot;&gt;
+  &lt;h2&gt;Slow burn&lt;/h2&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.smoke-trail {
+  --smoke: #ff9478;
+  --size: 1;       /* how big the puffs get */
+  --speed: 1;
+  position: relative;
+  height: 420px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(#000 40%, #080e52);
+  touch-action: pan-y;
+}
+.smoke-trail h2 {
+  margin: 0;
+  color: #fff;
+  font: 800 clamp(44px, 11vw, 120px)/1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.smoke-trail canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.smoke-trail').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) return;
+  const css = getComputedStyle(box);
+  const size = +css.getPropertyValue('--size'), speed = +css.getPropertyValue('--speed');
+  const canvas = box.appendChild(document.createElement('canvas'));
+  const ctx = canvas.getContext('2d');
+  const MOST = 260;
+  const puffs = [];
+  let w = 0, h = 0, from = null, running = false, last = 0;
+
+  // Paint three lumpy puffs once and reuse them, which is much faster than blurring
+  const SHAPES = Array.from({ length: 3 }, () =&gt; {
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const x = c.getContext('2d');
+    for (let n = 0; n &lt; 22; n++) {
+      const a = Math.random() * 7, d = Math.random() * 34, r = 10 + Math.random() * 20;
+      const px = 64 + Math.cos(a) * d, py = 64 + Math.sin(a) * d;
+      const soft = x.createRadialGradient(px, py, 0, px, py, r);
+      soft.addColorStop(0, 'rgba(0,0,0,.34)');
+      soft.addColorStop(1, 'rgba(0,0,0,0)');
+      x.fillStyle = soft;
+      x.fillRect(0, 0, 128, 128);
+    }
+    x.globalCompositeOperation = 'source-in';
+    x.fillStyle = css.getPropertyValue('--smoke');
+    x.fillRect(0, 0, 128, 128);
+    return c;
+  });
+
+  function puff(x, y, vx, vy) {
+    if (puffs.length &gt;= MOST) puffs.shift();
+    puffs.push({
+      x, y, vx: vx * .16 + (Math.random() - .5) * 26, vy: vy * .16 - 14,
+      age: 0, life: 1.5 + Math.random() * 1.3, seed: Math.random() * 9,
+      a: Math.random() * 7, va: (Math.random() - .5) * 1.4, img: SHAPES[puffs.length % 3]
+    });
+  }
+
+  function frame(now) {
+    const dt = Math.min(.04, (now - last) / 1000) * speed;
+    last = now;
+    ctx.clearRect(0, 0, w, h);
+    for (let n = puffs.length - 1; n &gt;= 0; n--) {
+      const p = puffs[n];
+      p.age += dt;
+      const k = p.age / p.life;
+      if (k &gt;= 1) { puffs.splice(n, 1); continue; }
+      // Rise, slow down, and curl sideways more and more
+      p.vx += Math.sin(p.y * .021 + p.seed * .5 + now * .0011) * 130 * k * dt;
+      p.vy -= 62 * dt;
+      p.vx *= 1 - 1.3 * dt;
+      p.vy *= 1 - .9 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.a += p.va * dt;
+      const s = (34 + 150 * Math.sqrt(k)) * size;
+      ctx.globalAlpha = .5 * Math.min(1, k * 9) * (1 - k) ** 1.6;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.a);
+      ctx.drawImage(p.img, -s / 2, -s / 2, s, s);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    running = puffs.length &gt; 0;
+    if (running) requestAnimationFrame(frame);
+  }
+
+  const move = e =&gt; {
+    const r = box.getBoundingClientRect(), now = performance.now();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    from ??= { x, y, t: now - 16 };
+    const d = Math.hypot(x - from.x, y - from.y), dt = Math.max(8, now - from.t) / 1000;
+    const count = Math.min(12, Math.ceil(d / 11));
+    for (let n = 1; n &lt;= count; n++)
+      puff(from.x + (x - from.x) * n / count, from.y + (y - from.y) * n / count, (x - from.x) / dt, (y - from.y) / dt);
+    from = { x, y, t: now };
+    if (!running) { running = true; last = now; requestAnimationFrame(frame); }
+  };
+  box.addEventListener('pointermove', move);
+  box.addEventListener('pointerdown', e =&gt; {   // a tap gives one big puff
+    from = null;
+    const r = box.getBoundingClientRect();
+    for (let n = 0; n &lt; 14; n++) puff(e.clientX - r.left, e.clientY - r.top, Math.cos(n) * 900, Math.sin(n) * 900);
+    move(e);
+  });
+  box.addEventListener('pointerleave', () =&gt; { from = null; });
+  new ResizeObserver(() =&gt; {
+    w = canvas.width = box.clientWidth;
+    h = canvas.height = box.clientHeight;
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Smoke trail&quot; cursor effect in plain HTML, CSS and JavaScript with no libraries. As the pointer or finger moves over a dark section, it leaves #ff9478 smoke on a canvas above the content. Paint three lumpy, soft puff shapes once from overlapping radial gradients and reuse them. Each puff inherits a little of the pointer's speed, slows down, rises, curls sideways with a sine wave, turns slowly, grows to about 184px and fades within two to three seconds, at 1x speed. Fill the gap between pointer positions so fast moves leave an unbroken trail, and let a tap give one big puff. Limit it to 260 puffs, stop the loop when the air is clear, let clicks pass through, and turn it off when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Cursor</h2><div class="more"><a href="../pixel-trail/"><div class="media"><img src="../../shots/pixel-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Pixel trail</h3></a><a href="../magnetic-ring/"><div class="media"><img src="../../shots/magnetic-ring.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Magnetic ring</h3></a><a href="../flashlight-reveal/"><div class="media"><img src="../../shots/flashlight-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Flashlight reveal</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

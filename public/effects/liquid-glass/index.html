@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid glass: free liquid effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A drop of thick glass follows you and bends whatever is behind it, with a hint of color at the edges. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/liquid-glass/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Liquid glass: free liquid effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A drop of thick glass follows you and bends whatever is behind it, with a hint of color at the edges. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/liquid-glass/"><meta property="og:image" content="https://mextension.shop/shots/liquid-glass.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Liquid glass liquid effect","description":"A drop of thick glass follows you and bends whatever is behind it, with a hint of color at the edges.","url":"https://mextension.shop/effects/liquid-glass/","image":"https://mextension.shop/shots/liquid-glass.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="liquid-glass">
+ <header><a href="../../">Mextension</a><nav><a href="../../#liquid-glass" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Liquid glass</h1><p class="soft"><b class="lv">Advanced</b> A drop of thick glass follows you and bends whatever is behind it, with a hint of color at the edges.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/liquid-glass.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ffffff"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;liquid-glass&quot;&gt;
+  &lt;div class=&quot;scene&quot;&gt;
+    &lt;p&gt;Slow light&lt;/p&gt;
+    &lt;p&gt;bends here&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.liquid-glass {
+  --tint: #ffffff;
+  --bend: 46;    /* how strongly the edge bends, in pixels */
+  --follow: 0.12;  /* how fast the glass follows, 0 to 1 */
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.liquid-glass .scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  background:
+    radial-gradient(circle at 74% 34%, #ff9478 0 13%, transparent 13.4%),
+    repeating-linear-gradient(90deg, transparent 0 46px, #3a49e6 46px 48px),
+    #0b1590;
+}
+.liquid-glass .scene p {
+  margin: 0;
+  padding-left: 5%;
+  font: 800 clamp(48px, 13vw, 150px)/.95 system-ui, sans-serif;
+  letter-spacing: -.05em;
+  white-space: nowrap;
+}
+.liquid-glass .lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: min(270px, 66vw);
+  aspect-ratio: 5 / 3;
+  border-radius: 999px;
+  cursor: grab;
+  box-shadow: 0 20px 34px rgb(0 0 0 / .45);
+}
+.liquid-glass .clip,
+.liquid-glass .view { position: absolute; inset: 0; overflow: hidden; }
+.liquid-glass .clip { border-radius: inherit; }
+.liquid-glass .view .scene { inset: auto; left: 0; top: 0; transform-origin: 0 0; }
+.liquid-glass .lens::after {   /* tint and light along the rim */
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  box-shadow:
+    inset 2px 3px 3px -1px rgb(255 255 255 / .9),
+    inset -2px -3px 4px -1px rgb(255 255 255 / .55),
+    inset 0 0 26px rgb(255 255 255 / .16);
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+function liquidGlass(box, id) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const bend = +css.getPropertyValue('--bend');
+  const follow = calm ? 1 : +css.getPropertyValue('--follow');
+  const ZOOM = 1.1;
+
+  // The lens holds a second copy of the scene, lined up with the real one
+  const scene = box.querySelector('.scene');
+  const lens = document.createElement('div');
+  const clip = document.createElement('div');
+  const view = document.createElement('div');
+  const copy = scene.cloneNode(true);
+  lens.className = 'lens';
+  clip.className = 'clip';
+  view.className = 'view';
+  copy.setAttribute('aria-hidden', 'true');
+  view.append(copy);
+  clip.append(view);
+  lens.append(clip);
+  box.append(lens);
+  const w = lens.offsetWidth, h = lens.offsetHeight;
+
+  // Draw a map of the glass: red bends sideways, green bends up and down
+  const map = document.createElement('canvas');
+  map.width = w;
+  map.height = h;
+  const ctx = map.getContext('2d');
+  const img = ctx.createImageData(w, h);
+  const radius = h / 2, rim = h * .4;
+  for (let y = 0; y &lt; h; y++) for (let x = 0; x &lt; w; x++) {
+    const cx = Math.min(Math.max(x, radius), w - radius);
+    const dx = x - cx, dy = y - radius;
+    const dist = Math.hypot(dx, dy) || 1;
+    const edge = Math.min(1, Math.max(0, 1 - (radius - dist) / rim));   // 0 inside, 1 at the rim
+    const push = edge ** 2.2 * 127;
+    const i = (y * w + x) * 4;
+    img.data[i] = 128 - dx / dist * push;
+    img.data[i + 1] = 128 - dy / dist * push;
+    img.data[i + 2] = 128;
+    img.data[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+
+  // Bend red, green and blue by slightly different amounts, like real glass
+  const layer = (name, scale, keep) =&gt; `
+    &lt;feDisplacementMap in=&quot;SourceGraphic&quot; in2=&quot;map&quot; scale=&quot;${scale}&quot; xChannelSelector=&quot;R&quot; yChannelSelector=&quot;G&quot;/&gt;
+    &lt;feColorMatrix values=&quot;${keep} 0 0 0 1 0&quot; result=&quot;${name}&quot;/&gt;`;
+  box.insertAdjacentHTML('beforeend', `
+    &lt;svg width=&quot;0&quot; height=&quot;0&quot; style=&quot;position:absolute&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;filter id=&quot;glass-${id}&quot; filterUnits=&quot;userSpaceOnUse&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;${w}&quot; height=&quot;${h}&quot; color-interpolation-filters=&quot;sRGB&quot;&gt;
+        &lt;feImage href=&quot;${map.toDataURL()}&quot; x=&quot;0&quot; y=&quot;0&quot; width=&quot;${w}&quot; height=&quot;${h}&quot; preserveAspectRatio=&quot;none&quot; result=&quot;map&quot;/&gt;
+        ${layer('r', bend * 2.2, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0')}
+        ${layer('g', bend * 2.1, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0')}
+        ${layer('b', bend * 2, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0')}
+        &lt;feBlend in=&quot;r&quot; in2=&quot;g&quot; mode=&quot;screen&quot; result=&quot;rg&quot;/&gt;
+        &lt;feBlend in=&quot;rg&quot; in2=&quot;b&quot; mode=&quot;screen&quot;/&gt;
+      &lt;/filter&gt;
+    &lt;/svg&gt;`);
+  view.style.filter = `url(#glass-${id})`;
+
+  let x = box.clientWidth * .5, y = box.clientHeight * .5, tx = x, ty = y, running = false;
+  function draw() {
+    const vx = (tx - x) * follow, vy = (ty - y) * follow;
+    x += vx;
+    y += vy;
+    const stretch = calm ? 0 : Math.min(.16, Math.hypot(vx, vy) / 130);
+    const wide = Math.abs(vx) &gt;= Math.abs(vy) ? 1 : -1;
+    lens.style.transform = `translate(${x - w / 2}px, ${y - h / 2}px) scale(${1 + stretch * wide}, ${1 - stretch * wide})`;
+    copy.style.transform = `translate(${w / 2 - x * ZOOM}px, ${h / 2 - y * ZOOM}px) scale(${ZOOM})`;
+    running = Math.hypot(tx - x, ty - y) &gt; .2;
+    if (running) requestAnimationFrame(draw);
+  }
+  function go(px, py) {
+    tx = px;
+    ty = py;
+    if (!running) { running = true; requestAnimationFrame(draw); }
+  }
+  const point = e =&gt; {
+    const r = box.getBoundingClientRect();
+    go(e.clientX - r.left, e.clientY - r.top);
+  };
+  box.addEventListener('pointermove', point);
+  box.addEventListener('pointerdown', point);
+  new ResizeObserver(() =&gt; {
+    copy.style.width = box.clientWidth + 'px';
+    copy.style.height = box.clientHeight + 'px';
+    go(Math.min(tx, box.clientWidth), Math.min(ty, box.clientHeight));
+  }).observe(box);
+}
+
+// Start each one as soon as it has a size, even if it was hidden at first
+document.querySelectorAll('.liquid-glass').forEach((box, id) =&gt; {
+  const wait = new ResizeObserver(() =&gt; {
+    if (!box.clientWidth) return;
+    wait.disconnect();
+    liquidGlass(box, id);
+  });
+  wait.observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Liquid glass&quot; effect in plain HTML, CSS and JavaScript with no libraries. A pill-shaped glass lens about 270px wide floats over a section and follows the pointer or finger with a soft delay, stretching slightly when it moves fast. Inside the lens, show an aligned copy of the section behind it, enlarged by 10%. Generate a displacement map on a canvas so the outer 40% of the lens bends the content inward by up to 46px, and apply it with an SVG feDisplacementMap filter. Bend red, green and blue by slightly different amounts for a subtle color fringe. Add a bright rim light, a faint #ffffff tint and a soft shadow. Do not rely on backdrop-filter, so it also has a chance to work in Safari and Firefox. Remove the delay and stretch when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Glass and liquid</h2><div class="more"><a href="../gooey-blobs/"><div class="media"><img src="../../shots/gooey-blobs.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Gooey blobs</h3></a><a href="../water-ripples/"><div class="media"><img src="../../shots/water-ripples.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Water ripples</h3></a><a href="../lava-lamp/"><div class="media"><img src="../../shots/lava-lamp.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Lava lamp</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Line draws itself: free scroll animation in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A winding line runs down the page as you scroll and switches on each step when it gets there. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/line-draws-itself/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Line draws itself: free scroll animation in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A winding line runs down the page as you scroll and switches on each step when it gets there. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/line-draws-itself/"><meta property="og:image" content="https://mextension.shop/shots/line-draws-itself.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Line draws itself scroll animation","description":"A winding line runs down the page as you scroll and switches on each step when it gets there.","url":"https://mextension.shop/effects/line-draws-itself/","image":"https://mextension.shop/shots/line-draws-itself.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="line-draws-itself">
+ <header><a href="../../">Mextension</a><nav><a href="../../#line-draws-itself" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Line draws itself</h1><p class="soft"><b class="lv">Easy</b> A winding line runs down the page as you scroll and switches on each step when it gets there.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/line-draws-itself.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;line-draw&quot;&gt;
+  &lt;div class=&quot;step&quot;&gt;&lt;h2&gt;Say hello&lt;/h2&gt;&lt;p&gt;Tell us what you have in mind.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;step&quot;&gt;&lt;h2&gt;See a sketch&lt;/h2&gt;&lt;p&gt;First ideas arrive within a week.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;step&quot;&gt;&lt;h2&gt;Try it out&lt;/h2&gt;&lt;p&gt;Click around and break things.&lt;/p&gt;&lt;/div&gt;
+  &lt;div class=&quot;step&quot;&gt;&lt;h2&gt;Go live&lt;/h2&gt;&lt;p&gt;Pop something fizzy.&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.line-draw {
+  --line: #ff9478;
+  --width: 8;      /* line width in pixels */
+  --follow: 0.14;   /* how fast the line catches up, 0 to 1 */
+  position: relative;
+  padding: 34vh max(20px, 7vw);
+  display: grid;
+  gap: 34vh;
+  background: #000;
+  color: #fff;
+}
+.line-draw svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.line-draw path { fill: none; stroke: #16208f; stroke-width: var(--width); stroke-linecap: round; }
+.line-draw path + path { stroke: var(--line); }
+.line-draw circle { fill: #fff; }
+.line-draw .step {
+  position: relative;
+  width: min(58%, 440px);
+  opacity: .28;
+  transform: translateY(18px);
+  transition: opacity .5s, transform .6s cubic-bezier(.2, 1.7, .4, 1);
+}
+.line-draw .step:nth-of-type(even) { justify-self: end; text-align: right; }
+.line-draw .step.on { opacity: 1; transform: none; }
+.line-draw h2 { margin: 0; font: 800 clamp(30px, 6vw, 68px)/1 system-ui, sans-serif; letter-spacing: -.04em; }
+.line-draw p { margin: 12px 0 0; font: 500 clamp(16px, 2.2vw, 21px)/1.4 system-ui, sans-serif; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.line-draw').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const follow = +css.getPropertyValue('--follow'), width = +css.getPropertyValue('--width');
+  const steps = [...box.querySelectorAll('.step')];
+  const make = name =&gt; document.createElementNS('http://www.w3.org/2000/svg', name);
+  const svg = make('svg'), track = make('path'), line = make('path'), tip = make('circle');
+  svg.setAttribute('aria-hidden', 'true');
+  tip.setAttribute('r', width);
+  svg.append(track, line, tip);
+  box.prepend(svg);
+  let total = 0, heights = [], drawn = 0, running = false;
+
+  // Build one curve that swings past the open side of every step
+  function build() {
+    const w = box.clientWidth, h = box.clientHeight;
+    const stops = [[w / 2, 0]];
+    steps.forEach((step, n) =&gt; stops.push([n % 2 ? w * .2 : w * .8, step.offsetTop + step.offsetHeight / 2]));
+    stops.push([w / 2, h]);
+    let d = 'M' + stops[0];
+    for (let n = 1; n &lt; stops.length; n++) {
+      const [ax, ay] = stops[n - 1], [bx, by] = stops[n], half = (by - ay) * .55;
+      d += 'C' + [ax, ay + half, bx, by - half, bx, by];
+    }
+    track.setAttribute('d', d);
+    line.setAttribute('d', d);
+    total = line.getTotalLength();
+    // Remember how far down the page the line is at 200 places
+    heights = Array.from({ length: 201 }, (_, n) =&gt; line.getPointAtLength(total * n / 200).y);
+    wake();
+  }
+
+  function draw() {
+    const y = calm ? Infinity : innerHeight * .62 - box.getBoundingClientRect().top;
+    const place = heights.findIndex(v =&gt; v &gt;= y);
+    const goal = place &lt; 0 ? total : total * place / 200;
+    drawn += (goal - drawn) * (calm ? 1 : follow);
+    line.style.strokeDasharray = drawn + ' ' + (total + 9);
+    line.style.opacity = drawn &gt; 1 ? 1 : 0;
+    const p = line.getPointAtLength(drawn);
+    tip.setAttribute('cx', p.x);
+    tip.setAttribute('cy', p.y);
+    steps.forEach(step =&gt; step.classList.toggle('on', p.y &gt; step.offsetTop + step.offsetHeight * .35));
+    running = Math.abs(goal - drawn) &gt; .5;
+    if (running) requestAnimationFrame(draw);
+  }
+  const wake = () =&gt; { if (!running) { running = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', wake, { passive: true });
+  new ResizeObserver(build).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a scroll animation called &quot;Line draws itself&quot; in plain HTML, CSS and JavaScript with no libraries. Four steps, each with a title and one line of text, alternate between the left and right side of a tall black section. An SVG curve, built in code from the position of each step, winds down the page past the open side of every step. A dark blue track shows the whole route, and a #ff9478 line 8px wide draws over it as the visitor scrolls, with a white dot on its tip that stays around 62% of the way down the screen and catches up softly at 1x speed. Each step is faint until the line reaches it, then it brightens and pops into place, and it fades again when scrolling back. Rebuild the curve on resize, and show the finished line and all steps when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Scroll</h2><div class="more"><a href="../blind-reveal/"><div class="media"><img src="../../shots/blind-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Blind reveal</h3></a><a href="../zoom-through-word/"><div class="media"><img src="../../shots/zoom-through-word.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Zoom through a word</h3></a><a href="../stacking-cards/"><div class="media"><img src="../../shots/stacking-cards.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Stacking cards</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

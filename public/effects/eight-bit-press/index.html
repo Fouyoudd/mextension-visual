@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>8-bit press: free button click effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A chunky arcade button that clunks down in hard steps and spits out a spinning pixel coin. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/eight-bit-press/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="8-bit press: free button click effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A chunky arcade button that clunks down in hard steps and spits out a spinning pixel coin. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/eight-bit-press/"><meta property="og:image" content="https://mextension.shop/shots/eight-bit-press.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"8-bit press button click effect","description":"A chunky arcade button that clunks down in hard steps and spits out a spinning pixel coin.","url":"https://mextension.shop/effects/eight-bit-press/","image":"https://mextension.shop/shots/eight-bit-press.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="eight-bit-press">
+ <header><a href="../../">Mextension</a><nav><a href="../../#eight-bit-press" data-back>All effects</a></nav></header>
+ <div class="top"><h1>8-bit press</h1><p class="soft"><b class="lv">Easy</b> A chunky arcade button that clunks down in hard steps and spits out a spinning pixel coin.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/eight-bit-press.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;button class=&quot;bit-press&quot;&gt;START&lt;/button&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.bit-press {
+  --color: #ff9478;
+  --pixel: 5px;      /* size of one pixel */
+  --time: 720;       /* coin jump in milliseconds */
+  position: relative;
+  margin: var(--pixel);
+  padding: calc(var(--pixel) * 5) calc(var(--pixel) * 8);
+  border: 0;
+  background: var(--color);
+  color: #000000;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  /* outline with missing corners, light on top, shade below, drop shadow */
+  box-shadow:
+    0 calc(var(--pixel) * -1) #fff, 0 var(--pixel) #fff,
+    calc(var(--pixel) * -1) 0 #fff, var(--pixel) 0 #fff,
+    inset 0 var(--pixel) rgb(255 255 255 / .5),
+    inset 0 calc(var(--pixel) * -2) rgb(0 0 0 / .35),
+    0 calc(var(--pixel) * 3) #2a3be0,
+    calc(var(--pixel) * -1) calc(var(--pixel) * 2) #2a3be0,
+    var(--pixel) calc(var(--pixel) * 2) #2a3be0;
+}
+.bit-press.down {
+  transform: translateY(calc(var(--pixel) * 2));
+  box-shadow:
+    0 calc(var(--pixel) * -1) #fff, 0 var(--pixel) #fff,
+    calc(var(--pixel) * -1) 0 #fff, var(--pixel) 0 #fff,
+    inset 0 calc(var(--pixel) * 2) rgb(0 0 0 / .35);
+}
+.bit-press canvas { display: block; image-rendering: pixelated; pointer-events: none; }
+.bit-press i { position: absolute; pointer-events: none; }
+.bit-press .coin {
+  left: 50%;
+  top: 0;
+  width: calc(var(--pixel) * 8);
+  height: calc(var(--pixel) * 8);
+  margin: calc(var(--pixel) * -4);
+  background:
+    linear-gradient(var(--color), var(--color)) 50% 50% / 25% 50% no-repeat,
+    #fff;
+  clip-path: polygon(25% 0, 75% 0, 75% 12.5%, 87.5% 12.5%, 87.5% 25%, 100% 25%, 100% 75%, 87.5% 75%, 87.5% 87.5%, 75% 87.5%, 75% 100%, 25% 100%, 25% 87.5%, 12.5% 87.5%, 12.5% 75%, 0 75%, 0 25%, 12.5% 25%, 12.5% 12.5%, 25% 12.5%);
+}
+.bit-press .chip { left: 50%; width: calc(var(--pixel) * 2); height: calc(var(--pixel) * 2); background: #fff; }
+.bit-press .chip:nth-of-type(even) { background: var(--color); }
+.bit-press:focus-visible { outline: var(--pixel) solid #fff; outline-offset: calc(var(--pixel) * 3); }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.bit-press').forEach(btn =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(btn);
+  const pixel = parseFloat(css.getPropertyValue('--pixel')), time = +css.getPropertyValue('--time');
+
+  // A tiny alphabet: 5 rows per letter, each digit is the 3 pixels of one row in binary
+  const FONT = {
+    A: 25755, B: 65656, C: 34443, D: 65556, E: 74647, F: 74644, G: 34553, H: 55755, I: 72227, J: 11152, K: 55655, L: 44447, M: 57755,
+    N: 65555, O: 25552, P: 65644, Q: 25563, R: 65655, S: 34216, T: 72222, U: 55557, V: 55552, W: 55775, X: 55255, Y: 55222, Z: 71247,
+    0: 75557, 1: 26227, 2: 61247, 3: 71317, 4: 55711, 5: 74616, 6: 34757, 7: 71122, 8: 75757, 9: 75716, '!': 22202, '+': 2720, '-': 700, '?': 61202
+  };
+  const text = btn.textContent.trim().toUpperCase();
+  const label = document.createElement('canvas');
+  label.width = text.length * 4 - 1;
+  label.height = 5;
+  label.style.width = label.width * pixel + 'px';
+  label.style.height = 5 * pixel + 'px';
+  const ctx = label.getContext('2d');
+  ctx.fillStyle = css.color;
+  [...text].forEach((letter, n) =&gt; {
+    const shape = String(FONT[letter] ?? 0).padStart(5, '0');
+    [...shape].forEach((bits, y) =&gt; {
+      for (let x = 0; x &lt; 3; x++) if (bits &gt;&gt; (2 - x) &amp; 1) ctx.fillRect(n * 4 + x, y, 1, 1);
+    });
+  });
+  btn.setAttribute('aria-label', text);
+  btn.replaceChildren(label);
+
+  const throwBit = (name, frames, duration) =&gt; {
+    const bit = btn.appendChild(document.createElement('i'));
+    bit.className = name;
+    bit.animate(frames, { duration, easing: 'steps(1, end)', fill: 'forwards' }).onfinish = () =&gt; bit.remove();
+  };
+  const at = (x, y, more = '') =&gt; ({ transform: 'translate(' + Math.round(x) * pixel + 'px,' + Math.round(y) * pixel + 'px) ' + more });
+
+  function coin() {
+    if (calm) return;
+    const TURNS = [1, .75, .25, .75], STEPS = 16;
+    const hop = Array.from({ length: STEPS + 1 }, (_, n) =&gt; {
+      const k = n / STEPS;
+      return at(0, -26 * Math.sin(Math.min(1, k * 1.15) * Math.PI * .72), 'scaleX(' + TURNS[n % 4] + ')');
+    });
+    throwBit('coin', hop, time);
+    for (let n = 0; n &lt; 8; n++) {   // chips fly in eight directions, one frame at a time
+      const a = n / 8 * Math.PI * 2 + .39;
+      const path = Array.from({ length: 7 }, (_, k) =&gt; at(Math.cos(a) * (12 + k * 3.4), 3 + Math.sin(a) * (4 + k * 2.6), 'scale(' + (k &gt; 4 ? .5 : 1) + ')'));
+      throwBit('chip', path, time * .6);
+    }
+  }
+
+  const up = () =&gt; btn.classList.remove('down');
+  btn.addEventListener('pointerdown', () =&gt; btn.classList.add('down'));
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(type =&gt; btn.addEventListener(type, up));
+  btn.addEventListener('click', coin);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create an &quot;8-bit press&quot; button in plain HTML, CSS and JavaScript with no libraries. It is a chunky #ff9478 arcade button built from 5px pixels: a white outline with missing corners, a light top edge, a dark bottom edge and a blue drop shadow, all made with box-shadow. Draw the label with a tiny built-in 3 by 5 pixel font on a canvas scaled up with image-rendering pixelated. Pressing drops the button two pixels with no smooth motion. On click, a white pixel coin jumps up while spinning through four frames over 720ms, and eight square chips fly outward, all with steps() timing and positions snapped to the pixel grid. Keep the label readable for screen readers, support the keyboard, and skip the coin and chips when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Button clicks</h2><div class="more"><a href="../press-burst/"><div class="media"><img src="../../shots/press-burst.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Press burst</h3></a><a href="../water-fill/"><div class="media"><img src="../../shots/water-fill.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Water fill</h3></a><a href="../confetti-pop/"><div class="media"><img src="../../shots/confetti-pop.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Confetti pop</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetic ring: free cursor effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A ring trails your pointer, then snaps around any button you come near and tugs it toward you. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/magnetic-ring/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Magnetic ring: free cursor effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A ring trails your pointer, then snaps around any button you come near and tugs it toward you. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/magnetic-ring/"><meta property="og:image" content="https://mextension.shop/shots/magnetic-ring.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Magnetic ring cursor effect","description":"A ring trails your pointer, then snaps around any button you come near and tugs it toward you.","url":"https://mextension.shop/effects/magnetic-ring/","image":"https://mextension.shop/shots/magnetic-ring.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="magnetic-ring">
+ <header><a href="../../">Mextension</a><nav><a href="../../#magnetic-ring" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Magnetic ring</h1><p class="soft"><b class="lv">Easy</b> A ring trails your pointer, then snaps around any button you come near and tugs it toward you.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/magnetic-ring.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;magnetic-ring&quot;&gt;
+  &lt;button&gt;Work&lt;/button&gt;
+  &lt;button&gt;About&lt;/button&gt;
+  &lt;button&gt;Say hello&lt;/button&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.magnetic-ring {
+  --ring: #ff9478;
+  --size: 46;      /* ring size in pixels */
+  --follow: 9;     /* how fast the ring follows */
+  position: relative;
+  height: 420px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: clamp(24px, 6vw, 72px);
+  overflow: hidden;
+  background: #0b1590;
+  touch-action: pan-y;
+}
+.magnetic-ring button {
+  padding: 18px 26px;
+  border: 0;
+  border-radius: 14px;
+  background: #000;
+  color: #fff;
+  font: 700 clamp(18px, 3vw, 26px)/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+.magnetic-ring button:focus-visible { outline: 3px solid var(--ring); outline-offset: 6px; }
+.magnetic-ring .ring,
+.magnetic-ring .dot { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .25s; }
+.magnetic-ring .ring { box-sizing: border-box; border: 3px solid var(--ring); }
+.magnetic-ring .dot { width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--ring); }
+.magnetic-ring.on .ring,
+.magnetic-ring.on .dot { opacity: 1; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.magnetic-ring').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const size = +css.getPropertyValue('--size'), follow = +css.getPropertyValue('--follow');
+  const PULL = 40, SPACE = 9;   // how near is near, gap between ring and button
+  const targets = [...box.querySelectorAll('button, a')].map(el =&gt; ({ el, x: 0, y: 0 }));
+  const add = name =&gt; {
+    const el = box.appendChild(document.createElement('div'));
+    el.className = name;
+    return el;
+  };
+  const ring = add('ring'), dot = add('dot');
+  const mouse = { x: 0, y: 0 };
+  const now = { x: 0, y: 0, w: size, h: size, r: size / 2 };
+  const speed = { x: 0, y: 0, w: 0, h: 0, r: 0 };
+  let running = false, last = 0;
+
+  function frame(ms) {
+    const dt = Math.min(.03, (ms - last) / 1000);
+    last = ms;
+    let want = { x: mouse.x, y: mouse.y, w: size, h: size, r: size / 2 }, moving = 0;
+    const on = box.classList.contains('on');
+
+    for (const t of targets) {
+      const w = t.el.offsetWidth, h = t.el.offsetHeight;
+      const cx = t.el.offsetLeft + w / 2, cy = t.el.offsetTop + h / 2;
+      const dx = mouse.x - cx, dy = mouse.y - cy;
+      const near = on &amp;&amp; Math.abs(dx) &lt; w / 2 + PULL &amp;&amp; Math.abs(dy) &lt; h / 2 + PULL;
+      if (near) want = { x: cx + dx * .3, y: cy + dy * .3, w: w + SPACE * 2, h: h + SPACE * 2, r: parseFloat(getComputedStyle(t.el).borderRadius) + SPACE };
+      const k = Math.min(1, dt * follow * 1.3);
+      t.x += ((near ? dx * .26 : 0) - t.x) * k;
+      t.y += ((near ? dy * .26 : 0) - t.y) * k;
+      t.el.style.transform = calm ? '' : 'translate(' + t.x + 'px,' + t.y + 'px)';
+      moving += Math.abs(near ? 0 : t.x) + Math.abs(near ? 0 : t.y);
+    }
+
+    // A slightly bouncy spring for position, size and roundness
+    for (const key in now) {
+      if (calm) { now[key] = want[key]; continue; }
+      speed[key] += ((want[key] - now[key]) * follow * follow * 3 - speed[key] * follow * 2.1) * dt;
+      now[key] += speed[key] * dt;
+      moving += Math.abs(speed[key]) * .02 + Math.abs(want[key] - now[key]);
+    }
+    const w = Math.max(4, now.w), h = Math.max(4, now.h);
+    ring.style.width = w + 'px';
+    ring.style.height = h + 'px';
+    ring.style.borderRadius = Math.max(0, now.r) + 'px';
+    ring.style.transform = 'translate(' + (now.x - w / 2) + 'px,' + (now.y - h / 2) + 'px)';
+    dot.style.transform = 'translate(' + mouse.x + 'px,' + mouse.y + 'px)';
+    running = moving &gt; .2;
+    if (running) requestAnimationFrame(frame);
+  }
+  const wake = () =&gt; { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } };
+
+  const move = e =&gt; {
+    const r = box.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+    if (!box.classList.contains('on')) { now.x = mouse.x; now.y = mouse.y; }
+    box.classList.add('on');
+    wake();
+  };
+  const leave = () =&gt; { box.classList.remove('on'); wake(); };
+  box.addEventListener('pointermove', move);
+  box.addEventListener('pointerdown', move);
+  box.addEventListener('pointerleave', leave);
+  box.addEventListener('pointercancel', leave);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Magnetic ring&quot; cursor effect in plain HTML, CSS and JavaScript with no libraries. A #ff9478 ring, 46px wide with a 3px line, follows the pointer or finger with a bouncy spring at 1x speed, and a small dot sits exactly on the pointer. When the pointer comes within 40px of a button or link, the ring stretches into that button's shape and snaps around it with a 9px gap, while the button itself is pulled about a quarter of the way toward the pointer. Both spring back when the pointer leaves. Keep the buttons clickable and usable with a keyboard, stop the loop when nothing moves, and remove the spring and the pull when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Cursor</h2><div class="more"><a href="../pixel-trail/"><div class="media"><img src="../../shots/pixel-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Pixel trail</h3></a><a href="../flashlight-reveal/"><div class="media"><img src="../../shots/flashlight-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Flashlight reveal</h3></a><a href="../smoke-trail/"><div class="media"><img src="../../shots/smoke-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Smoke trail</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Curtain opening: free page intro animation in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Heavy theater curtains sway, then sweep apart to show your page. The bottom trails behind the top, like real cloth. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/curtain-opening/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Curtain opening: free page intro animation in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Heavy theater curtains sway, then sweep apart to show your page. The bottom trails behind the top, like real cloth. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/curtain-opening/"><meta property="og:image" content="https://mextension.shop/shots/curtain-opening.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Curtain opening page intro animation","description":"Heavy theater curtains sway, then sweep apart to show your page. The bottom trails behind the top, like real cloth.","url":"https://mextension.shop/effects/curtain-opening/","image":"https://mextension.shop/shots/curtain-opening.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="curtain-opening">
+ <header><a href="../../">Mextension</a><nav><a href="../../#curtain-opening" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Curtain opening</h1><p class="soft"><b class="lv">Advanced</b> Heavy theater curtains sway, then sweep apart to show your page. The bottom trails behind the top, like real cloth.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/curtain-opening.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#1f2ed1"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;curtain-intro&quot;&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Good evening&lt;/h2&gt;
+    &lt;p&gt;Your page takes the stage.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.curtain-intro {
+  --cloth: #1f2ed1;
+  --hem: #ff9478;
+  --time: 3200;   /* milliseconds */
+  --fold: 58;     /* width of one fold, in pixels */
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: #000;
+}
+.curtain-intro section {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: #fff;
+  background: radial-gradient(ellipse 60% 75% at 50% 45%, #0b1590, #000);
+}
+.curtain-intro h2 {
+  margin: 0;
+  color: #ff9478;
+  font: 800 clamp(40px, 10vw, 110px)/1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.curtain-intro p { margin: 14px 0 0; font: 500 clamp(16px, 2.4vw, 22px)/1.4 system-ui, sans-serif; }
+.curtain-intro canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.curtain-intro').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let frameId = 0, canvas;
+
+  // Any CSS color to [r, g, b]
+  const rgb = color =&gt; {
+    const c = document.createElement('canvas').getContext('2d');
+    c.fillStyle = color;
+    c.fillRect(0, 0, 1, 1);
+    return [...c.getImageData(0, 0, 1, 1).data].slice(0, 3);
+  };
+  const lit = (c, k) =&gt; 'rgb(' + c.map(v =&gt; Math.min(255, v * k + Math.max(0, k - 1) * 40)).join() + ')';
+
+  function open() {
+    if (calm) return;
+    cancelAnimationFrame(frameId);
+    canvas ??= document.createElement('canvas');
+    box.append(canvas);
+    const css = getComputedStyle(box);
+    const cloth = rgb(css.getPropertyValue('--cloth').trim());
+    const hem = rgb(css.getPropertyValue('--hem').trim());
+    const time = +css.getPropertyValue('--time');
+    const w = box.clientWidth, h = box.clientHeight;
+    const dpr = Math.min(2, devicePixelRatio);
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext('2d');
+    const half = w / 2 + 8;
+    const folds = Math.max(3, Math.round(half / css.getPropertyValue('--fold')));
+    const SLICES = folds * 7, ROWS = 16;
+    const start = performance.now();
+
+    function frame(now) {
+      const t = Math.max(0, (now - start) / time);
+
+      // Where a thread of the cloth hangs: u is 0 at the wall and 1 at the middle, v is 0 at the top
+      const hang = (u, v) =&gt; {
+        const p = Math.min(1, Math.max(0, (t - .18 - v * v * .22) / .6));
+        const go = p &lt; .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2;
+        const sway = Math.sin(t * 11 + u * 5 - v * 2.4) * v * (5 + 16 * Math.sin(p * Math.PI));
+        return u * half * (1 - .78 * go) - half * .3 * go + sway * u;
+      };
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      for (const side of [1, -1]) {
+        ctx.setTransform(dpr * side, 0, 0, dpr, side &lt; 0 ? w * dpr : 0, 0);
+        for (let i = 0; i &lt; SLICES; i++) {
+          const a = i / SLICES, b = (i + 1) / SLICES;
+          const wave = Math.cos((i + .5) / 7 * Math.PI * 2);
+          const shade = .5 + wave * .36 + (wave &gt; .8 ? .35 : 0);
+          const strip = (from, to, color) =&gt; {
+            ctx.beginPath();
+            for (let r = 0; r &lt;= ROWS; r++) { const v = from + (to - from) * r / ROWS; ctx.lineTo(hang(a, v), v * h); }
+            for (let r = ROWS; r &gt;= 0; r--) { const v = from + (to - from) * r / ROWS; ctx.lineTo(hang(b, v) + .8, v * h); }
+            ctx.fillStyle = lit(color, shade);
+            ctx.fill();
+          };
+          strip(0, 1, cloth);
+          strip(.93, .965, hem);
+        }
+      }
+      if (t &lt; 1.02) frameId = requestAnimationFrame(frame);
+      else canvas.remove();
+    }
+    frame(start);
+  }
+
+  open();
+  box.addEventListener('replay', open);   // box.dispatchEvent(new Event('replay')) plays it again
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Curtain opening&quot; page intro in plain HTML, CSS and JavaScript with no libraries. Two theater curtains in #1f2ed1 cover a section, drawn on a canvas as vertical folds about 58px wide with soft light and shadow and a #ff9478 band near the hem. They sway for a moment, then sweep to both sides. The bottom of the cloth trails behind the top, and the folds bunch up as they move. The whole intro takes 3200ms, then the canvas is removed so the page is usable. Let a custom &quot;replay&quot; event play it again, and show the page straight away when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Intro and loading</h2><div class="more"><a href="../counter-burst/"><div class="media"><img src="../../shots/counter-burst.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Counter burst</h3></a><a href="../shape-grow/"><div class="media"><img src="../../shots/shape-grow.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Shape grows into page</h3></a><a href="../logo-draw/"><div class="media"><img src="../../shots/logo-draw.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Logo draws itself</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

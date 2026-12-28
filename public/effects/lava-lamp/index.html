@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lava lamp: free liquid effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Warm wax rises, cools, sinks and melts back together. Hold your pointer on the glass to heat it up. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/lava-lamp/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Lava lamp: free liquid effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Warm wax rises, cools, sinks and melts back together. Hold your pointer on the glass to heat it up. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/lava-lamp/"><meta property="og:image" content="https://mextension.shop/shots/lava-lamp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Lava lamp liquid effect","description":"Warm wax rises, cools, sinks and melts back together. Hold your pointer on the glass to heat it up.","url":"https://mextension.shop/effects/lava-lamp/","image":"https://mextension.shop/shots/lava-lamp.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="lava-lamp">
+ <header><a href="../../">Mextension</a><nav><a href="../../#lava-lamp" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Lava lamp</h1><p class="soft"><b class="lv">Advanced</b> Warm wax rises, cools, sinks and melts back together. Hold your pointer on the glass to heat it up.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/lava-lamp.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;lava-lamp&quot; role=&quot;img&quot; aria-label=&quot;Lava lamp&quot;&gt;
+  &lt;div class=&quot;cap&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;glass&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;base&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.lava-lamp {
+  --wax: #ff9478;
+  --speed: 1;
+  --size: 1;       /* size of the wax blobs */
+  height: 420px;
+  display: grid;
+  grid-template-rows: 9% 62% 19%;
+  align-content: center;
+  justify-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 60% 75% at 50% 55%, #0b1590, #000);
+}
+.lava-lamp .glass {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 5 / 8;
+  clip-path: polygon(27% 0, 73% 0, 100% 100%, 0 100%);
+  background: linear-gradient(90deg, #060b4a, #1f2ed1 45%, #060b4a);
+  touch-action: pan-y;
+}
+.lava-lamp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lava-lamp .glass::after {   /* shine */
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 5% 0 5% 0;
+  background: linear-gradient(98deg, transparent 27%, rgb(255 255 255 / .3) 30% 33%, transparent 37%);
+}
+.lava-lamp .cap,
+.lava-lamp .base {
+  height: 100%;
+  background: linear-gradient(90deg, #14141c, #8c98ff 35%, #2a2f55 60%, #14141c);
+}
+.lava-lamp .cap { aspect-ratio: 2.05; clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.lava-lamp .base { aspect-ratio: 2.1; clip-path: polygon(3% 0, 97% 0, 74% 45%, 100% 100%, 0 100%, 26% 45%); }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.lava-lamp').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const speed = +css.getPropertyValue('--speed'), size = +css.getPropertyValue('--size');
+  const glass = box.querySelector('.glass');
+  const canvas = glass.appendChild(document.createElement('canvas'));
+  const W = canvas.width = 125, H = canvas.height = 200;   // small, then stretched smoothly
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  ctx.fillStyle = css.getPropertyValue('--wax');
+  ctx.fillRect(0, 0, 1, 1);
+  const [R, G, B] = ctx.getImageData(0, 0, 1, 1).data;
+  const view = ctx.createImageData(W, H);
+  let visible = true, last = 0, finger = null;
+
+  const blobs = Array.from({ length: 9 }, (_, n) =&gt; ({
+    x: W * (.3 + .4 * Math.random()), y: H * (.15 + .8 * n / 9), vx: 0, vy: 0,
+    r: (9 + n * 7 % 9) * size, heat: Math.random(), k: Math.random() * 9
+  }));
+
+  function move(dt, t) {
+    for (const b of blobs) {
+      // Warm up at the bottom, cool down at the top, rise when warm
+      const place = b.y / H;
+      b.heat += ((place &gt; .8 ? 1.15 : place &lt; .22 ? -.2 : b.heat) - b.heat) * dt * .55;
+      if (finger &amp;&amp; Math.hypot(b.x - finger.x, b.y - finger.y) &lt; 45) b.heat += dt * 1.6;
+      b.heat = Math.min(1.5, b.heat - dt * .02);
+      b.vy += ((.5 - b.heat) * 34 - b.vy * .9) * dt;
+      b.vx += (Math.sin(t * .5 + b.k) * 7 - b.vx) * dt;
+      b.x += b.vx * dt;
+      b.y += b.vy * dt;
+      const wide = W * (.23 + .27 * b.y / H) - b.r * 1.2;   // the glass is narrow at the top
+      if (Math.abs(b.x - W / 2) &gt; wide) { b.x = W / 2 + Math.sign(b.x - W / 2) * Math.max(0, wide); b.vx *= -.4; }
+      if (b.y &gt; H - b.r * .4) { b.y = H - b.r * .4; b.vy = 0; }
+      if (b.y &lt; b.r * .6) { b.y = b.r * .6; b.vy = 0; }
+    }
+  }
+
+  function draw() {
+    const px = view.data;
+    for (let y = 0, i = 0; y &lt; H; y++) for (let x = 0; x &lt; W; x++, i += 4) {
+      // Add up the pull of every blob. Above 1 is wax, so close blobs melt together.
+      let f = 1.5 * Math.exp((y - H) / 16), gx = 0, gy = 0;
+      for (const b of blobs) {
+        const dx = x - b.x, dy = (y - b.y) * .86, d = dx * dx + dy * dy + 1, k = b.r * b.r / d;
+        f += k * k;
+        gx += dx * k * k / d;
+        gy += dy * k * k / d;
+      }
+      const alpha = Math.min(1, Math.max(0, (f - .82) / .3));
+      const thick = Math.min(1, (f - .8) * .55), long = Math.hypot(gx, gy) + 1e-6;
+      const light = .62 + .5 * y / H + (1 - thick) * (-gx * .5 - gy * .75) / long * .42;   // lit from the upper left, glowing below
+      px[i] = R * light + 255 * Math.max(0, light - 1);
+      px[i + 1] = G * light + 200 * Math.max(0, light - 1);
+      px[i + 2] = B * light + 160 * Math.max(0, light - 1);
+      px[i + 3] = alpha * 255;
+    }
+    ctx.putImageData(view, 0, 0);
+  }
+
+  function loop(now) {
+    if (!visible) return;
+    if (now - last &gt; 30) {
+      const dt = Math.min(.06, (now - last) / 1000) * speed * 1.6;
+      last = now;
+      move(dt, now / 1000 * speed);
+      draw();
+    }
+    requestAnimationFrame(loop);
+  }
+  const point = e =&gt; {
+    const r = glass.getBoundingClientRect();
+    finger = { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
+  };
+  glass.addEventListener('pointermove', point);
+  glass.addEventListener('pointerdown', point);
+  ['pointerleave', 'pointercancel'].forEach(type =&gt; glass.addEventListener(type, () =&gt; { finger = null; }));
+  for (let n = 0; n &lt; 90; n++) move(.05, n * .05);
+  draw();
+  if (!calm) new IntersectionObserver(([e]) =&gt; {   // rest while off screen
+    visible = e.isIntersecting;
+    if (visible) requestAnimationFrame(loop);
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Lava lamp&quot; effect in plain HTML, CSS and JavaScript with no libraries. Draw a tapered glass lamp with a metal cap and base using CSS clip-path, on a dark blue glow. Inside, nine blobs of #ff9478 wax at 100% of normal size float on a small canvas that is stretched smoothly. Give each blob a temperature: it warms near the bottom, cools near the top, rises when warm and sinks when cool. Draw them as metaballs, so blobs that come close melt together, with light from the upper left and a warm glow toward the bottom. Holding the pointer or finger on the glass heats the wax there. Keep the blobs inside the narrowing glass, run at 1x speed, pause while off screen, and show a still lamp when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Glass and liquid</h2><div class="more"><a href="../liquid-glass/"><div class="media"><img src="../../shots/liquid-glass.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Liquid glass</h3></a><a href="../gooey-blobs/"><div class="media"><img src="../../shots/gooey-blobs.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Gooey blobs</h3></a><a href="../water-ripples/"><div class="media"><img src="../../shots/water-ripples.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Water ripples</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel dissolve: free retro effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="The picture breaks into big square pixels from where you tap, and the next one shows through. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/pixel-dissolve/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Pixel dissolve: free retro effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="The picture breaks into big square pixels from where you tap, and the next one shows through. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/pixel-dissolve/"><meta property="og:image" content="https://mextension.shop/shots/pixel-dissolve.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Pixel dissolve retro effect","description":"The picture breaks into big square pixels from where you tap, and the next one shows through.","url":"https://mextension.shop/effects/pixel-dissolve/","image":"https://mextension.shop/shots/pixel-dissolve.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="pixel-dissolve">
+ <header><a href="../../">Mextension</a><nav><a href="../../#pixel-dissolve" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Pixel dissolve</h1><p class="soft"><b class="lv">Easy</b> The picture breaks into big square pixels from where you tap, and the next one shows through.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/pixel-dissolve.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ffffff"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;pixel-dissolve&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Show next picture&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.pixel-dissolve {
+  /* Swap these for your own: url(&quot;one.jpg&quot;), in the same shape as the box */
+  --picture-1:
+    radial-gradient(circle at 30% 40%, #ff9478 0 15%, transparent 15.4%),
+    radial-gradient(ellipse 80% 50% at 80% 108%, #000 0 99%, transparent),
+    linear-gradient(#0b1590, #2a3be0);
+  --picture-2:
+    radial-gradient(circle at 72% 100%, #000 0 26%, #0b1590 26.4% 44%, #2a3be0 44.4% 62%, transparent 62.4%),
+    linear-gradient(#ff9478, #ffb8a4);
+  --picture-3:
+    radial-gradient(circle at 57% 42%, #000 0 20%, transparent 20.4%),
+    radial-gradient(circle at 50% 48%, #ffffff 0 24%, transparent 24.4%),
+    linear-gradient(#000, #0b1590);
+  --flash: #ffffff;
+  --pixel: 38;    /* pixel size */
+  --time: 1000;  /* milliseconds */
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--picture-1);
+}
+.pixel-dissolve i { position: absolute; pointer-events: none; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.pixel-dissolve').forEach(box =&gt; {
+  const PICTURES = 3;
+  let now = 1, busy = false;
+
+  async function swap(x, y) {
+    if (busy) return;
+    const css = getComputedStyle(box);
+    const next = now % PICTURES + 1;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      busy = true;
+      const w = box.clientWidth, h = box.clientHeight;
+      const time = +css.getPropertyValue('--time');
+      const flash = css.getPropertyValue('--flash');
+      const cols = Math.ceil(w / css.getPropertyValue('--pixel'));
+      const rows = Math.ceil(h / css.getPropertyValue('--pixel'));
+      const cw = w / cols, ch = h / rows;
+      const far = Math.hypot(Math.max(x, w - x), Math.max(y, h - y));
+      const cover = document.createDocumentFragment();
+      const done = [];
+
+      // Cover the box with squares that each show their part of the old picture
+      for (let r = 0; r &lt; rows; r++) for (let c = 0; c &lt; cols; c++) {
+        const bit = cover.appendChild(document.createElement('i'));
+        bit.style.cssText = `left:${c * cw}px; top:${r * ch}px; width:${cw + .6}px; height:${ch + .6}px;
+          background:var(--picture-${now}); background-size:${w}px ${h}px; background-position:${-c * cw}px ${-r * ch}px`;
+        const away = Math.hypot((c + .5) * cw - x, (r + .5) * ch - y) / far;
+        done.push([bit, (away * .6 + Math.random() * .4) * time]);
+      }
+      box.append(cover);
+      box.style.background = `var(--picture-${next})`;
+
+      await Promise.all(done.map(([bit, delay]) =&gt; {
+        const colored = `inset 0 0 0 99px ${flash}`;
+        return bit.animate(
+          [{ boxShadow: colored, opacity: 1 }, { boxShadow: colored, opacity: 0 }],
+          { duration: 130, delay, easing: 'steps(1, end)', fill: 'forwards' }
+        ).finished;
+      }));
+      done.forEach(([bit]) =&gt; bit.remove());
+      busy = false;
+    }
+    box.style.background = `var(--picture-${next})`;
+    now = next;
+  }
+
+  box.addEventListener('click', e =&gt; {
+    const r = box.getBoundingClientRect();
+    swap(e.clientX - r.left, e.clientY - r.top);
+  });
+  box.addEventListener('keydown', e =&gt; {
+    if (e.key !== 'Enter' &amp;&amp; e.key !== ' ') return;
+    e.preventDefault();
+    swap(box.clientWidth / 2, box.clientHeight / 2);
+  });
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Pixel dissolve&quot; picture transition in plain HTML, CSS and JavaScript with no libraries. Clicking or tapping the picture covers it with a grid of squares about 38px wide that each show their own part of the old picture, and puts the next picture underneath. The squares then flash #ffffff for 130ms and vanish one by one, starting near the click and spreading outward with some randomness, over about 1000ms. Loop through three pictures, ignore clicks while it is running, support Enter and Space, and switch instantly when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Pixel and retro</h2><div class="more"><a href="../live-ascii/"><div class="media"><img src="../../shots/live-ascii.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Live ASCII art</h3></a><a href="../old-tv/"><div class="media"><img src="../../shots/old-tv.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Old TV screen</h3></a><a href="../dithering/"><div class="media"><img src="../../shots/dithering.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Dithering</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

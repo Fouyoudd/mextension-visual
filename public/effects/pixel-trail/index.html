@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pixel trail: free cursor effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Your pointer lights up chunky pixels that shrink away in steps behind it. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/pixel-trail/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Pixel trail: free cursor effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Your pointer lights up chunky pixels that shrink away in steps behind it. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/pixel-trail/"><meta property="og:image" content="https://mextension.shop/shots/pixel-trail.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Pixel trail cursor effect","description":"Your pointer lights up chunky pixels that shrink away in steps behind it.","url":"https://mextension.shop/effects/pixel-trail/","image":"https://mextension.shop/shots/pixel-trail.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="pixel-trail">
+ <header><a href="../../">Mextension</a><nav><a href="../../#pixel-trail" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Pixel trail</h1><p class="soft"><b class="lv">Easy</b> Your pointer lights up chunky pixels that shrink away in steps behind it.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/pixel-trail.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;pixel-trail&quot;&gt;
+  &lt;h2&gt;Leave a mark&lt;/h2&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.pixel-trail {
+  --fresh: #ff9478;    /* new pixels */
+  --old: #2a3be0;      /* pixels about to disappear */
+  --pixel: 30;       /* pixel size */
+  --time: 900;       /* how long a pixel stays, in milliseconds */
+  position: relative;
+  height: 420px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  touch-action: pan-y;
+}
+.pixel-trail canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pixel-trail h2 {
+  position: relative;
+  margin: 0;
+  color: #fff;
+  font: 800 clamp(40px, 10vw, 110px)/1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.pixel-trail').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) return;
+  const css = getComputedStyle(box);
+  const fresh = css.getPropertyValue('--fresh'), old = css.getPropertyValue('--old');
+  const size = +css.getPropertyValue('--pixel'), time = +css.getPropertyValue('--time');
+  const canvas = document.createElement('canvas');
+  box.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  const lit = new Map();   // &quot;column,row&quot; -&gt; when it switches off
+  let from = null, running = false;
+
+  function light(x, y, now) {
+    const c = Math.floor(x / size), r = Math.floor(y / size);
+    lit.set(c + ',' + r, now + time);
+    if (Math.random() &lt; .3) {   // a few stray pixels make the edge ragged
+      const key = (c + Math.round(Math.random() * 2 - 1)) + ',' + (r + Math.round(Math.random() * 2 - 1));
+      if (!lit.has(key)) lit.set(key, now + time * (.3 + Math.random() * .4));
+    }
+  }
+
+  function frame(now) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const [key, end] of lit) {
+      const left = Math.ceil((end - now) / time * 5) / 5;   // five steps, no smooth fading
+      if (left &lt;= 0) { lit.delete(key); continue; }
+      const [c, r] = key.split(',');
+      const s = Math.round(size * Math.min(1, left + .2));
+      ctx.fillStyle = left &gt; .5 ? fresh : old;
+      ctx.fillRect(c * size + (size - s) / 2, r * size + (size - s) / 2, s, s);
+    }
+    running = lit.size &gt; 0;
+    if (running) requestAnimationFrame(frame);
+  }
+
+  const move = e =&gt; {
+    const b = box.getBoundingClientRect(), now = performance.now();
+    const x = e.clientX - b.left, y = e.clientY - b.top;
+    from ??= { x, y };
+    // Fill the gap since the last position, so fast moves leave no holes
+    const steps = Math.ceil(Math.hypot(x - from.x, y - from.y) / size) + 1;
+    for (let n = 1; n &lt;= steps; n++) light(from.x + (x - from.x) * n / steps, from.y + (y - from.y) * n / steps, now);
+    from = { x, y };
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  };
+  box.addEventListener('pointermove', move);
+  box.addEventListener('pointerdown', e =&gt; { from = null; move(e); });
+  box.addEventListener('pointerleave', () =&gt; { from = null; });
+  new ResizeObserver(() =&gt; {
+    canvas.width = box.clientWidth;
+    canvas.height = box.clientHeight;
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Pixel trail&quot; cursor effect in plain HTML, CSS and JavaScript with no libraries. A section is covered by an invisible grid of 30px squares on a canvas. The square under the pointer or finger lights up in #ff9478, plus a few random neighbors for a ragged edge. Each pixel lasts 900ms, shrinks in five hard steps with no smooth fading, and turns #2a3be0 halfway through. Fill in the squares between two pointer positions so fast moves leave no gaps. Show a headline on top with mix-blend-mode difference. Only run the loop while pixels are lit, and turn the effect off when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Cursor</h2><div class="more"><a href="../magnetic-ring/"><div class="media"><img src="../../shots/magnetic-ring.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Magnetic ring</h3></a><a href="../flashlight-reveal/"><div class="media"><img src="../../shots/flashlight-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Flashlight reveal</h3></a><a href="../smoke-trail/"><div class="media"><img src="../../shots/smoke-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Smoke trail</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

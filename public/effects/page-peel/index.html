@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page peel: free page transition in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Grab the curled corner and peel the page off like a sticker, or just tap to let it turn by itself. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/page-peel/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Page peel: free page transition in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Grab the curled corner and peel the page off like a sticker, or just tap to let it turn by itself. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/page-peel/"><meta property="og:image" content="https://mextension.shop/shots/page-peel.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Page peel page transition","description":"Grab the curled corner and peel the page off like a sticker, or just tap to let it turn by itself.","url":"https://mextension.shop/effects/page-peel/","image":"https://mextension.shop/shots/page-peel.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="page-peel">
+ <header><a href="../../">Mextension</a><nav><a href="../../#page-peel" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Page peel</h1><p class="soft"><b class="lv">Advanced</b> Grab the curled corner and peel the page off like a sticker, or just tap to let it turn by itself.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/page-peel.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;page-peel&quot; tabindex=&quot;0&quot; role=&quot;button&quot; aria-label=&quot;Turn the page&quot;&gt;
+  &lt;section&gt;&lt;h2&gt;Peel me&lt;/h2&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;Page two&lt;/h2&gt;&lt;/section&gt;
+  &lt;section&gt;&lt;h2&gt;The end&lt;/h2&gt;&lt;/section&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.page-peel {
+  --back: #ff9478;     /* the back of the paper */
+  --time: 1100;    /* milliseconds */
+  --corner: 70;    /* curled corner in pixels */
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.page-peel section { position: absolute; inset: 0; display: grid; place-items: center; }
+.page-peel h2 {
+  margin: 0;
+  font: 800 clamp(44px, 12vw, 130px)/1 system-ui, sans-serif;
+  letter-spacing: -.05em;
+}
+.page-peel section:nth-of-type(1) { background: #0b1590; color: #fff; }
+.page-peel section:nth-of-type(2) { background: #000; color: #fff; }
+.page-peel section:nth-of-type(3) { background: #1f2ed1; color: #fff; }
+.page-peel canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.page-peel').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const back = css.getPropertyValue('--back'), time = +css.getPropertyValue('--time');
+  const rest = +css.getPropertyValue('--corner');
+  const pages = [...box.querySelectorAll('section')];
+  const canvas = box.appendChild(document.createElement('canvas'));
+  const ctx = canvas.getContext('2d');
+  let w, h, now = 0, busy = false, drag = null, tip = { x: 0, y: 0 };
+
+  // Where the corner sits when nobody touches it, and when the page is gone
+  const home = () =&gt; ({ x: w - rest, y: h - rest * .8 });
+  const gone = () =&gt; ({ x: -w * 1.3 - h * .7, y: h * .6 });
+
+  function draw() {
+    const page = pages[now];
+    pages.forEach((p, n) =&gt; { p.style.zIndex = n === now ? 2 : n === (now + 1) % pages.length ? 1 : 0; });
+    ctx.clearRect(0, 0, w, h);
+    const long = Math.hypot(w - tip.x, h - tip.y);
+    if (long &lt; 2) return page.style.clipPath = '';
+
+    // The fold is halfway between the real corner and where the corner is now
+    const nx = (w - tip.x) / long, ny = (h - tip.y) / long;
+    const mx = (w + tip.x) / 2, my = (h + tip.y) / 2;
+    const side = p =&gt; (p[0] - mx) * nx + (p[1] - my) * ny;
+    const cut = keep =&gt; {   // the part of the page on one side of the fold
+      const out = [], all = [[0, 0], [w, 0], [w, h], [0, h]];
+      all.forEach((a, i) =&gt; {
+        const b = all[(i + 1) % 4], sa = side(a) * keep, sb = side(b) * keep;
+        if (sa &gt;= 0) out.push(a);
+        if (sa * sb &lt; 0) out.push([a[0] + (b[0] - a[0]) * sa / (sa - sb), a[1] + (b[1] - a[1]) * sa / (sa - sb)]);
+      });
+      return out;
+    };
+    const flat = cut(-1), lifted = cut(1);
+    page.style.clipPath = 'polygon(' + (flat.length ? flat.map(p =&gt; p[0] + 'px ' + p[1] + 'px').join() : '0 0') + ')';
+
+    const shape = points =&gt; {
+      ctx.beginPath();
+      points.forEach(p =&gt; ctx.lineTo(p[0], p[1]));
+      ctx.closePath();
+    };
+    const along = (from, to, stops) =&gt; {
+      const g = ctx.createLinearGradient(mx + nx * from, my + ny * from, mx + nx * to, my + ny * to);
+      stops.forEach(([at, color]) =&gt; g.addColorStop(at, color));
+      return g;
+    };
+    // Shadow on the page below
+    shape(lifted);
+    ctx.fillStyle = along(0, Math.min(90, long * .6), [[0, 'rgba(0,0,0,.55)'], [1, 'rgba(0,0,0,0)']]);
+    ctx.fill();
+    // The lifted part, mirrored over the fold, with light on the bend
+    shape(lifted.map(p =&gt; { const s = side(p) * 2; return [p[0] - nx * s, p[1] - ny * s]; }));
+    ctx.save();
+    ctx.shadowColor = 'rgba(0,0,0,.5)';
+    ctx.shadowBlur = 26;
+    ctx.fillStyle = back;
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = along(0, -Math.min(170, long / 2), [[0, 'rgba(0,0,0,.45)'], [.16, 'rgba(0,0,0,.1)'], [.34, 'rgba(255,255,255,.55)'], [.6, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,.14)']]);
+    ctx.fill();
+  }
+
+  function glide(goal, ms, done) {
+    const from = { ...tip }, start = performance.now(), arc = ms &gt; 500 ? h * .3 : 0;
+    busy = true;
+    (function frame() {
+      const p = Math.min(1, (performance.now() - start) / ms);
+      const e = p &lt; .5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
+      tip = { x: from.x + (goal.x - from.x) * e, y: from.y + (goal.y - from.y) * e - Math.sin(p * Math.PI) * arc };
+      draw();
+      if (p &lt; 1) return requestAnimationFrame(frame);
+      busy = false;
+      done?.();
+    })();
+  }
+  function turn() {
+    if (busy) return;
+    const finish = () =&gt; {
+      pages[now].style.clipPath = '';
+      now = (now + 1) % pages.length;
+      tip = { x: w, y: h };
+      calm ? (tip = home(), draw()) : glide(home(), 300);
+    };
+    calm ? finish() : glide(gone(), time, finish);
+  }
+
+  const at = e =&gt; {
+    const r = box.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  box.addEventListener('pointerdown', e =&gt; { if (!busy) drag = { ...at(e), moved: false }; });
+  box.addEventListener('pointermove', e =&gt; {
+    if (!drag) return;
+    const p = at(e);
+    if (!drag.moved &amp;&amp; Math.hypot(p.x - drag.x, p.y - drag.y) &lt; 8) return;
+    if (!drag.moved) { drag.moved = true; try { box.setPointerCapture(e.pointerId); } catch {} }
+    if (calm) return;
+    tip = { x: Math.min(w - 4, p.x), y: Math.min(h - 4, p.y) };
+    draw();
+  });
+  const drop = () =&gt; {
+    if (!drag) return;
+    const { moved } = drag;
+    drag = null;
+    if (!moved) return turn();
+    tip.x &lt; w * .55 || calm ? turn() : glide(home(), 300);
+  };
+  box.addEventListener('pointerup', drop);
+  box.addEventListener('pointercancel', () =&gt; { if (drag?.moved) glide(home(), 300); drag = null; });
+  box.addEventListener('keydown', e =&gt; {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); turn(); }
+  });
+  new ResizeObserver(() =&gt; {
+    const dpr = Math.min(2, devicePixelRatio);
+    w = box.clientWidth;
+    h = box.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!busy) { tip = home(); draw(); }
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Page peel&quot; section transition in plain HTML, CSS and JavaScript with no libraries. Several full-size sections lie on top of each other like sheets of paper. The bottom right corner of the top sheet is always curled by about 70px. Visitors can drag to peel the sheet: the fold is the line halfway between the real corner and the pointer, the flat part is cut with a clip-path polygon, and the lifted part is mirrored over the fold on a canvas. The back of the paper is #ff9478 with light and shade along the bend, plus soft shadows. Letting go past the middle finishes the turn, otherwise the sheet falls back. A tap, Enter or Space turns the page by itself in 1100ms. Loop through the sections, and switch without movement when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Transitions</h2><div class="more"><a href="../ripple-swap/"><div class="media"><img src="../../shots/ripple-swap.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Ripple swap</h3></a><a href="../strip-slices/"><div class="media"><img src="../../shots/strip-slices.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Strip slices</h3></a><a href="../glitch-cut/"><div class="media"><img src="../../shots/glitch-cut.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Glitch cut</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

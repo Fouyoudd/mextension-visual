@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flashlight reveal: free cursor effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="The room is dark. Sweep a flashlight beam across the wall to find what is written there. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/flashlight-reveal/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Flashlight reveal: free cursor effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="The room is dark. Sweep a flashlight beam across the wall to find what is written there. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/flashlight-reveal/"><meta property="og:image" content="https://mextension.shop/shots/flashlight-reveal.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Flashlight reveal cursor effect","description":"The room is dark. Sweep a flashlight beam across the wall to find what is written there.","url":"https://mextension.shop/effects/flashlight-reveal/","image":"https://mextension.shop/shots/flashlight-reveal.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="flashlight-reveal">
+ <header><a href="../../">Mextension</a><nav><a href="../../#flashlight-reveal" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Flashlight reveal</h1><p class="soft"><b class="lv">Easy</b> The room is dark. Sweep a flashlight beam across the wall to find what is written there.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/flashlight-reveal.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;flashlight&quot;&gt;
+  &lt;p class=&quot;dark&quot;&gt;Nothing to see here&lt;/p&gt;
+  &lt;div class=&quot;lit&quot;&gt;
+    &lt;p&gt;You found the secret&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;beam&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.flashlight {
+  --light: #ff9478;
+  --spot: 150px;     /* size of the light */
+  --follow: 0.13;   /* how fast the light follows, 0 to 1 */
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: #000;
+  cursor: none;
+  touch-action: pan-y;
+}
+.flashlight .dark,
+.flashlight .lit { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
+.flashlight p {
+  margin: 0;
+  padding: 0 6%;
+  text-align: center;
+  font: 800 clamp(38px, 9vw, 100px)/1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+}
+.flashlight .dark { color: #0a0f4a; }
+.flashlight .lit {   /* only the part under the light can be seen */
+  color: #000;
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / .28) 0 3px, transparent 3px 44px),
+    var(--light);
+  -webkit-mask: radial-gradient(circle var(--spot) at var(--x) var(--y), #000 45%, rgb(0 0 0 / .5) 72%, transparent);
+  mask: radial-gradient(circle var(--spot) at var(--x) var(--y), #000 45%, rgb(0 0 0 / .5) 72%, transparent);
+}
+.flashlight .beam {   /* light in the air between your hand and the wall */
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: var(--long, 0px);
+  height: calc(var(--spot) * 1.7);
+  margin-top: calc(var(--spot) * -.85);
+  background: linear-gradient(90deg, var(--light), transparent);
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+  opacity: .3;
+  transform-origin: 0 50%;
+  transform: rotate(var(--turn, -90deg));
+  pointer-events: none;
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.flashlight').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const follow = calm ? 1 : +getComputedStyle(box).getPropertyValue('--follow');
+  const lit = box.querySelector('.lit'), beam = box.querySelector('.beam');
+  let x = box.clientWidth / 2, y = box.clientHeight / 2, tx = x, ty = y, running = false;
+
+  function frame() {
+    x += (tx - x) * follow;
+    y += (ty - y) * follow;
+    const dx = x - box.clientWidth / 2, dy = y - box.clientHeight;
+    box.style.setProperty('--x', x + 'px');
+    box.style.setProperty('--y', y + 'px');
+    box.style.setProperty('--long', Math.hypot(dx, dy) + 'px');
+    box.style.setProperty('--turn', Math.atan2(dy, dx) + 'rad');
+    running = Math.hypot(tx - x, ty - y) &gt; .2;
+    if (running) requestAnimationFrame(frame);
+  }
+  const wake = () =&gt; { if (!running) { running = true; requestAnimationFrame(frame); } };
+  const move = e =&gt; {
+    const r = box.getBoundingClientRect();
+    tx = e.clientX - r.left;
+    ty = e.clientY - r.top;
+    wake();
+  };
+  box.addEventListener('pointermove', move);
+  box.addEventListener('pointerdown', move);
+
+  // The battery is a little loose: a short flicker when you tap
+  const flicker = () =&gt; {
+    if (calm) return;
+    const on = [0, 1, .2, 1, .6, 1];
+    lit.animate({ opacity: on }, { duration: 420, easing: 'steps(1, end)' });
+    beam.animate({ opacity: on.map(v =&gt; v * .3) }, { duration: 420, easing: 'steps(1, end)' });
+  };
+  box.addEventListener('pointerdown', flicker);
+  new ResizeObserver(() =&gt; {
+    tx = Math.min(tx, box.clientWidth) || box.clientWidth / 2;
+    ty = Math.min(ty, box.clientHeight) || box.clientHeight / 2;
+    wake();
+  }).observe(box);
+  flicker();
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Flashlight reveal&quot; cursor effect in plain HTML, CSS and JavaScript with no libraries. A black section shows a barely visible dark blue sentence. On top sits a second layer with a #ff9478 wall and a different, secret sentence in black, hidden by a radial-gradient mask so it only shows inside a soft circle with a 150px radius. The circle follows the pointer or finger with a soft delay at 1x speed. Draw a faint cone of light from the bottom center of the section to the circle that turns and stretches as it moves. Tapping makes the light flicker for 420ms. Remove the delay and the flicker when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Cursor</h2><div class="more"><a href="../pixel-trail/"><div class="media"><img src="../../shots/pixel-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Pixel trail</h3></a><a href="../magnetic-ring/"><div class="media"><img src="../../shots/magnetic-ring.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Magnetic ring</h3></a><a href="../smoke-trail/"><div class="media"><img src="../../shots/smoke-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Smoke trail</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

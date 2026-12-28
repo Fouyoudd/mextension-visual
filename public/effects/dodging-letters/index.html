@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dodging letters: free text effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="The letters are shy. They jump out of the way of your pointer, spin, and sneak back when it is gone. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/dodging-letters/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Dodging letters: free text effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="The letters are shy. They jump out of the way of your pointer, spin, and sneak back when it is gone. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/dodging-letters/"><meta property="og:image" content="https://mextension.shop/shots/dodging-letters.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Dodging letters text effect","description":"The letters are shy. They jump out of the way of your pointer, spin, and sneak back when it is gone.","url":"https://mextension.shop/effects/dodging-letters/","image":"https://mextension.shop/shots/dodging-letters.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="dodging-letters">
+ <header><a href="../../">Mextension</a><nav><a href="../../#dodging-letters" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Dodging letters</h1><p class="soft"><b class="lv">Easy</b> The letters are shy. They jump out of the way of your pointer, spin, and sneak back when it is gone.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/dodging-letters.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;dodging&quot;&gt;Please do not touch the letters&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.dodging {
+  --scared: #ff9478;   /* color of a letter that is running away */
+  --reach: 120;       /* how close you can get, in pixels */
+  --speed: 1;
+  height: 420px;
+  box-sizing: border-box;
+  padding: 5%;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 0 .26em;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font: 800 clamp(44px, 9.5vw, 108px)/1.02 system-ui, sans-serif;
+  letter-spacing: -.03em;
+  cursor: crosshair;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dodging span { display: inline-block; white-space: nowrap; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.dodging').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) return;
+  const css = getComputedStyle(box);
+  const reach = +css.getPropertyValue('--reach'), speed = +css.getPropertyValue('--speed');
+  const scared = css.getPropertyValue('--scared');
+
+  // One span per word, one span per letter
+  const text = box.textContent.trim();
+  box.setAttribute('role', 'text');
+  box.setAttribute('aria-label', text);
+  const letters = [];
+  box.replaceChildren(...text.split(/\s+/).map(word =&gt; {
+    const wrap = document.createElement('span');
+    wrap.setAttribute('aria-hidden', 'true');
+    for (const ch of word) {
+      const el = wrap.appendChild(document.createElement('span'));
+      el.textContent = ch;
+      letters.push({ el, x: 0, y: 0, vx: 0, vy: 0, a: 0, side: Math.random() &lt; .5 ? -1 : 1, calmAt: 0 });
+    }
+    return wrap;
+  }));
+
+  const mouse = { x: -999, y: -999 };
+  let running = false, last = 0;
+
+  function frame(now) {
+    const dt = Math.min(.03, (now - last) / 1000) * speed;
+    last = now;
+    let moving = 0;
+    const b = box.getBoundingClientRect();
+    for (const l of letters) {
+      if (!l.home) {
+        const r = l.el.getBoundingClientRect();
+        l.home = { x: r.left - b.left + r.width / 2 - l.x, y: r.top - b.top + r.height / 2 - l.y };
+      }
+      const dx = l.home.x + l.x - mouse.x, dy = l.home.y + l.y - mouse.y, d = Math.hypot(dx, dy) || 1;
+      if (d &lt; reach) {   // run, and slip around the side
+        const fear = (1 - d / reach) * 5200;
+        l.vx += (dx / d - dy / d * .5 * l.side) * fear * dt;
+        l.vy += (dy / d + dx / d * .5 * l.side) * fear * dt;
+        l.calmAt = now + 350;
+      }
+      // Wait a moment before going home, and go slowly at first
+      const pull = now &lt; l.calmAt ? 12 : 70;
+      l.vx += (-l.x * pull - l.vx * 7) * dt;
+      l.vy += (-l.y * pull - l.vy * 7) * dt;
+      l.x += l.vx * dt;
+      l.y += l.vy * dt;
+      l.a += (l.vx * .06 + l.x * .12 - l.a) * Math.min(1, dt * 10);
+      const away = Math.hypot(l.x, l.y);
+      l.el.style.transform = 'translate(' + l.x.toFixed(1) + 'px,' + l.y.toFixed(1) + 'px) rotate(' + l.a.toFixed(1) + 'deg)';
+      l.el.style.color = away &gt; 14 ? scared : '';
+      moving += away + Math.abs(l.vx) + Math.abs(l.vy);
+    }
+    running = moving &gt; .5;
+    if (running) requestAnimationFrame(frame);
+    else letters.forEach(l =&gt; { l.el.style.transform = ''; l.x = l.y = l.vx = l.vy = l.a = 0; });
+  }
+
+  const move = e =&gt; {
+    const r = box.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  };
+  const leave = () =&gt; { mouse.x = mouse.y = -999; };
+  box.addEventListener('pointermove', move);
+  box.addEventListener('pointerdown', move);
+  box.addEventListener('pointerleave', leave);
+  box.addEventListener('pointercancel', leave);
+  addEventListener('resize', () =&gt; letters.forEach(l =&gt; { l.home = null; }));
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Dodging letters&quot; text effect in plain HTML, CSS and JavaScript with no libraries. A large white headline on black is split into letters without breaking words. When the pointer or finger comes within 120px of a letter, the letter runs away, slips around the side, leans into its movement, and turns #ff9478. It waits about a third of a second after the danger has passed, then springs back to its place. Run it at 1x speed. Stop the loop when every letter is home, keep the full sentence readable for screen readers, and leave the headline still when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Text</h2><div class="more"><a href="../falling-letters/"><div class="media"><img src="../../shots/falling-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Falling letters</h3></a><a href="../scramble-decode/"><div class="media"><img src="../../shots/scramble-decode.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Scramble decode</h3></a><a href="../split-flap-board/"><div class="media"><img src="../../shots/split-flap-board.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Split-flap board</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

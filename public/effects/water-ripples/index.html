@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water ripples: free liquid effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A pool with real moving waves. They bend the picture below, bounce off the edges and cross each other. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/water-ripples/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Water ripples: free liquid effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A pool with real moving waves. They bend the picture below, bounce off the edges and cross each other. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/water-ripples/"><meta property="og:image" content="https://mextension.shop/shots/water-ripples.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Water ripples liquid effect","description":"A pool with real moving waves. They bend the picture below, bounce off the edges and cross each other.","url":"https://mextension.shop/effects/water-ripples/","image":"https://mextension.shop/shots/water-ripples.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="water-ripples">
+ <header><a href="../../">Mextension</a><nav><a href="../../#water-ripples" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Water ripples</h1><p class="soft"><b class="lv">Advanced</b> A pool with real moving waves. They bend the picture below, bounce off the edges and cross each other.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/water-ripples.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;water-ripples&quot; data-text=&quot;Dip in&quot; role=&quot;img&quot; aria-label=&quot;Dip in, written at the bottom of a pool&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.water-ripples {
+  --color: #ff9478;       /* the words under water */
+  --drop: 16;          /* size of a drop, in pixels */
+  --speed: 1;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: #0b1590;
+  touch-action: pan-y;
+}
+.water-ripples canvas { position: absolute; inset: 0; width: 100%; height: 100%; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.water-ripples').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const speed = +css.getPropertyValue('--speed');
+  const canvas = box.appendChild(document.createElement('canvas'));
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const SCALE = 2;   // one water cell is 2 by 2 pixels
+  const drop = Math.max(2, css.getPropertyValue('--drop') / SCALE);
+  let w = 0, h = 0, now, before, floor, view, out, visible = true, last = 0, owed = 0, rain = 0;
+
+  // The picture under the water. Use ctx.drawImage here for your own photo.
+  function paint() {
+    ctx.fillStyle = '#0b1590';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#2433c4';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    for (let x = 0; x &lt; w; x += 22) { ctx.moveTo(x, 0); ctx.lineTo(x, h); }
+    for (let y = 0; y &lt; h; y += 22) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
+    ctx.stroke();
+    ctx.fillStyle = css.getPropertyValue('--color');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 ' + Math.min(w * .27, h * .6) + 'px system-ui, sans-serif';
+    ctx.fillText(box.dataset.text, w / 2, h / 2);
+  }
+
+  function poke(x, y, power) {
+    const cx = x / SCALE, cy = y / SCALE;
+    for (let j = Math.max(1, Math.floor(cy - drop)); j &lt; Math.min(h - 1, cy + drop); j++)
+      for (let i = Math.max(1, Math.floor(cx - drop)); i &lt; Math.min(w - 1, cx + drop); i++) {
+        const d = Math.hypot(i - cx, j - cy) / drop;
+        if (d &lt; 1) now[j * w + i] -= power * (.5 + .5 * Math.cos(d * Math.PI));
+      }
+  }
+
+  // Each cell moves toward the average of its neighbors and overshoots: that is a wave
+  function flow() {
+    for (let y = 1; y &lt; h - 1; y++) for (let i = y * w + 1, end = y * w + w - 1; i &lt; end; i++)
+      before[i] = ((now[i - 1] + now[i + 1] + now[i - w] + now[i + w]) / 2 - before[i]) * .986;
+    [now, before] = [before, now];
+  }
+
+  function draw() {
+    for (let y = 1; y &lt; h - 1; y++) for (let x = 1; x &lt; w - 1; x++) {
+      const i = y * w + x;
+      const sx = now[i - 1] - now[i + 1], sy = now[i - w] - now[i + w];
+      // A sloped surface shows the floor from a different place, and catches light
+      const fx = Math.min(w - 1, Math.max(0, x + (sx * .55 | 0))), fy = Math.min(h - 1, Math.max(0, y + (sy * .55 | 0)));
+      const p = floor[fy * w + fx], light = (sx + sy) * 2.6;
+      let r = (p &amp; 255) + light, g = (p &gt;&gt; 8 &amp; 255) + light, b = (p &gt;&gt; 16 &amp; 255) + light * 1.2;
+      r = r &lt; 0 ? 0 : r &gt; 255 ? 255 : r;
+      g = g &lt; 0 ? 0 : g &gt; 255 ? 255 : g;
+      b = b &lt; 0 ? 0 : b &gt; 255 ? 255 : b;
+      out[i] = 0xff000000 | b &lt;&lt; 16 | g &lt;&lt; 8 | r;
+    }
+    ctx.putImageData(view, 0, 0);
+  }
+
+  function loop(t) {
+    if (!visible) return;
+    owed = Math.min(4, owed + (t - last) / 1000 * 75 * speed);
+    last = t;
+    if (t &gt; rain) { rain = t + 1400 + Math.random() * 1200; poke(Math.random() * w * SCALE, Math.random() * h * SCALE, 26); }
+    for (; owed &gt;= 1; owed--) flow();
+    draw();
+    requestAnimationFrame(loop);
+  }
+
+  let from = null;
+  const touch = power =&gt; e =&gt; {
+    if (calm) return;
+    const r = box.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const steps = from ? Math.min(12, Math.ceil(Math.hypot(x - from.x, y - from.y) / 10)) : 1;
+    for (let n = 1; n &lt;= steps; n++) poke(from ? from.x + (x - from.x) * n / steps : x, from ? from.y + (y - from.y) * n / steps : y, power);
+    from = { x, y };
+  };
+  box.addEventListener('pointermove', touch(5));
+  box.addEventListener('pointerdown', e =&gt; { from = null; touch(60)(e); });
+  box.addEventListener('pointerleave', () =&gt; { from = null; });
+
+  new ResizeObserver(() =&gt; {
+    w = canvas.width = Math.ceil(box.clientWidth / SCALE);
+    h = canvas.height = Math.ceil(box.clientHeight / SCALE);
+    if (w &lt; 3 || h &lt; 3) return;
+    now = new Float32Array(w * h);
+    before = new Float32Array(w * h);
+    paint();
+    view = ctx.getImageData(0, 0, w, h);
+    out = new Uint32Array(view.data.buffer);
+    floor = out.slice();
+  }).observe(box);
+  if (!calm) new IntersectionObserver(([e]) =&gt; {   // rest while off screen
+    visible = e.isIntersecting &amp;&amp; w &gt; 2;
+    last = performance.now();
+    if (visible) requestAnimationFrame(loop);
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Water ripples&quot; effect in plain HTML, CSS and JavaScript with no libraries. Show a dark blue tiled pool floor with a large #ff9478 headline under water, drawn on a canvas at half resolution. Simulate the surface as a height grid with two buffers: each cell moves toward the average of its four neighbors, overshoots, and slowly loses energy, so waves spread, bounce off the edges and cross each other. Use the slope of the surface to shift which floor pixel is shown and to add light and dark. Moving the pointer or finger leaves a wake, tapping makes a big splash, drops are 16px in radius, and a random raindrop falls every two seconds or so. Run at 1x speed, pause while off screen, rebuild on resize, and show still water when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Glass and liquid</h2><div class="more"><a href="../liquid-glass/"><div class="media"><img src="../../shots/liquid-glass.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Liquid glass</h3></a><a href="../gooey-blobs/"><div class="media"><img src="../../shots/gooey-blobs.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Gooey blobs</h3></a><a href="../lava-lamp/"><div class="media"><img src="../../shots/lava-lamp.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Lava lamp</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

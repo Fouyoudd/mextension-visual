@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Topographic lines: free animated background in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A living contour map. The land slowly shifts, and a new hill rises wherever you point. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/topographic-lines/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Topographic lines: free animated background in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A living contour map. The land slowly shifts, and a new hill rises wherever you point. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/topographic-lines/"><meta property="og:image" content="https://mextension.shop/shots/topographic-lines.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Topographic lines animated background","description":"A living contour map. The land slowly shifts, and a new hill rises wherever you point.","url":"https://mextension.shop/effects/topographic-lines/","image":"https://mextension.shop/shots/topographic-lines.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="topographic-lines">
+ <header><a href="../../">Mextension</a><nav><a href="../../#topographic-lines" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Topographic lines</h1><p class="soft"><b class="lv">Advanced</b> A living contour map. The land slowly shifts, and a new hill rises wherever you point.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/topographic-lines.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;topo-lines&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.topo-lines {
+  --peak: #ff9478;     /* every fourth line */
+  --line: #3140d8;     /* the lines between */
+  --speed: 1;
+  --scale: 1;      /* bigger = wider hills */
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: #000;
+  touch-action: pan-y;
+}
+.topo-lines canvas { position: absolute; inset: 0; width: 100%; height: 100%; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.topo-lines').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const peak = css.getPropertyValue('--peak'), line = css.getPropertyValue('--line');
+  const speed = +css.getPropertyValue('--speed'), scale = +css.getPropertyValue('--scale');
+  const canvas = box.appendChild(document.createElement('canvas'));
+  const ctx = canvas.getContext('2d');
+  const CELL = 9, GAP = .055;   // detail of the map, height between two lines
+  let w, h, cols, rows, land, visible = true, last = 0;
+  const hill = { x: 0, y: 0, tx: 0, ty: 0, power: 0, want: 0 };
+
+  // Smooth random heights that also change over time
+  const rand = Float32Array.from({ length: 4096 }, Math.random);
+  const spot = (x, y, z) =&gt; rand[(x * 73 + y * 179 + z * 1009) &amp; 4095];
+  const ease = v =&gt; v * v * (3 - 2 * v);
+  const mix = (a, b, k) =&gt; a + (b - a) * k;
+  function noise(x, y, z) {
+    const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+    const a = ease(x - X), b = ease(y - Y), c = ease(z - Z);
+    const layer = z =&gt; mix(mix(spot(X, Y, z), spot(X + 1, Y, z), a), mix(spot(X, Y + 1, z), spot(X + 1, Y + 1, z), a), b);
+    return mix(layer(Z), layer(Z + 1), c);
+  }
+
+  function draw(ms) {
+    const t = ms / 1000 * speed * .13 + 5;
+    const zoom = CELL / (190 * scale);
+    hill.x += (hill.tx - hill.x) * .14;
+    hill.y += (hill.ty - hill.y) * .14;
+    hill.power += (hill.want - hill.power) * .06;
+    for (let r = 0; r &lt; rows; r++) for (let c = 0; c &lt; cols; c++) {
+      const dx = c * CELL - hill.x, dy = r * CELL - hill.y;
+      land[r * cols + c] = noise(c * zoom + 50, r * zoom + 50, t) + .3 * noise(c * zoom * 2.3 + 9, r * zoom * 2.3 + 9, t * 1.6)
+        + hill.power * Math.exp(-(dx * dx + dy * dy) / (15000 * scale));
+    }
+
+    // Walk over every small square and draw where a height line crosses it
+    const thin = new Path2D(), thick = new Path2D();
+    for (let r = 0; r &lt; rows - 1; r++) for (let c = 0; c &lt; cols - 1; c++) {
+      const i = r * cols + c;
+      const a = land[i], b = land[i + 1], d = land[i + cols], e = land[i + cols + 1];
+      const top = Math.max(a, b, d, e);
+      for (let n = Math.ceil(Math.min(a, b, d, e) / GAP); n * GAP &lt; top; n++) {
+        const v = n * GAP, x = c * CELL, y = r * CELL, hits = [];
+        if (a &lt; v !== b &lt; v) hits.push(x + CELL * (v - a) / (b - a), y);
+        if (b &lt; v !== e &lt; v) hits.push(x + CELL, y + CELL * (v - b) / (e - b));
+        if (d &lt; v !== e &lt; v) hits.push(x + CELL * (v - d) / (e - d), y + CELL);
+        if (a &lt; v !== d &lt; v) hits.push(x, y + CELL * (v - a) / (d - a));
+        const path = n % 4 ? thin : thick;
+        for (let k = 0; k + 3 &lt; hits.length; k += 4) {
+          path.moveTo(hits[k], hits[k + 1]);
+          path.lineTo(hits[k + 2], hits[k + 3]);
+        }
+      }
+    }
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1.2;
+    ctx.stroke(thin);
+    ctx.strokeStyle = peak;
+    ctx.lineWidth = 1.8;
+    ctx.stroke(thick);
+  }
+
+  function loop(now) {
+    if (!visible) return;
+    if (now - last &gt; 30) { last = now; draw(now); }
+    requestAnimationFrame(loop);
+  }
+
+  const point = e =&gt; {
+    const r = box.getBoundingClientRect();
+    hill.tx = e.clientX - r.left;
+    hill.ty = e.clientY - r.top;
+    if (hill.power &lt; .02) { hill.x = hill.tx; hill.y = hill.ty; }
+    hill.want = .55;
+  };
+  const leave = () =&gt; { hill.want = 0; };
+  box.addEventListener('pointermove', point);
+  box.addEventListener('pointerdown', point);
+  box.addEventListener('pointerleave', leave);
+  box.addEventListener('pointercancel', leave);
+
+  new ResizeObserver(() =&gt; {
+    const dpr = Math.min(2, devicePixelRatio);
+    w = box.clientWidth;
+    h = box.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(w / CELL) + 1;
+    rows = Math.ceil(h / CELL) + 1;
+    land = new Float32Array(cols * rows);
+    draw(performance.now());
+  }).observe(box);
+  if (!calm) new IntersectionObserver(([e]) =&gt; {   // rest while off screen
+    visible = e.isIntersecting;
+    if (visible) requestAnimationFrame(loop);
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Topographic lines&quot; background in plain HTML, CSS and JavaScript with no libraries. Generate a smooth random height map that slowly changes over time at 1x speed, with hills at 100% of normal width. Use marching squares on a canvas to draw contour lines through it on a black background: thin #3140d8 lines, with every fourth line thicker and in #ff9478. When the pointer or finger moves over it, a new hill rises there, follows with a soft delay, and sinks back after the pointer leaves. Update about 30 times a second, pause while off screen, refit on resize, and show one still map when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Backgrounds</h2><div class="more"><a href="../bending-grid/"><div class="media"><img src="../../shots/bending-grid.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Bending grid</h3></a><a href="../northern-lights/"><div class="media"><img src="../../shots/northern-lights.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Northern lights</h3></a><a href="../starfield-warp/"><div class="media"><img src="../../shots/starfield-warp.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Starfield warp</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

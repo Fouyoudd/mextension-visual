@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blind reveal: free scroll animation in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A picture turns open slat by slat as you scroll, like window blinds. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/blind-reveal/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Blind reveal: free scroll animation in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A picture turns open slat by slat as you scroll, like window blinds. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/blind-reveal/"><meta property="og:image" content="https://mextension.shop/shots/blind-reveal.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Blind reveal scroll animation","description":"A picture turns open slat by slat as you scroll, like window blinds.","url":"https://mextension.shop/effects/blind-reveal/","image":"https://mextension.shop/shots/blind-reveal.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="blind-reveal">
+ <header><a href="../../">Mextension</a><nav><a href="../../#blind-reveal" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Blind reveal</h1><p class="soft"><b class="lv">Easy</b> A picture turns open slat by slat as you scroll, like window blinds.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/blind-reveal.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#080e52"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;blind-reveal&quot; role=&quot;img&quot; aria-label=&quot;Moon over hills&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.blind-reveal {
+  /* Swap this for your own picture: url(&quot;photo.jpg&quot;) */
+  --image:
+    radial-gradient(circle at 68% 42%, #ff9478 0 12%, transparent 12.4%),
+    radial-gradient(ellipse 75% 46% at 12% 106%, #000000 0 99%, transparent),
+    radial-gradient(ellipse 80% 48% at 92% 108%, #080e52 0 99%, transparent),
+    linear-gradient(#0b1590, #1f2ed1);
+  --back: #080e52;
+  --slat: 44;     /* slat height in pixels */
+  --speed: 1;   /* higher opens sooner */
+  height: 380px;
+  background: var(--back);
+  overflow: hidden;
+}
+.blind-reveal i {
+  display: block;
+  background-image: var(--image);
+  will-change: transform;
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.blind-reveal').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const speed = +css.getPropertyValue('--speed');
+  const count = Math.max(3, Math.round(box.clientHeight / css.getPropertyValue('--slat')));
+  const slats = Array.from({ length: count }, (_, n) =&gt; {
+    const slat = box.appendChild(document.createElement('i'));
+    slat.style.height = 100 / count + '%';
+    slat.style.backgroundSize = `100% ${count * 100}%`;
+    slat.style.backgroundPosition = `0 ${n / (count - 1) * 100}%`;
+    return slat;
+  });
+
+  let waiting = false;
+  function draw() {
+    waiting = false;
+    const r = box.getBoundingClientRect();
+    // 0 when the picture enters the screen, 1 when it is centered
+    const travel = (innerHeight + r.height) / 2;
+    const seen = calm ? 9 : (innerHeight - r.top) / travel * speed;
+    slats.forEach((slat, n) =&gt; {
+      const open = Math.min(1, Math.max(0, (seen - .35 - n / count * .35) / .3));
+      const ease = 1 - (1 - open) ** 3;
+      slat.style.transform = `perspective(700px) rotateX(${(1 - ease) * -90}deg)`;
+    });
+  }
+  const ask = () =&gt; { if (!waiting) { waiting = true; requestAnimationFrame(draw); } };
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
+  draw();
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a scroll animation called &quot;Blind reveal&quot; in plain HTML, CSS and JavaScript with no libraries. Cut a picture into horizontal slats about 44px tall, using one element per slat with a shifted background position. Every slat starts turned edge-on (rotateX 90 degrees with perspective) so only the #080e52 backing shows. As the visitor scrolls the picture from the bottom of the screen to the center, the slats rotate flat one after another from top to bottom until the full picture is visible, and close again when scrolling back. Opening speed is 1x. Tie it directly to scroll position, update it with requestAnimationFrame, and show the finished picture when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Scroll</h2><div class="more"><a href="../zoom-through-word/"><div class="media"><img src="../../shots/zoom-through-word.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Zoom through a word</h3></a><a href="../stacking-cards/"><div class="media"><img src="../../shots/stacking-cards.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Stacking cards</h3></a><a href="../line-draws-itself/"><div class="media"><img src="../../shots/line-draws-itself.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Line draws itself</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

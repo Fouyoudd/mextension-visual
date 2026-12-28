@@ -1,0 +1,104 @@
+// Builds the whole website into public/. Run: node build.mjs
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+
+const SITE='https://mextension.shop';
+const EMAIL='clydebusinessnarido@gmail.com';   // shown publicly in "Want this on your site?"
+
+const src=n=>fs.readFileSync(new URL('src/'+n,import.meta.url),'utf8');
+const out=(p,t)=>{const u=new URL('public/'+p,import.meta.url);fs.mkdirSync(new URL('.',u),{recursive:true});fs.writeFileSync(u,t)};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const {EFFECTS,codeOf}=new Function(src('effects.js')+';return{EFFECTS,codeOf}')();
+const NOUN={'Button clicks':'button click effect','Transitions':'page transition','Intro and loading':'page intro animation','Scroll':'scroll animation','Text':'text effect','Cards and images':'image effect','Backgrounds':'animated background','Cursor':'cursor effect','Glass and liquid':'liquid effect','Pixel and retro':'retro effect'};
+
+// Assets get a version from their content, so browsers can keep them for a year
+const bundle={'style.css':src('style.css'),'effects.js':src('effects.js'),'home.js':src('common.js')+src('hero.js')+src('home.js'),'effect.js':src('common.js')+src('effect.js')};
+const v={};
+for(const[n,t]of Object.entries(bundle)){v[n]=createHash('sha256').update(t).digest('hex').slice(0,8);out('assets/'+n,t)}
+out('assets/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1590"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#ff9478" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+
+const page=({title,desc,path,img,base,script,body,ld,expect=''})=>`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}${path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/shots/${img}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="${base}assets/style.css?v=${v['style.css']}">${expect}
+<script>
+${src('transition.js')}</script>
+<script defer src="${base}assets/effects.js?v=${v['effects.js']}"></script>
+<script defer src="${base}assets/${script}?v=${v[script]}"></script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
+</head><body>
+${body}
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to ${EMAIL}</p></div><a class="btn go" href="mailto:${EMAIL}?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>
+`;
+const shot=(e,base,lazy=true)=>`<img src="${base}shots/${e.id}.jpg" alt="" width="1200" height="630"${lazy?' loading="lazy"':''} decoding="async">`;
+
+const home=`<div id="home">
+<div class="hero" id="top">
+ <header class="wrap"><a href="#top">Mextension</a><nav><a href="#effects">Effects</a><a href="#use">How to use</a></nav></header>
+ <div id="word" role="img" aria-label="Mextension, as soft balloon letters you can grab and pull"></div>
+ <div class="wrap pitch"><div><h1>Website effects you can play with, then paste into your site for free</h1>
+ <p class="soft">Grab the big letters and pull. Everything here moves like that, and every effect comes with its code.</p></div>
+ <div><a class="btn go" href="#effects">Browse effects</a><button id="replayIntro">Replay intro</button><button id="motion">Pause effects</button></div></div>
+<svg class="edge" data-over="#0b1590" data-under="#000" aria-hidden="true"></svg></div>
+<main class="wrap" id="effects">
+ <div class="bar"><div><h2>Effects</h2><p id="count" class="soft" style="margin-top:8px">${EFFECTS.length} effects, all free to copy.</p></div>
+ <div class="find"><select id="lvl" aria-label="Filter by level"><option value="">Any level</option><option>Easy</option><option>Advanced</option></select><input id="q" type="search" placeholder="Search effects" aria-label="Search effects"></div></div>
+ <div id="cats" role="group" aria-label="Filter by category"></div>
+ <div id="grid">
+${EFFECTS.map((e,i)=>`<article class="card${i%5?'':' wide'}" id="${e.id}"><div class="media"><a href="effects/${e.id}/" tabindex="-1" aria-hidden="true">${shot(e,'')}</a></div><div><div><h3>${e.name}</h3><p class="soft"><b class="lv">${e.level}</b> ${e.desc}</p></div><a class="btn" href="effects/${e.id}/" aria-label="Get the code for ${e.name}">Get code</a></div></article>`).join('\n')}
+ </div><p id="none" class="soft" role="status" hidden></p>
+</main>
+<section id="use"><div class="wrap"><h2>From here to your site</h2><ol>
+<li><h3>Pick an effect</h3><p>Play with the live version first, on your phone or computer.</p></li>
+<li><h3>Make it yours</h3><p>Change the color, speed and size. The code updates as you go.</p></li>
+<li><h3>Copy and paste</h3><p>Take the HTML, CSS and JavaScript, or copy a prompt for your AI tool.</p></li></ol></div><svg class="edge" data-over="#000" data-under="#0b1590" aria-hidden="true"></svg></section>
+</div>`;
+fs.rmSync(new URL('public/effects',import.meta.url),{recursive:true,force:true});
+out('index.html',page({title:`Mextension: ${EFFECTS.length} free website effects to copy and paste`,desc:`Play with ${EFFECTS.length} original website effects: buttons, cursors, text, transitions, backgrounds and more. Change them, then copy plain HTML, CSS and JavaScript for free.`,path:'/',img:'home',base:'',script:'home.js',body:home,expect:'\n<link rel="expect" href="#use" blocking="render">',
+ ld:{'@context':'https://schema.org','@type':'WebSite',name:'Mextension',url:SITE+'/'}}));
+
+EFFECTS.forEach((e,i)=>{
+ const base='../../',o={color:e.color,speed:1,size:1},code=codeOf(e,o),path=`/effects/${e.id}/`,noun=NOUN[e.cat];
+ const same=EFFECTS.filter(x=>x.cat===e.cat&&x!==e);
+ const body=`<main id="fx" class="wrap" data-id="${e.id}">
+ <header><a href="${base}">Mextension</a><nav><a href="${base}#${e.id}" data-back>All effects</a></nav></header>
+ <div class="top"><h1>${e.name}</h1><p class="soft"><b class="lv">${e.level}</b> ${e.desc}</p></div>
+ <div class="desk"><div id="stage">${shot(e,base,false)}</div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="${e.color}"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language">${Object.keys(code).map((t,n)=>`<button data-t="${t}" aria-pressed="${!n}">${t}</button>`).join('')}</div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+${Object.entries(code).map(([t,c],n)=>` <pre data-t="${t}" tabindex="0" aria-label="${t} code"${n?' hidden':''}>${esc(c)}</pre>`).join('\n')}
+ <details><summary>Read the AI prompt</summary><p id="prompt">${esc(e.prompt(o))}</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in ${e.cat}</h2><div class="more">${same.map(x=>`<a href="../${x.id}/"><div class="media">${shot(x,base)}</div><h3>${x.name}</h3></a>`).join('')}</div></section>
+</main>
+<div style="height:64px"></div>`;
+ out(`effects/${e.id}/index.html`,page({title:`${e.name}: free ${noun} in HTML, CSS and JavaScript | Mextension`,desc:`${e.desc} Try it live, change color, speed and size, then copy the code for free.`,path,img:e.id,base,script:'effect.js',body,
+  ld:{'@context':'https://schema.org','@type':'SoftwareSourceCode',name:`${e.name} ${noun}`,description:e.desc,url:SITE+path,image:`${SITE}/shots/${e.id}.jpg`,programmingLanguage:['HTML','CSS','JavaScript'],isAccessibleForFree:true}}))});
+
+out('404.html',`<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Mextension</title><meta name="robots" content="noindex"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;background:#0b1590;color:#fff;font:18px/1.5 system-ui,sans-serif}h1{margin:0;color:#ff9478;font-size:clamp(40px,9vw,90px);line-height:1}a{color:#000;background:#ff9478;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:600}</style><h1>Stretched too far</h1><p>This page does not exist.</p><a href="/">See all effects</a></html>`);
+out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/',...EFFECTS.map(e=>`/effects/${e.id}/`)].map(p=>`<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+out('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+out('_headers',`/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/shots/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+const missing=['home',...EFFECTS.map(e=>e.id)].filter(i=>!fs.existsSync(new URL(`public/shots/${i}.jpg`,import.meta.url)));
+console.log(`${EFFECTS.length} effect pages built.`+(missing.length?` Missing pictures: ${missing.join(', ')}. Run: node shots.mjs ${missing.join(' ')}`:''));

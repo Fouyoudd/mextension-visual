@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Split-flap board: free text effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="An old airport board. Every tile flips through the alphabet until it lands on the right letter. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/split-flap-board/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Split-flap board: free text effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="An old airport board. Every tile flips through the alphabet until it lands on the right letter. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/split-flap-board/"><meta property="og:image" content="https://mextension.shop/shots/split-flap-board.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Split-flap board text effect","description":"An old airport board. Every tile flips through the alphabet until it lands on the right letter.","url":"https://mextension.shop/effects/split-flap-board/","image":"https://mextension.shop/shots/split-flap-board.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="split-flap-board">
+ <header><a href="../../">Mextension</a><nav><a href="../../#split-flap-board" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Split-flap board</h1><p class="soft"><b class="lv">Advanced</b> An old airport board. Every tile flips through the alphabet until it lands on the right letter.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/split-flap-board.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ffffff"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;flap-board&quot;&gt;
+  &lt;p&gt;Manila|to Tokyo|09:40&lt;/p&gt;
+  &lt;p&gt;Gate B24|boarding|hurry up&lt;/p&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.flap-board {
+  --letter: #ffffff;
+  --flip: 75;       /* one flip in milliseconds */
+  --tile: 58;       /* widest a tile may get, in pixels */
+  height: 420px;
+  display: grid;
+  place-content: center;
+  gap: calc(var(--w) * .16);
+  overflow: hidden;
+  background: #0b1590;
+  cursor: pointer;
+}
+.flap-board p { display: none; }
+.flap-board .row { display: flex; gap: calc(var(--w) * .07); }
+.flap-board .tile {
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * 1.45);
+  perspective: 300px;
+  color: var(--letter);
+  font: 700 calc(var(--w) * 1.05)/calc(var(--w) * 1.45) ui-monospace, Menlo, Consolas, monospace;
+  text-align: center;
+}
+.flap-board .tile span {
+  position: absolute;
+  inset: 0 0 50%;
+  overflow: hidden;
+  border-radius: calc(var(--w) * .1) calc(var(--w) * .1) 0 0;
+  background: #14141c;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flap-board .tile span.low {
+  inset: 50% 0 0;
+  line-height: 0;
+  border-radius: 0 0 calc(var(--w) * .1) calc(var(--w) * .1);
+  background: #000;
+  border-top: 1px solid #0b1590;
+}
+.flap-board .flap { transform-origin: 50% 100%; }
+.flap-board .flap.low { transform-origin: 50% 0; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.flap-board').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const flip = +css.getPropertyValue('--flip'), widest = +css.getPropertyValue('--tile');
+  const DRUM = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789:.!-';
+  // Each &lt;p&gt; is one screen, and | starts a new row
+  const screens = [...box.querySelectorAll('p')].map(p =&gt; p.textContent.toUpperCase().split('|'));
+  const cols = Math.max(...screens.flat().map(row =&gt; row.length));
+  const rows = Math.max(...screens.map(s =&gt; s.length));
+  box.tabIndex = 0;
+  box.setAttribute('role', 'button');
+
+  const tiles = Array.from({ length: rows }, () =&gt; {
+    const row = box.appendChild(document.createElement('div'));
+    row.className = 'row';
+    row.setAttribute('aria-hidden', 'true');
+    return Array.from({ length: cols }, () =&gt; {
+      const el = row.appendChild(document.createElement('div'));
+      el.className = 'tile';
+      const half = name =&gt; {
+        const s = el.appendChild(document.createElement('span'));
+        s.className = name;
+        return s;
+      };
+      return { top: half(''), low: half('low'), flapTop: half('flap'), flapLow: half('flap low'), at: 0, goal: 0, busy: false };
+    });
+  });
+
+  async function turn(t) {
+    if (t.busy) return;
+    t.busy = true;
+    while (t.at !== t.goal) {
+      const from = DRUM[t.at];
+      t.at = calm ? t.goal : (t.at + 1) % DRUM.length;
+      const to = DRUM[t.at];
+      t.top.textContent = to;
+      if (!calm) {   // the old top half falls, then the new bottom half lands
+        t.flapTop.textContent = from;
+        t.flapLow.textContent = to;
+        t.flapLow.style.visibility = 'hidden';
+        t.flapTop.style.visibility = 'visible';
+        await t.flapTop.animate({ transform: ['rotateX(0deg)', 'rotateX(-90deg)'], filter: ['brightness(1)', 'brightness(.5)'] }, { duration: flip / 2 }).finished;
+        t.flapTop.style.visibility = 'hidden';
+        t.flapLow.style.visibility = 'visible';
+        await t.flapLow.animate({ transform: ['rotateX(90deg)', 'rotateX(0deg)'], filter: ['brightness(1.8)', 'brightness(1)'] }, { duration: flip / 2 }).finished;
+      }
+      t.low.textContent = to;
+      t.flapTop.style.visibility = t.flapLow.style.visibility = 'hidden';
+    }
+    t.busy = false;
+  }
+
+  let now = -1;
+  function next() {
+    now = (now + 1) % screens.length;
+    box.setAttribute('aria-label', screens[now].join(', ').replace(/\s+/g, ' '));
+    tiles.forEach((row, r) =&gt; row.forEach((t, c) =&gt; {
+      t.goal = Math.max(0, DRUM.indexOf(screens[now][r]?.[c] ?? ' '));
+      setTimeout(turn, calm ? 0 : c * 25 + r * 60, t);
+    }));
+  }
+
+  new ResizeObserver(() =&gt; {
+    box.style.setProperty('--w', Math.min(widest, box.clientWidth * .94 / (cols * 1.07)) + 'px');
+  }).observe(box);
+  box.addEventListener('click', next);
+  box.addEventListener('keydown', e =&gt; {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
+  });
+  tiles.flat().forEach(t =&gt; { t.flapTop.style.visibility = t.flapLow.style.visibility = 'hidden'; });
+  next();
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Split-flap board&quot; text effect in plain HTML, CSS and JavaScript with no libraries, like an old airport departure board. Each letter is a black tile at most 58px wide, with #ffffff monospace text on a dark blue board, cut in two halves by a thin line. To change a letter, the tile flips through the whole alphabet and numbers in order until it reaches the right one: the old top half falls forward in 3D, then the new bottom half lands. One flip takes 75ms, and tiles start in a small wave from the left. Clicking, tapping, Enter or Space shows the next screen of text. Shrink the tiles so all columns fit on a phone, give screen readers the plain text, and change letters at once when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Text</h2><div class="more"><a href="../falling-letters/"><div class="media"><img src="../../shots/falling-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Falling letters</h3></a><a href="../scramble-decode/"><div class="media"><img src="../../shots/scramble-decode.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Scramble decode</h3></a><a href="../dodging-letters/"><div class="media"><img src="../../shots/dodging-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Dodging letters</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D tilt with light: free image effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A picture built in layers. Tilt it and the layers slide apart like a tiny stage, with a lamp that follows you. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/tilt-depth-card/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="3D tilt with light: free image effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A picture built in layers. Tilt it and the layers slide apart like a tiny stage, with a lamp that follows you. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/tilt-depth-card/"><meta property="og:image" content="https://mextension.shop/shots/tilt-depth-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"3D tilt with light image effect","description":"A picture built in layers. Tilt it and the layers slide apart like a tiny stage, with a lamp that follows you.","url":"https://mextension.shop/effects/tilt-depth-card/","image":"https://mextension.shop/shots/tilt-depth-card.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="tilt-depth-card">
+ <header><a href="../../">Mextension</a><nav><a href="../../#tilt-depth-card" data-back>All effects</a></nav></header>
+ <div class="top"><h1>3D tilt with light</h1><p class="soft"><b class="lv">Easy</b> A picture built in layers. Tilt it and the layers slide apart like a tiny stage, with a lamp that follows you.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/tilt-depth-card.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;depth-card&quot;&gt;
+  &lt;div class=&quot;inner&quot;&gt;
+    &lt;i class=&quot;sky&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;sun&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;hill far&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;hill near&quot;&gt;&lt;/i&gt;
+    &lt;i class=&quot;lamp&quot;&gt;&lt;/i&gt;
+    &lt;strong&gt;Far away&lt;/strong&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.depth-card {
+  --x: 0;   /* pointer position, -1 to 1 */
+  --y: 0;
+  width: min(360px, 86vw);
+  aspect-ratio: 4 / 3;
+  perspective: 900px;
+  touch-action: pan-y;
+}
+.depth-card .inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--y) * -20deg)) rotateY(calc(var(--x) * 24deg));
+  transition: transform 220ms ease-out;
+}
+.depth-card i {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  transition: transform 220ms ease-out;
+}
+.depth-card .sky {   /* the shadow falls away from the light */
+  background: linear-gradient(#0b1590, #2a3be0);
+  box-shadow: calc(var(--x) * -34px) calc(var(--y) * -34px + 26px) 50px rgb(31 46 209 / .55);
+}
+.depth-card .sun {
+  inset: 16% auto auto 56%;
+  width: 27%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ff9478;
+  transform: translateZ(26px) translate(calc(var(--x) * 12px), calc(var(--y) * 12px));
+}
+.depth-card .hill { overflow: hidden; }
+.depth-card .far { background: radial-gradient(ellipse 72% 52% at 22% 104%, #080e52 99%, transparent); transform: translateZ(48px); }
+.depth-card .near { background: radial-gradient(ellipse 78% 40% at 88% 106%, #000 99%, transparent), radial-gradient(ellipse 60% 24% at 20% 104%, #000 99%, transparent); transform: translateZ(74px); }
+.depth-card .lamp {   /* soft light under the pointer */
+  background: radial-gradient(circle at calc(50% + var(--x) * 50%) calc(50% + var(--y) * 50%), rgb(255 255 255 / .5), transparent 52%);
+  mix-blend-mode: soft-light;
+  transform: translateZ(75px);
+  pointer-events: none;
+}
+.depth-card strong {
+  position: absolute;
+  left: 7%;
+  bottom: 8%;
+  color: #fff;
+  font: 800 38px/1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+  transform: translateZ(112px);
+  text-shadow: calc(var(--x) * -14px) calc(var(--y) * -14px + 8px) 12px rgb(0 0 0 / .7);
+}
+@media (prefers-reduced-motion: reduce) {
+  .depth-card .inner { transform: none; }
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.depth-card').forEach(card =&gt; {
+  const look = (x, y) =&gt; {
+    card.style.setProperty('--x', x.toFixed(3));
+    card.style.setProperty('--y', y.toFixed(3));
+  };
+  const limit = v =&gt; Math.min(1, Math.max(-1, v));
+  const move = e =&gt; {   // the outer box never tilts, so it is safe to measure
+    const r = card.getBoundingClientRect();
+    look(limit((e.clientX - r.left) / r.width * 2 - 1), limit((e.clientY - r.top) / r.height * 2 - 1));
+  };
+  const rest = () =&gt; look(0, 0);
+  card.addEventListener('pointermove', move);
+  card.addEventListener('pointerdown', move);
+  card.addEventListener('pointerleave', rest);
+  card.addEventListener('pointercancel', rest);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;3D tilt with light&quot; picture card in plain HTML, CSS and JavaScript with no libraries. The card is 360px wide with a 4:3 shape and is built from separate layers at different depths using transform-style preserve-3d and translateZ: a blue sky, a #ff9478 sun, far hills, near hills and a white title in front. When the pointer or finger moves over it, the whole card turns up to 24 degrees toward it over 220ms, so the layers visibly slide apart. A soft light spot follows the pointer, and the shadows of the card and the title fall in the opposite direction. Pass the position in with two CSS variables, measure an outer box that never tilts, return to flat when the pointer leaves, and keep the card flat when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Cards and images</h2><div class="more"><a href="../holographic-card/"><div class="media"><img src="../../shots/holographic-card.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Holographic card</h3></a><a href="../magnifying-lens/"><div class="media"><img src="../../shots/magnifying-lens.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Magnifying lens</h3></a><a href="../x-ray-reveal/"><div class="media"><img src="../../shots/x-ray-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>X-ray reveal</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

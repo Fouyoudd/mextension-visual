@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnifying lens: free image effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Slide a real-looking magnifying glass over a detailed map to find the tiny notes. Press to look even closer. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/magnifying-lens/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Magnifying lens: free image effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Slide a real-looking magnifying glass over a detailed map to find the tiny notes. Press to look even closer. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/magnifying-lens/"><meta property="og:image" content="https://mextension.shop/shots/magnifying-lens.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Magnifying lens image effect","description":"Slide a real-looking magnifying glass over a detailed map to find the tiny notes. Press to look even closer.","url":"https://mextension.shop/effects/magnifying-lens/","image":"https://mextension.shop/shots/magnifying-lens.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="magnifying-lens">
+ <header><a href="../../">Mextension</a><nav><a href="../../#magnifying-lens" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Magnifying lens</h1><p class="soft"><b class="lv">Easy</b> Slide a real-looking magnifying glass over a detailed map to find the tiny notes. Press to look even closer.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/magnifying-lens.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;magnifier&quot;&gt;
+  &lt;!-- Swap this for your own picture: &lt;img src=&quot;photo.jpg&quot; alt=&quot;&quot;&gt; --&gt;
+  &lt;svg viewBox=&quot;0 0 600 300&quot; preserveAspectRatio=&quot;xMidYMid slice&quot; role=&quot;img&quot; aria-label=&quot;Small island map with tiny notes&quot;&gt;
+    &lt;rect width=&quot;600&quot; height=&quot;300&quot; fill=&quot;#0b1590&quot;/&gt;
+    &lt;path d=&quot;M70 160C90 70 200 40 290 62S470 40 530 130 470 262 350 250 210 286 130 252 58 210 70 160Z&quot; fill=&quot;#000&quot;/&gt;
+    &lt;path d=&quot;M70 160C90 70 200 40 290 62S470 40 530 130 470 262 350 250 210 286 130 252 58 210 70 160Z&quot; fill=&quot;none&quot; stroke=&quot;#3a49e6&quot; stroke-width=&quot;7&quot; stroke-opacity=&quot;.5&quot;/&gt;
+    &lt;g fill=&quot;none&quot; stroke=&quot;#3a49e6&quot; stroke-width=&quot;1.2&quot;&gt;
+      &lt;path d=&quot;M96 170C180 120 260 200 330 150S450 110 512 140M200 62C220 130 190 190 214 262M380 58C350 120 400 170 372 248M130 230C200 210 300 230 470 220&quot;/&gt;
+      &lt;path d=&quot;M255 120l14-26 14 26zM275 124l12-22 12 22zM238 126l11-20 11 20z&quot; stroke=&quot;#fff&quot;/&gt;
+    &lt;/g&gt;
+    &lt;g fill=&quot;#ff9478&quot;&gt;&lt;circle cx=&quot;205&quot; cy=&quot;158&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;366&quot; cy=&quot;137&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;455&quot; cy=&quot;122&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;296&quot; cy=&quot;222&quot; r=&quot;3&quot;/&gt;&lt;circle cx=&quot;140&quot; cy=&quot;150&quot; r=&quot;3&quot;/&gt;&lt;/g&gt;
+    &lt;g fill=&quot;#fff&quot; font-family=&quot;system-ui, sans-serif&quot; font-size=&quot;4.6&quot;&gt;
+      &lt;text x=&quot;211&quot; y=&quot;160&quot;&gt;Best noodles in town&lt;/text&gt;&lt;text x=&quot;372&quot; y=&quot;139&quot;&gt;Do not feed the goat&lt;/text&gt;
+      &lt;text x=&quot;404&quot; y=&quot;114&quot;&gt;The goat was fed. See above.&lt;/text&gt;&lt;text x=&quot;302&quot; y=&quot;224&quot;&gt;Treasure? Just a hole.&lt;/text&gt;
+      &lt;text x=&quot;112&quot; y=&quot;142&quot;&gt;You read tiny text. Nice.&lt;/text&gt;&lt;text x=&quot;243&quot; y=&quot;133&quot;&gt;Mount Maybe, 212 m&lt;/text&gt;
+      &lt;text x=&quot;30&quot; y=&quot;60&quot;&gt;Here be ducks&lt;/text&gt;&lt;text x=&quot;520&quot; y=&quot;250&quot;&gt;Sea, mostly wet&lt;/text&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.magnifier {
+  --rim: #ff9478;
+  --lens: 190px;     /* lens size */
+  --zoom: 3;          /* 3 = three times bigger */
+  --follow: 0.2;     /* how fast the lens follows, 0 to 1 */
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: #0b1590;
+  cursor: none;
+  touch-action: pan-y;
+}
+.magnifier &gt; :first-child,
+.magnifier .copy &gt; * { display: block; width: 100%; height: 100%; object-fit: cover; }
+.magnifier .lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--lens);
+  height: var(--lens);
+  pointer-events: none;
+}
+.magnifier .lens::before {   /* handle */
+  content: &quot;&quot;;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--lens) * 1.12);
+  height: calc(var(--lens) * .13);
+  margin-top: calc(var(--lens) * -.065);
+  border-radius: 99px;
+  background: linear-gradient(#fff6, transparent 40%, #0006), linear-gradient(90deg, #fff 56%, var(--rim) 56%);
+  transform-origin: 0 50%;
+  transform: rotate(48deg);
+}
+.magnifier .round {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #0b1590;
+}
+.magnifier .copy { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.magnifier .lens::after {   /* rim and shine */
+  content: &quot;&quot;;
+  position: absolute;
+  inset: calc(var(--lens) * -.02);
+  border-radius: 50%;
+  border: calc(var(--lens) * .055) solid var(--rim);
+  background: radial-gradient(ellipse 46% 26% at 34% 20%, rgb(255 255 255 / .35), transparent);
+  box-shadow: inset 0 0 24px rgb(0 0 0 / .55), 0 18px 34px rgb(0 0 0 / .5);
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.magnifier').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const follow = calm ? 1 : Math.min(1, css.getPropertyValue('--follow'));
+  const NEAR = +css.getPropertyValue('--zoom');
+
+  // The lens holds a second, bigger copy of the picture
+  const lens = document.createElement('div');
+  const round = document.createElement('div');
+  const copy = document.createElement('div');
+  lens.className = 'lens';
+  round.className = 'round';
+  copy.className = 'copy';
+  copy.setAttribute('aria-hidden', 'true');
+  copy.append(box.firstElementChild.cloneNode(true));
+  round.append(copy);
+  lens.append(round);
+  box.append(lens);
+
+  let x = 0, y = 0, tx = 0, ty = 0, zoom = NEAR, wantZoom = NEAR, running = false;
+  function frame() {
+    x += (tx - x) * follow;
+    y += (ty - y) * follow;
+    zoom += (wantZoom - zoom) * follow;
+    const half = lens.offsetWidth / 2;
+    lens.style.transform = 'translate(' + (x - half) + 'px,' + (y - half) + 'px)';
+    copy.style.transform = 'translate(' + (half - x * zoom) + 'px,' + (half - y * zoom) + 'px) scale(' + zoom + ')';
+    running = Math.abs(tx - x) + Math.abs(ty - y) + Math.abs(wantZoom - zoom) * 50 &gt; .2;
+    if (running) requestAnimationFrame(frame);
+  }
+  const wake = () =&gt; { if (!running) { running = true; requestAnimationFrame(frame); } };
+  const move = e =&gt; {
+    const r = box.getBoundingClientRect();
+    tx = e.clientX - r.left;
+    ty = e.clientY - r.top;
+    wake();
+  };
+  box.addEventListener('pointermove', move);
+  box.addEventListener('pointerdown', e =&gt; { wantZoom = NEAR * 1.7; move(e); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(type =&gt; box.addEventListener(type, () =&gt; { wantZoom = NEAR; wake(); }));
+  new ResizeObserver(() =&gt; {
+    copy.style.width = box.clientWidth + 'px';
+    copy.style.height = box.clientHeight + 'px';
+    if (!tx) { x = tx = box.clientWidth * .5; y = ty = box.clientHeight * .5; }
+    wake();
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Magnifying lens&quot; picture effect in plain HTML, CSS and JavaScript with no libraries. A round magnifying glass, 190px wide, with a #ff9478 rim, a handle, a soft shine and a shadow, slides over a detailed picture and follows the pointer or finger with a small delay at 1x speed. Inside the glass, show a second copy of the same picture enlarged three times and lined up so the spot under the middle of the lens is exactly the spot you point at. Pressing and holding zooms in smoothly to about five times. It must work with an img or an inline SVG, hide the normal cursor, refit on resize, and follow without delay when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Cards and images</h2><div class="more"><a href="../holographic-card/"><div class="media"><img src="../../shots/holographic-card.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Holographic card</h3></a><a href="../tilt-depth-card/"><div class="media"><img src="../../shots/tilt-depth-card.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>3D tilt with light</h3></a><a href="../x-ray-reveal/"><div class="media"><img src="../../shots/x-ray-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>X-ray reveal</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

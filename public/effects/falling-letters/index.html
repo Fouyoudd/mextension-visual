@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falling letters: free text effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Tap and the headline collapses into a pile you can sweep around. Tap again and it puts itself back. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/falling-letters/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Falling letters: free text effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Tap and the headline collapses into a pile you can sweep around. Tap again and it puts itself back. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/falling-letters/"><meta property="og:image" content="https://mextension.shop/shots/falling-letters.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Falling letters text effect","description":"Tap and the headline collapses into a pile you can sweep around. Tap again and it puts itself back.","url":"https://mextension.shop/effects/falling-letters/","image":"https://mextension.shop/shots/falling-letters.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="falling-letters">
+ <header><a href="../../">Mextension</a><nav><a href="../../#falling-letters" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Falling letters</h1><p class="soft"><b class="lv">Advanced</b> Tap and the headline collapses into a pile you can sweep around. Tap again and it puts itself back.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/falling-letters.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;falling-letters&quot;&gt;Nothing stays up forever&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.falling-letters {
+  --gravity: 2400;
+  position: relative;
+  height: 420px;
+  box-sizing: border-box;
+  padding: 7% 6%;
+  overflow: hidden;
+  background: #0b1590;
+  color: #ff9478;
+  font: 800 calc(clamp(54px, 10.5vw, 104px) * 1)/1 system-ui, sans-serif;
+  letter-spacing: -.03em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+.falling-letters .word { display: inline-block; white-space: nowrap; }
+.falling-letters .word span { display: inline-block; transform-origin: 50% 56%; will-change: transform; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.falling-letters').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gravity = +getComputedStyle(box).getPropertyValue('--gravity');
+
+  // Split the text into letters, keeping words together
+  const text = box.textContent.trim();
+  box.textContent = '';
+  box.tabIndex = 0;
+  box.setAttribute('role', 'button');
+  box.setAttribute('aria-label', text + '. Press to drop or restore the letters');
+  const letters = [];
+  text.split(/\s+/).forEach((word, n) =&gt; {
+    if (n) box.append(' ');
+    const wrap = box.appendChild(document.createElement('span'));
+    wrap.className = 'word';
+    wrap.setAttribute('aria-hidden', 'true');
+    for (const ch of word) {
+      const el = wrap.appendChild(document.createElement('span'));
+      el.textContent = ch;
+      letters.push({ el, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, wait: 0 });
+    }
+  });
+
+  let W, H, down = false, running = false, last = 0, quiet = 0;
+  function measure() {
+    W = box.clientWidth;
+    H = box.clientHeight;
+    for (const l of letters) {
+      l.r = Math.max(l.el.offsetWidth * .5, l.el.offsetHeight * .31) * 1.06;
+      l.hx = l.el.offsetLeft + l.el.offsetWidth / 2;
+      l.hy = l.el.offsetTop + l.el.offsetHeight * .56;
+      if (!down) { l.x = l.hx; l.y = l.hy; }
+    }
+  }
+
+  function fall(dt) {
+    for (const l of letters) {
+      if ((l.wait -= dt) &gt; 0) continue;
+      l.vy += gravity * dt;
+      l.x += l.vx * dt;
+      l.y += l.vy * dt;
+      l.a += l.va * dt;
+      if (l.x &lt; l.r) { l.x = l.r; l.vx = Math.abs(l.vx) * .5; }
+      if (l.x &gt; W - l.r) { l.x = W - l.r; l.vx = -Math.abs(l.vx) * .5; }
+      if (l.y &gt; H - l.r * 1.25) {
+        l.y = H - l.r * 1.25;
+        l.vy = l.vy &gt; 90 ? -l.vy * .36 : 0;
+        l.vx *= .96;
+        l.va = l.vx / l.r;
+      }
+    }
+    // Push overlapping letters apart and pass on their speed
+    for (let pass = 0; pass &lt; 3; pass++) for (let i = 0; i &lt; letters.length; i++) for (let j = i + 1; j &lt; letters.length; j++) {
+      const p = letters[i], q = letters[j];
+      if (p.wait &gt; 0 || q.wait &gt; 0) continue;
+      const dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy) || 1;
+      const over = p.r + q.r - d;
+      if (over &lt;= 0) continue;
+      const nx = dx / d, ny = dy / d;
+      p.x -= nx * over * .5; p.y -= ny * over * .5;
+      q.x += nx * over * .5; q.y += ny * over * .5;
+      const hit = (q.vx - p.vx) * nx + (q.vy - p.vy) * ny;
+      if (hit &lt; 0) {
+        const k = hit * .6;
+        p.vx += k * nx; p.vy += k * ny;
+        q.vx -= k * nx; q.vy -= k * ny;
+        p.va = p.va * .9 + p.vx / p.r * .1;
+        q.va = q.va * .9 + q.vx / q.r * .1;
+      }
+    }
+  }
+
+  function rise(dt) {
+    const k = 1 - Math.exp(-dt * 9);
+    for (const l of letters) {
+      l.x += (l.hx - l.x) * k;
+      l.y += (l.hy - l.y) * k;
+      l.a -= l.a * k;
+    }
+  }
+
+  function frame(ms) {
+    const dt = Math.min(.032, (ms - last) / 1000 || .016);
+    last = ms;
+    for (let n = 0; n &lt; 4; n++) down ? fall(dt / 4) : rise(dt / 4);
+    let moving = 0;
+    for (const l of letters) {
+      l.el.style.transform = `translate(${l.x - l.hx}px, ${l.y - l.hy}px) rotate(${l.a}rad)`;
+      moving += down ? (l.wait &gt; 0 ? 99 : Math.hypot(l.vx, l.vy)) : Math.hypot(l.x - l.hx, l.y - l.hy);
+    }
+    quiet = moving &lt; letters.length * (down ? 14 : .1) ? quiet + 1 : 0;
+    running = quiet &lt; 30;
+    if (running) requestAnimationFrame(frame);
+  }
+  function wake() {
+    quiet = 0;
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+
+  function toggle() {
+    if (calm) return;
+    if (!down) measure();
+    down = !down;
+    for (const l of letters) {
+      l.a = Math.atan2(Math.sin(l.a), Math.cos(l.a));
+      l.vx = (Math.random() - .5) * 260;
+      l.vy = -Math.random() * 160;
+      l.va = (Math.random() - .5) * 7;
+      l.wait = Math.random() * .45;
+    }
+    wake();
+  }
+  box.addEventListener('click', toggle);
+  box.addEventListener('keydown', e =&gt; {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+  box.addEventListener('pointermove', e =&gt; {   // sweep the pile
+    if (!down) return;
+    const b = box.getBoundingClientRect();
+    for (const l of letters) {
+      const dx = l.x - (e.clientX - b.left), dy = l.y - (e.clientY - b.top), d = Math.hypot(dx, dy) || 1;
+      if (d &lt; l.r + 34) {
+        l.vx += dx / d * 220;
+        l.vy += dy / d * 220 - 60;
+        wake();
+      }
+    }
+  });
+  addEventListener('resize', () =&gt; {
+    letters.forEach(l =&gt; l.el.style.transform = '');
+    down = false;
+    measure();
+  });
+  measure();
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Falling letters&quot; text effect in plain HTML, CSS and JavaScript with no libraries. Split a large #ff9478 headline into letters without breaking words across lines. On click or tap, each letter drops after a short random delay with gravity of 2400 pixels per second squared, bounces a little on the floor, bumps into other letters as circles, rolls, and settles in a pile. Moving the pointer through the pile sweeps letters aside. A second click sends every letter smoothly back to its place. Stop the animation loop once everything is still, support Enter and Space, keep the full sentence readable for screen readers, and leave the headline still when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Text</h2><div class="more"><a href="../scramble-decode/"><div class="media"><img src="../../shots/scramble-decode.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Scramble decode</h3></a><a href="../split-flap-board/"><div class="media"><img src="../../shots/split-flap-board.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Split-flap board</h3></a><a href="../dodging-letters/"><div class="media"><img src="../../shots/dodging-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Dodging letters</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

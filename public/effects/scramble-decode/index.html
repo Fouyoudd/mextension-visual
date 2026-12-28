@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scramble decode: free text effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Words arrive as secret code, then lock into place letter by letter. Tap to decode the next line. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/scramble-decode/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Scramble decode: free text effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Words arrive as secret code, then lock into place letter by letter. Tap to decode the next line. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/scramble-decode/"><meta property="og:image" content="https://mextension.shop/shots/scramble-decode.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Scramble decode text effect","description":"Words arrive as secret code, then lock into place letter by letter. Tap to decode the next line.","url":"https://mextension.shop/effects/scramble-decode/","image":"https://mextension.shop/shots/scramble-decode.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="scramble-decode">
+ <header><a href="../../">Mextension</a><nav><a href="../../#scramble-decode" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Scramble decode</h1><p class="soft"><b class="lv">Easy</b> Words arrive as secret code, then lock into place letter by letter. Tap to decode the next line.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/scramble-decode.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;scramble&quot; data-next=&quot;Crack the code|Access granted&quot;&gt;Reading minds&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.scramble {
+  --code: #ff9478;     /* letters still being decoded */
+  --time: 1500;     /* milliseconds */
+  height: 420px;
+  box-sizing: border-box;
+  padding: 5%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  font: 700 calc(clamp(32px, 8.6vw, 104px) * 1)/1.05 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: -.04em;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scramble i { font-style: normal; color: var(--code); }
+.scramble i.far { color: #2a3be0; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.scramble').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SIGNS = '#%&amp;@$*+=&lt;&gt;/?[]{}01XZKRW';
+  const time = +getComputedStyle(box).getPropertyValue('--time');
+  const lines = [box.textContent.trim(), ...(box.dataset.next || '').split('|').filter(Boolean)];
+  const view = document.createElement('span');
+  view.setAttribute('aria-hidden', 'true');
+  box.replaceChildren(view);
+  box.tabIndex = 0;
+  box.setAttribute('role', 'button');
+  let now = 0, frameId = 0;
+
+  function decode(n) {
+    now = n;
+    const text = lines[n];
+    box.setAttribute('aria-label', text);
+    cancelAnimationFrame(frameId);
+    if (calm) return view.textContent = text;
+
+    // Every letter locks at its own moment, roughly from left to right
+    const letters = [...text].map((letter, i) =&gt; {
+      const el = document.createElement('i');
+      return { el, letter, lock: time * (.25 + .6 * i / text.length + Math.random() * .15), next: 0 };
+    });
+    view.replaceChildren(...letters.map(l =&gt; l.el));
+    const start = performance.now();
+    (function frame() {
+      const t = performance.now() - start;
+      let busy = false;
+      for (const l of letters) {
+        if (l.letter === ' ') { l.el.textContent = ' '; continue; }
+        if (t &gt;= l.lock) {
+          l.el.textContent = l.letter;
+          l.el.style.color = 'inherit';
+          continue;
+        }
+        busy = true;
+        if (t &lt; l.next) continue;
+        l.next = t + 45;   // change signs about 20 times a second
+        l.el.className = l.lock - t &gt; time * .35 ? 'far' : '';
+        l.el.textContent = SIGNS[Math.floor(Math.random() * SIGNS.length)];
+      }
+      if (busy) frameId = requestAnimationFrame(frame);
+    })();
+  }
+
+  const next = () =&gt; decode((now + 1) % lines.length);
+  box.addEventListener('click', next);
+  box.addEventListener('keydown', e =&gt; {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); }
+  });
+  decode(0);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Scramble decode&quot; text effect in plain HTML, CSS and JavaScript with no libraries. A large monospace headline starts as random signs such as # % &amp; @ that change about 20 times a second. Letters lock into the real text roughly from left to right with some randomness, over 1500ms. Letters far from locking are #2a3be0, letters about to lock are #ff9478, and finished letters are white on black. The text is 100% of a normal large headline. Clicking, tapping, Enter or Space decodes the next line from a list in a data attribute. Keep spaces in place, keep the real sentence readable for screen readers, and show plain text at once when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Text</h2><div class="more"><a href="../falling-letters/"><div class="media"><img src="../../shots/falling-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Falling letters</h3></a><a href="../split-flap-board/"><div class="media"><img src="../../shots/split-flap-board.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Split-flap board</h3></a><a href="../dodging-letters/"><div class="media"><img src="../../shots/dodging-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Dodging letters</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

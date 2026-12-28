@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starfield warp: free animated background in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Fly through space and steer with your pointer. Press and hold to jump to light speed. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/starfield-warp/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Starfield warp: free animated background in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Fly through space and steer with your pointer. Press and hold to jump to light speed. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/starfield-warp/"><meta property="og:image" content="https://mextension.shop/shots/starfield-warp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Starfield warp animated background","description":"Fly through space and steer with your pointer. Press and hold to jump to light speed.","url":"https://mextension.shop/effects/starfield-warp/","image":"https://mextension.shop/shots/starfield-warp.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="starfield-warp">
+ <header><a href="../../">Mextension</a><nav><a href="../../#starfield-warp" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Starfield warp</h1><p class="soft"><b class="lv">Easy</b> Fly through space and steer with your pointer. Press and hold to jump to light speed.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/starfield-warp.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;star-warp&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.star-warp {
+  --color: #ff9478;    /* one star in three, the rest are white */
+  --speed: 1;
+  --size: 1;      /* thickness of the stars */
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #080e52, #000 65%);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.star-warp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.star-warp').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const color = css.getPropertyValue('--color'), size = +css.getPropertyValue('--size');
+  const speed = +css.getPropertyValue('--speed');
+  const canvas = box.appendChild(document.createElement('canvas'));
+  const ctx = canvas.getContext('2d');
+  let w, h, visible = true, last = 0, hold = false, warp = 0;
+  let cx = 0, cy = 0, aimX = 0, aimY = 0;   // where we are flying, -1 to 1
+
+  // Each star has a place across the sky and a distance z, from 1 (far) to 0 (here)
+  const fresh = s =&gt; {
+    s.x = (Math.random() - .5) * 2.4;
+    s.y = (Math.random() - .5) * 2.4;
+    return s;
+  };
+  const stars = Array.from({ length: 420 }, (_, n) =&gt; fresh({ z: Math.random(), tint: n % 3 === 0 }));
+
+  function draw(dt) {
+    warp += ((hold ? 1 : 0) - warp) * Math.min(1, dt * 3);
+    cx += (aimX - cx) * Math.min(1, dt * 3);
+    cy += (aimY - cy) * Math.min(1, dt * 3);
+    const go = dt * speed * (.16 + warp * 1.5);
+    const mx = w / 2 + cx * w * .3, my = h / 2 + cy * h * .3, far = Math.max(w, h) * .32;
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = 'round';
+    for (const s of stars) {
+      s.z -= go;
+      if (s.z &lt; .03) { fresh(s); s.z += .97; }
+      const tail = Math.min(1.1, s.z + .02 + warp * .16);
+      const x = mx + s.x / s.z * far, y = my + s.y / s.z * far;
+      const near = 1 - s.z;
+      ctx.globalAlpha = Math.min(1, .3 + near * 1.3);
+      ctx.strokeStyle = s.tint ? color : '#fff';
+      ctx.lineWidth = (1.1 + near * near * 3.2) * size;
+      ctx.beginPath();
+      ctx.moveTo(mx + s.x / tail * far, my + s.y / tail * far);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(now) {
+    if (!visible) return;
+    draw(Math.min(.05, (now - last) / 1000));
+    last = now;
+    requestAnimationFrame(loop);
+  }
+
+  const steer = e =&gt; {
+    const r = box.getBoundingClientRect();
+    aimX = (e.clientX - r.left) / r.width * 2 - 1;
+    aimY = (e.clientY - r.top) / r.height * 2 - 1;
+  };
+  box.addEventListener('pointermove', steer);
+  box.addEventListener('pointerdown', e =&gt; { steer(e); hold = true; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(type =&gt; box.addEventListener(type, () =&gt; { hold = false; }));
+
+  new ResizeObserver(() =&gt; {
+    const dpr = Math.min(2, devicePixelRatio);
+    w = box.clientWidth;
+    h = box.clientHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw(0);
+  }).observe(box);
+  if (!calm) new IntersectionObserver(([e]) =&gt; {   // rest while off screen
+    visible = e.isIntersecting;
+    last = performance.now();
+    if (visible) requestAnimationFrame(loop);
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Starfield warp&quot; background in plain HTML, CSS and JavaScript with no libraries. Draw 420 stars on a canvas that fly toward the viewer from the center in 3D perspective, over a black sky with a faint dark blue glow. One star in three is #ff9478 and the rest are white, at 100% of normal thickness. Each star is a short line that gets thicker and brighter as it comes near. Moving the pointer or finger steers the flight with a soft delay. Pressing and holding speeds up to about ten times faster and stretches the stars into long streaks, then eases back when released. Fly at 1x speed, pause while off screen, refit on resize, and show a still sky when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Backgrounds</h2><div class="more"><a href="../bending-grid/"><div class="media"><img src="../../shots/bending-grid.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Bending grid</h3></a><a href="../northern-lights/"><div class="media"><img src="../../shots/northern-lights.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Northern lights</h3></a><a href="../topographic-lines/"><div class="media"><img src="../../shots/topographic-lines.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Topographic lines</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live ASCII art: free retro effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A moving moon and sea drawn only with keyboard characters. Your pointer sends ripples through them. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/live-ascii/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Live ASCII art: free retro effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A moving moon and sea drawn only with keyboard characters. Your pointer sends ripples through them. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/live-ascii/"><meta property="og:image" content="https://mextension.shop/shots/live-ascii.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Live ASCII art retro effect","description":"A moving moon and sea drawn only with keyboard characters. Your pointer sends ripples through them.","url":"https://mextension.shop/effects/live-ascii/","image":"https://mextension.shop/shots/live-ascii.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="live-ascii">
+ <header><a href="../../">Mextension</a><nav><a href="../../#live-ascii" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Live ASCII art</h1><p class="soft"><b class="lv">Advanced</b> A moving moon and sea drawn only with keyboard characters. Your pointer sends ripples through them.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/live-ascii.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;ascii-art&quot; role=&quot;img&quot; aria-label=&quot;Moon over the sea, drawn with letters&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.ascii-art {
+  --cell: 12;    /* letter size in pixels */
+  --speed: 1;
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: #000;
+  color: #ff9478;
+  touch-action: pan-y;
+}
+.ascii-art pre {
+  margin: 0;
+  font: 700 calc(var(--cell) * 1px)/1 ui-monospace, Menlo, Consolas, monospace;
+  cursor: crosshair;
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+// To use your own picture: &lt;div class=&quot;ascii-art&quot; data-image=&quot;photo.jpg&quot;&gt;&lt;/div&gt;
+// The picture must be on the same website as the page.
+document.querySelectorAll('.ascii-art').forEach(box =&gt; {
+  const SHADES = ' .:-=+*#%@';   // dark to bright
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const speed = +css.getPropertyValue('--speed');
+  const pre = box.appendChild(document.createElement('pre'));
+  let cols, rows, cw, ch, photo, pixels, visible = true;
+  const mouse = { x: -99, y: -99, power: 0 };
+
+  function measure() {
+    pre.textContent = 'M'.repeat(50);
+    const probe = document.createRange();
+    probe.selectNodeContents(pre);
+    cw = probe.getBoundingClientRect().width / 50;
+    ch = +css.getPropertyValue('--cell');
+    cols = Math.ceil(box.clientWidth / cw);
+    rows = Math.ceil(box.clientHeight / ch);
+    if (photo) {
+      const c = document.createElement('canvas');
+      c.width = cols;
+      c.height = rows;
+      const ctx = c.getContext('2d');
+      const zoom = Math.max(cols * cw / photo.width, rows * ch / photo.height);
+      const w = photo.width * zoom / cw, h = photo.height * zoom / ch;
+      ctx.drawImage(photo, (cols - w) / 2, (rows - h) / 2, w, h);
+      pixels = ctx.getImageData(0, 0, cols, rows).data;
+    }
+  }
+
+  // Brightness of one spot, 0 to 1
+  function bright(c, r, t) {
+    if (pixels) {
+      const i = (r * cols + c) * 4;
+      return (pixels[i] * .3 + pixels[i + 1] * .59 + pixels[i + 2] * .11) / 255;
+    }
+    const w = cols * cw, h = rows * ch, size = Math.min(w, h) * .33;
+    const x = (c * cw - w / 2) / size, y = (r * ch - h * .4) / size;
+    const sea = h * .74;
+    if (r * ch &gt; sea) {
+      const deep = (r * ch - sea) / (h - sea);
+      const wave = Math.sin(x * 5 + t * 1.6 + r) * Math.sin(r * 1.7 - t * 2.4);
+      return Math.max(.08, .75 - Math.abs(x) / (.5 + deep * 1.1)) + wave * .16;
+    }
+    const d = x * x + y * y;
+    if (d &gt; 1) return Math.sin(c * 91.7 + r * 47.3) &gt; .985 ? .3 + .3 * Math.sin(t * 2 + c) : 0;
+    const z = Math.sqrt(1 - d), a = t * .5;
+    const lit = x * Math.cos(a) * .8 - y * .35 + z * (.55 + .35 * Math.sin(a));
+    const craters = Math.sin(x * 7 + a * 2) * Math.cos(y * 8) * .12;
+    return .12 + Math.max(0, lit) * .85 + craters;
+  }
+
+  function draw(ms) {
+    const t = ms / 1000 * speed;
+    let text = '';
+    for (let r = 0; r &lt; rows; r++) {
+      for (let c = 0; c &lt; cols; c++) {
+        let b = bright(c, r, t);
+        const d = Math.hypot(c * cw - mouse.x, r * ch - mouse.y);
+        if (d &lt; 150) b += Math.cos(d / 11 - t * 9) * (1 - d / 150) * mouse.power;
+        text += SHADES[Math.min(9, Math.max(0, Math.round(b * 9)))];
+      }
+      text += '\n';
+    }
+    pre.textContent = text;
+    mouse.power *= .97;
+  }
+
+  let last = 0;
+  function loop(ms) {
+    if (!visible) return;
+    if (ms - last &gt; 40) { last = ms; draw(ms); }
+    requestAnimationFrame(loop);
+  }
+  const poke = e =&gt; {
+    const r = box.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+    mouse.power = .8;
+  };
+  box.addEventListener('pointermove', poke);
+  box.addEventListener('pointerdown', poke);
+
+  const refresh = () =&gt; { measure(); draw(1000); };
+  new ResizeObserver(refresh).observe(box);
+  if (box.dataset.image) {
+    const img = new Image();
+    img.onload = () =&gt; { photo = img; refresh(); };
+    img.src = box.dataset.image;
+  }
+  refresh();
+  if (!calm) new IntersectionObserver(([e]) =&gt; {   // rest while off screen
+    visible = e.isIntersecting;
+    if (visible) requestAnimationFrame(loop);
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Live ASCII art&quot; effect in plain HTML, CSS and JavaScript with no libraries. Fill a box with a grid of monospace characters about 12px tall, #ff9478 on black. Choose each character from &quot; .:-=+*#%@&quot; by the brightness of that spot. By default draw an animated scene in code: a slowly turning lit moon with craters, a few twinkling stars, and a rippling reflection on the sea. If the element has a data-image attribute, use that same-site picture instead. Moving the pointer sends circular ripples through the characters that fade out. Update about 25 times a second at 1x speed, pause while off screen, refit on resize, and show one still frame when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Pixel and retro</h2><div class="more"><a href="../pixel-dissolve/"><div class="media"><img src="../../shots/pixel-dissolve.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Pixel dissolve</h3></a><a href="../old-tv/"><div class="media"><img src="../../shots/old-tv.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Old TV screen</h3></a><a href="../dithering/"><div class="media"><img src="../../shots/dithering.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Dithering</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

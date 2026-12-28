@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holographic card: free image effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="A trading card with rainbow foil that shifts as you tilt it toward the light. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/holographic-card/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Holographic card: free image effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="A trading card with rainbow foil that shifts as you tilt it toward the light. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/holographic-card/"><meta property="og:image" content="https://mextension.shop/shots/holographic-card.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Holographic card image effect","description":"A trading card with rainbow foil that shifts as you tilt it toward the light.","url":"https://mextension.shop/effects/holographic-card/","image":"https://mextension.shop/shots/holographic-card.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="holographic-card">
+ <header><a href="../../">Mextension</a><nav><a href="../../#holographic-card" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Holographic card</h1><p class="soft"><b class="lv">Easy</b> A trading card with rainbow foil that shifts as you tilt it toward the light.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/holographic-card.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#0b1590"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;holo-card&quot;&gt;
+  &lt;div class=&quot;art&quot;&gt;&lt;/div&gt;
+  &lt;strong&gt;Moon pass&lt;/strong&gt;
+  &lt;span&gt;Tilt me to the light&lt;/span&gt;
+&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.holo-card {
+  --mx: .5;   /* where the light is, 0 to 1 */
+  --my: .5;
+  position: relative;
+  width: 230px;
+  aspect-ratio: 5 / 7;
+  box-sizing: border-box;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b1590;
+  color: #ffffff;
+  font: 500 14px/1.35 system-ui, sans-serif;
+  touch-action: pan-y;
+  box-shadow: 0 24px 40px rgb(0 0 0 / .55);
+  transform:
+    perspective(800px)
+    rotateX(calc((.5 - var(--my)) * 34deg))
+    rotateY(calc((var(--mx) - .5) * 34deg));
+  transition: transform 180ms ease-out;
+}
+.holo-card.rest { transition-duration: 900ms; transition-timing-function: cubic-bezier(.2, 1.8, .4, 1); }
+.holo-card strong { font-size: 1.6em; line-height: 1.2; letter-spacing: -.02em; }
+.holo-card .art {
+  flex: 1;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  background:   /* swap for your own picture */
+    radial-gradient(circle at 50% 44%, #ff9478 0 27%, transparent 27.6%),
+    repeating-radial-gradient(circle at 50% 44%, #000 0 9px, #101a86 9px 11px);
+}
+.holo-card::before,
+.holo-card::after {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.holo-card::before {   /* rainbow foil that slides as the card tilts */
+  background:
+    repeating-linear-gradient(115deg, #ff3d81 0%, #ffd23d 8%, #4dff9b 16%, #3dd8ff 24%, #7a5cff 32%, #ff3d81 40%);
+  background-size: 260% 260%;
+  background-position: calc(var(--mx) * 100%) calc(var(--my) * 100%);
+  mix-blend-mode: screen;
+  opacity: .55;
+  -webkit-mask: repeating-linear-gradient(-25deg, #000 0 3px, rgb(0 0 0 / .25) 3px 7px);
+  mask: repeating-linear-gradient(-25deg, #000 0 3px, rgb(0 0 0 / .25) 3px 7px);
+}
+.holo-card::after {   /* white glare under the light */
+  background: radial-gradient(circle at calc(var(--mx) * 100%) calc(var(--my) * 100%), rgb(255 255 255 / .6), transparent 48%);
+  mix-blend-mode: overlay;
+}
+@media (prefers-reduced-motion: reduce) {
+  .holo-card { transform: none; transition: none; }
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.holo-card').forEach(card =&gt; {
+  const light = (x, y) =&gt; {
+    card.style.setProperty('--mx', x);
+    card.style.setProperty('--my', y);
+  };
+  const move = e =&gt; {
+    // Measure the flat card, not the tilted one
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - (r.left + r.width / 2)) / card.offsetWidth + .5;
+    const y = (e.clientY - (r.top + r.height / 2)) / card.offsetHeight + .5;
+    card.classList.remove('rest');
+    light(Math.min(1, Math.max(0, x)), Math.min(1, Math.max(0, y)));
+  };
+  const rest = () =&gt; {
+    card.classList.add('rest');
+    light(.5, .5);
+  };
+  card.addEventListener('pointermove', move);
+  card.addEventListener('pointerdown', move);
+  card.addEventListener('pointerleave', rest);
+  card.addEventListener('pointercancel', rest);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Holographic card&quot; in plain HTML, CSS and JavaScript with no libraries. It is a #0b1590 trading card, 230px wide with a 5:7 shape, holding a picture, a title and one line of text. It tilts in 3D up to 17 degrees toward the pointer or finger and springs back when released. On top, add a diagonal rainbow foil layer with mix-blend-mode screen and a fine line mask, whose position slides as the card tilts, plus a white glare that sits under the pointer. Set the light position with two CSS variables. Keep the card flat when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Cards and images</h2><div class="more"><a href="../tilt-depth-card/"><div class="media"><img src="../../shots/tilt-depth-card.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>3D tilt with light</h3></a><a href="../magnifying-lens/"><div class="media"><img src="../../shots/magnifying-lens.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Magnifying lens</h3></a><a href="../x-ray-reveal/"><div class="media"><img src="../../shots/x-ray-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>X-ray reveal</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

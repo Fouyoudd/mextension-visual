@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northern lights: free animated background in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="Tall curtains of light fold and drift across a night sky, with rays that flicker along their edges. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/northern-lights/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Northern lights: free animated background in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="Tall curtains of light fold and drift across a night sky, with rays that flicker along their edges. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/northern-lights/"><meta property="og:image" content="https://mextension.shop/shots/northern-lights.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Northern lights animated background","description":"Tall curtains of light fold and drift across a night sky, with rays that flicker along their edges.","url":"https://mextension.shop/effects/northern-lights/","image":"https://mextension.shop/shots/northern-lights.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="northern-lights">
+ <header><a href="../../">Mextension</a><nav><a href="../../#northern-lights" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Northern lights</h1><p class="soft"><b class="lv">Advanced</b> Tall curtains of light fold and drift across a night sky, with rays that flicker along their edges.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/northern-lights.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;div class=&quot;northern-lights&quot;&gt;&lt;/div&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.northern-lights {
+  --light-1: #ff9478;
+  --light-2: #3a49e6;
+  --speed: 1;
+  --height: 1;   /* how tall the rays are, 1 = normal */
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: linear-gradient(#000 30%, #060b4a);
+}
+.northern-lights canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.northern-lights::after {   /* hills */
+  content: &quot;&quot;;
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background:
+    radial-gradient(ellipse 46% 78% at 16% 100%, #000 99%, transparent),
+    radial-gradient(ellipse 52% 60% at 58% 100%, #000 99%, transparent),
+    radial-gradient(ellipse 34% 92% at 96% 100%, #000 99%, transparent);
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.northern-lights').forEach(box =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(box);
+  const speed = +css.getPropertyValue('--speed'), tall = +css.getPropertyValue('--height');
+  const canvas = box.appendChild(document.createElement('canvas'));
+  const ctx = canvas.getContext('2d');
+  const SHRINK = 3;   // drawn small and stretched, which is fast and gives a soft blur
+  let w, h, stars, visible = true, last = 0;
+
+  // One thin ray: bright near the bottom, fading out toward the top
+  const ray = color =&gt; {
+    const c = document.createElement('canvas');
+    c.width = 1;
+    c.height = 128;
+    const x = c.getContext('2d');
+    x.fillStyle = color;
+    x.fillRect(0, 0, 1, 128);
+    const fade = x.createLinearGradient(0, 0, 0, 128);
+    [[0, 0], [.35, .12], [.7, .45], [.9, 1], [1, 0]].forEach(([at, a]) =&gt; fade.addColorStop(at, 'rgba(0,0,0,' + a + ')'));
+    x.globalCompositeOperation = 'destination-in';
+    x.fillStyle = fade;
+    x.fillRect(0, 0, 1, 128);
+    return c;
+  };
+  const one = ray(css.getPropertyValue('--light-1')), two = ray(css.getPropertyValue('--light-2'));
+  const RIBBONS = [
+    { img: two, base: .5, tall: .5, seed: 3.1, drift: .5, power: .5 },
+    { img: one, base: .66, tall: .56, seed: 0, drift: .8, power: .42 },
+    { img: two, base: .78, tall: .42, seed: 7.4, drift: -.7, power: .55 }
+  ];
+
+  function draw(ms) {
+    const t = ms / 1000 * speed;
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = '#fff';
+    for (const s of stars) {
+      ctx.globalAlpha = .25 + .35 * Math.sin(t * 1.5 + s.k) ** 2;
+      ctx.fillRect(s.x * w, s.y * h, .7, .7);
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    for (const r of RIBBONS) {
+      const k = 520 / SHRINK;
+      for (let i = -30; i &lt; w + 30; i++) {
+        const u = i / k + r.seed, m = t * r.drift * .35;
+        // Sliding sideways makes the ribbon fold over itself
+        const x = i + (Math.sin(u * 5 + m * 2) * 24 + Math.sin(u * 11 - m * 3) * 9);
+        const y = h * r.base + (Math.sin(u * 2.3 + m) * .11 + Math.sin(u * 5.7 - m * 1.7) * .045) * h;
+        const flicker = .5 + .5 * Math.sin(u * 41 + Math.sin(u * 13 + t * .9) * 3 + t * r.drift);
+        const sweep = .5 + .5 * Math.sin(u * 1.9 - t * .5 * r.drift + r.seed);
+        const height = h * r.tall * tall * (.45 + .4 * sweep + .3 * flicker);
+        ctx.globalAlpha = r.power * .7 * (.12 + .88 * sweep) * (.35 + .65 * flicker);
+        ctx.drawImage(r.img, x, y - height * .9, 2.6, height);
+      }
+    }
+  }
+
+  function loop(now) {
+    if (!visible) return;
+    if (now - last &gt; 30) { last = now; draw(now); }
+    requestAnimationFrame(loop);
+  }
+
+  new ResizeObserver(() =&gt; {
+    w = canvas.width = Math.ceil(box.clientWidth / SHRINK);
+    h = canvas.height = Math.ceil(box.clientHeight / SHRINK);
+    stars ??= Array.from({ length: 90 }, () =&gt; ({ x: Math.random(), y: Math.random() * .8, k: Math.random() * 9 }));
+    draw(performance.now());
+  }).observe(box);
+  if (!calm) new IntersectionObserver(([e]) =&gt; {   // rest while off screen
+    visible = e.isIntersecting;
+    if (visible) requestAnimationFrame(loop);
+  }).observe(box);
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Northern lights&quot; background in plain HTML, CSS and JavaScript with no libraries. On a night sky that goes from black to very dark blue, draw three ribbons of light on a canvas, one in #ff9478 and two in #3a49e6. Build each ribbon from many thin vertical rays that are bright near the bottom and fade toward the top. Use layered sine waves so the ribbons drift, fold over themselves and flicker, and blend them with additive light. The rays are 100% of normal height and move at 1x speed. Draw at one third resolution and stretch it for a soft look. Add faint twinkling stars and black hills at the bottom. Pause while off screen, refit on resize, and show one still frame when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Backgrounds</h2><div class="more"><a href="../bending-grid/"><div class="media"><img src="../../shots/bending-grid.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Bending grid</h3></a><a href="../topographic-lines/"><div class="media"><img src="../../shots/topographic-lines.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Topographic lines</h3></a><a href="../starfield-warp/"><div class="media"><img src="../../shots/starfield-warp.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Starfield warp</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>

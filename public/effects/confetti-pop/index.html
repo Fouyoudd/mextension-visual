@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Confetti pop: free button click effect in HTML, CSS and JavaScript | Mextension</title>
+<meta name="description" content="The button squashes, pops, and fires paper confetti and streamers that flutter down the screen. Try it live, change color, speed and size, then copy the code for free.">
+<link rel="canonical" href="https://mextension.shop/effects/confetti-pop/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
+<meta property="og:title" content="Confetti pop: free button click effect in HTML, CSS and JavaScript | Mextension"><meta property="og:description" content="The button squashes, pops, and fires paper confetti and streamers that flutter down the screen. Try it live, change color, speed and size, then copy the code for free.">
+<meta property="og:url" content="https://mextension.shop/effects/confetti-pop/"><meta property="og:image" content="https://mextension.shop/shots/confetti-pop.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../assets/style.css?v=521a6677">
+<script>
+/* The card you pick grows into the demo on the next page, and shrinks back when you return.
+   This runs in the <head>, so it is ready before the page is first drawn. */
+(()=>{
+ const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
+ const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
+ const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
+ addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
+ addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
+  const from=idOf(self.navigation?.activation?.from?.url);
+  if(from&&!document.getElementById('stage')){document.documentElement.dataset.go='out';const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
+  else document.documentElement.dataset.go='in'});
+})();
+</script>
+<script defer src="../../assets/effects.js?v=9e52056a"></script>
+<script defer src="../../assets/effect.js?v=74a5d8b1"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Confetti pop button click effect","description":"The button squashes, pops, and fires paper confetti and streamers that flutter down the screen.","url":"https://mextension.shop/effects/confetti-pop/","image":"https://mextension.shop/shots/confetti-pop.jpg","programmingLanguage":["HTML","CSS","JavaScript"],"isAccessibleForFree":true}</script>
+</head><body>
+<main id="fx" class="wrap" data-id="confetti-pop">
+ <header><a href="../../">Mextension</a><nav><a href="../../#confetti-pop" data-back>All effects</a></nav></header>
+ <div class="top"><h1>Confetti pop</h1><p class="soft"><b class="lv">Easy</b> The button squashes, pops, and fires paper confetti and streamers that flutter down the screen.</p></div>
+ <div class="desk"><div id="stage"><img src="../../shots/confetti-pop.jpg" alt="" width="1200" height="630" decoding="async"></div>
+  <div class="ctl">
+   <label for="color">Color<input type="color" id="color" value="#ff9478"></label>
+   <label for="speed"><span>Speed <output id="speedO">1x</output></span><input type="range" id="speed" min="50" max="200" step="10" value="100"></label>
+   <label for="size"><span>Size <output id="sizeO">100%</output></span><input type="range" id="size" min="60" max="160" step="10" value="100"></label>
+   <div><button id="replay" class="go">Replay</button><button id="reset">Reset</button></div>
+  </div></div>
+ <div class="codes"><div id="tabs" role="group" aria-label="Code language"><button data-t="HTML" aria-pressed="true">HTML</button><button data-t="CSS" aria-pressed="false">CSS</button><button data-t="JavaScript" aria-pressed="false">JavaScript</button></div><div><button id="copy" class="go">Copy HTML</button><button id="copyP">Copy AI prompt</button></div></div>
+ <pre data-t="HTML" tabindex="0" aria-label="HTML code">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
+&lt;button class=&quot;confetti-pop&quot;&gt;Place order&lt;/button&gt;</pre>
+ <pre data-t="CSS" tabindex="0" aria-label="CSS code" hidden>/* Made with Mextension: free website effects at mextension.shop */
+.confetti-pop {
+  --color: #ff9478;
+  --speed: 1;
+  --size: 1;
+  border: 0;
+  border-radius: 999px;
+  padding: calc(22px * var(--size)) calc(42px * var(--size));
+  background: var(--color);
+  color: #000000;
+  font: 700 calc(22px * var(--size))/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.confetti-pop:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}</pre>
+ <pre data-t="JavaScript" tabindex="0" aria-label="JavaScript code" hidden>// Made with Mextension: free website effects at mextension.shop
+document.querySelectorAll('.confetti-pop').forEach(btn =&gt; {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(btn);
+  const speed = +css.getPropertyValue('--speed'), size = +css.getPropertyValue('--size');
+  const COLORS = [css.getPropertyValue('--color'), '#ffffff', '#3a49e6', css.getPropertyValue('--color')];
+  const canvas = document.createElement('canvas');
+  canvas.className = 'confetti-canvas';
+  const ctx = canvas.getContext('2d');
+  let papers = [], running = false, last = 0, dpr = 1;
+
+  function fire() {
+    const r = btn.getBoundingClientRect();
+    if (!running) {
+      dpr = Math.min(2, devicePixelRatio);
+      canvas.width = innerWidth * dpr;
+      canvas.height = innerHeight * dpr;
+      document.body.append(canvas);
+    }
+    for (let n = 0; n &lt; 90; n++) {
+      const side = Math.random() - .5;
+      const angle = -Math.PI / 2 + side * 1.9;
+      const push = (420 + Math.random() * 760) * Math.sqrt(size);
+      papers.push({
+        x: r.left + r.width * (.5 + side * .7), y: r.top + r.height * .3,
+        vx: Math.cos(angle) * push, vy: Math.sin(angle) * push,
+        streamer: n % 9 === 0, color: COLORS[n % 4],
+        w: (6 + Math.random() * 7) * size, h: (9 + Math.random() * 8) * size,
+        flip: Math.random() * 7, vflip: 5 + Math.random() * 9,
+        turn: Math.random() * 7, vturn: (Math.random() - .5) * 6, seed: Math.random() * 7
+      });
+    }
+    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }
+
+  function frame(now) {
+    const dt = Math.min(.032, (now - last) / 1000) * speed;
+    last = now;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    papers = papers.filter(p =&gt; p.y &lt; innerHeight + 60);
+    for (const p of papers) {
+      // Paper leaves fast, is stopped by the air, then flutters
+      const drag = Math.exp(-2.6 * dt);
+      p.vx = p.vx * drag + Math.sin(p.flip * .6 + p.seed) * 190 * dt;
+      p.vy = p.vy * drag + 620 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.flip += p.vflip * dt;
+      p.turn += p.vturn * dt;
+      const cos = Math.cos(p.turn) * dpr, sin = Math.sin(p.turn) * dpr;
+      ctx.setTransform(cos, sin, -sin, cos, p.x * dpr, p.y * dpr);
+      if (p.streamer) {
+        ctx.strokeStyle = p.color;
+        ctx.lineWidth = 3 * size;
+        ctx.beginPath();
+        for (let k = 0; k &lt;= 14; k++) ctx.lineTo(Math.sin(k * .9 + p.flip) * 6 * size, (k - 7) * 4 * size);
+        ctx.stroke();
+      } else {
+        const face = Math.cos(p.flip);   // turning over makes it look thin, then shows the back
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2 * face, p.w, p.h * face);
+        if (face &lt; 0) {
+          ctx.fillStyle = 'rgba(0, 0, 0, .3)';
+          ctx.fillRect(-p.w / 2, -p.h / 2 * face, p.w, p.h * face);
+        }
+      }
+    }
+    running = papers.length &gt; 0;
+    if (running) requestAnimationFrame(frame);
+    else canvas.remove();
+  }
+
+  btn.addEventListener('click', () =&gt; {
+    if (calm) return;
+    btn.animate({ transform: ['scale(1)', 'scale(1.12, .72)', 'scale(.9, 1.2)', 'scale(1.05, .95)', 'scale(1)'], offset: [0, .25, .5, .75, 1] },
+      { duration: 420 / speed, easing: 'ease-out' });
+    setTimeout(fire, 130 / speed);
+  });
+});</pre>
+ <details><summary>Read the AI prompt</summary><p id="prompt">Create a &quot;Confetti pop&quot; button effect in plain HTML, CSS and JavaScript with no libraries. The button is a #ff9478 pill at 100% of a normal large button size. On click it squashes flat, stretches up and settles in 420ms, and as it pops it fires 90 pieces of paper upward in a wide fan, in #ff9478, white and #3a49e6. Every ninth piece is a wavy streamer. Each paper leaves fast, is slowed by the air, then flutters down while turning over, with a darker back side. Draw everything on one fixed full-screen canvas that lets clicks through, let several clicks overlap, run at 1x speed, and remove the canvas when the last paper has left the screen. It must work with mouse, touch and keyboard, and skip the motion when the device asks for reduced motion.</p></details>
+ <section><h2>Add it to your site</h2><ol>
+ <li>Paste the HTML where you want the effect to appear.</li>
+ <li>Paste the CSS into your stylesheet, or between &lt;style&gt; tags.</li>
+ <li>Paste the JavaScript between &lt;script&gt; tags at the end of the page, just before &lt;/body&gt;.</li></ol>
+ <p class="soft">No libraries needed. Visitors who ask their device for less motion get a calm version automatically.</p></section>
+ <section><h2>More in Button clicks</h2><div class="more"><a href="../press-burst/"><div class="media"><img src="../../shots/press-burst.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Press burst</h3></a><a href="../water-fill/"><div class="media"><img src="../../shots/water-fill.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>Water fill</h3></a><a href="../eight-bit-press/"><div class="media"><img src="../../shots/eight-bit-press.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><h3>8-bit press</h3></a></div></section>
+</main>
+<div style="height:64px"></div>
+<section id="help"><div class="wrap"><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p style="overflow-wrap:anywhere;user-select:all">Or write to clydebusinessnarido@gmail.com</p></div><a class="btn go" href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">Ask us to add it</a></div><svg class="edge" data-over="#0b1590" data-under="#ff9478" aria-hidden="true"></svg></section>
+<div id="foot"><footer class="wrap"><span style="font:800 24px Anybody,Figtree,sans-serif">Mextension</span><span>All effects are free to copy and use.</span></footer></div>
+</body></html>
