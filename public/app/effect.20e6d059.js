@@ -22,6 +22,8 @@ document.querySelectorAll('h2').forEach(h=>to.observe(h));
 /* The bar on top marks the part of the page you are in */
 {const links=[...document.querySelectorAll('#nav nav a[href^="#"]')],mark=()=>{let on;for(const a of links){const t=$(a.hash.slice(1));if(t&&t.getBoundingClientRect().top<innerHeight*.45)on=a}for(const a of links)a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};let w=0;
  addEventListener('scroll',()=>{w||=requestAnimationFrame(()=>{w=0;mark()})},{passive:true});mark()}
+/* This address redirected elsewhere for a day, and browsers remember that. Ask for the homepage once more, so they forget it. */
+try{if(!localStorage.getItem('mx-fresh')){const u=new URL(document.querySelector('#nav>a').href);u.search=u.hash='';fetch(u,{cache:'reload'}).then(r=>{if(r.ok)localStorage.setItem('mx-fresh','1')}).catch(()=>{})}}catch{}
 /* One effect: live demo, controls and code. The page already holds the standard code; this keeps it in step with the controls. */
 const cur=EFFECTS.find(e=>e.id===$('fx').dataset.id),def=()=>({color:cur.color,speed:1,size:1});
 let o=def(),tab='HTML',timer;
