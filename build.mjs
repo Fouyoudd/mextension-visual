@@ -18,11 +18,11 @@ const NOUN={'Button clicks':'button click effect','Transitions':'page transition
 const bundle={'style.css':src('style.css'),'effects.js':src('effects.js'),'home.js':src('common.js')+src('hero.js')+src('home.js'),'effect.js':src('common.js')+src('effect.js')};
 // The version is part of the file name, so a visitor who arrives during an update never keeps a mix of old and new
 const v={};
-fs.rmSync(new URL('public/assets',import.meta.url),{recursive:true,force:true});
-for(const[n,t]of Object.entries(bundle)){v[n]=n.replace('.',`.${createHash('sha256').update(t).digest('hex').slice(0,8)}.`);out('assets/'+v[n],t)}
+fs.rmSync(new URL('public/app',import.meta.url),{recursive:true,force:true});
+for(const[n,t]of Object.entries(bundle)){v[n]=n.replace('.',`.${createHash('sha256').update(t).digest('hex').slice(0,8)}.`);out('app/'+v[n],t)}
 const brand=n=>new URL('brand/'+n,import.meta.url),logo=fs.readFileSync(brand('logo-inline.svg'),'utf8');
-fs.copyFileSync(brand('icon.svg'),new URL('public/assets/icon.svg',import.meta.url));
-fs.copyFileSync(brand('touch.png'),new URL('public/assets/touch.png',import.meta.url));
+fs.copyFileSync(brand('icon.svg'),new URL('public/app/icon.svg',import.meta.url));
+fs.copyFileSync(brand('touch.png'),new URL('public/app/touch.png',import.meta.url));
 
 const slug=c=>c.toLowerCase().replace(/ /g,'-');
 const nav=(base,home)=>{const u=home?'':base;return`<header id="nav" class="wrap"><a href="${home?'#top':base}" aria-label="Mextension, home">${logo}</a><nav aria-label="Main"><a href="${home?'#effects':`${base}#effects`}"${home?'':' data-back'}>Effects</a><a href="${u}#use">How to use</a><a href="#help">Get help</a></nav></header>`};
@@ -36,14 +36,14 @@ const page=({title,desc,path,img,base,script,body,ld,expect=''})=>`<!DOCTYPE htm
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/shots/${img}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
-<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${base}assets/touch.png">
+<link rel="icon" href="${base}app/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${base}app/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="${base}assets/${v['style.css']}">${expect}
+<link rel="stylesheet" href="${base}app/${v['style.css']}">${expect}
 <script>
 ${src('transition.js')}</script>
-<script defer src="${base}assets/${v['effects.js']}"></script>
-<script defer src="${base}assets/${v[script]}"></script>
+<script defer src="${base}app/${v['effects.js']}"></script>
+<script defer src="${base}app/${v[script]}"></script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head><body>
 ${nav(base,script==='home.js')}
@@ -101,6 +101,6 @@ ${Object.entries(code).map(([t,c],n)=>` <pre data-t="${t}" tabindex="0" aria-lab
 out('404.html',`<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Mextension</title><meta name="robots" content="noindex"><style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:20px;padding:24px;text-align:center;background:#0b1590;color:#fff;font:18px/1.5 system-ui,sans-serif}h1{margin:0;color:#ff9478;font-size:clamp(40px,9vw,90px);line-height:1}a{color:#000;background:#ff9478;padding:14px 22px;border-radius:6px;text-decoration:none;font-weight:600}</style><h1>Stretched too far</h1><p>This page does not exist.</p><a href="/">See all effects</a></html>`);
 out('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/',...EFFECTS.map(e=>`/effects/${e.id}/`)].map(p=>`<url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 out('robots.txt',`User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-out('_headers',`/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/shots/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
+out('_headers',`/app/*\n  Cache-Control: public, max-age=31536000, immutable\n/shots/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n`);
 const missing=['home',...EFFECTS.map(e=>e.id)].filter(i=>!fs.existsSync(new URL(`public/shots/${i}.jpg`,import.meta.url)));
 console.log(`${EFFECTS.length} effect pages built.`+(missing.length?` Missing pictures: ${missing.join(', ')}. Run: node shots.mjs ${missing.join(' ')}`:''));
