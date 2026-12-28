@@ -43,7 +43,7 @@ list();
 addEventListener('pagehide',()=>{try{sessionStorage.setItem('mx-list',JSON.stringify(st))}catch{}});
 
 $('copyHow').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('how').textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren($('how'));b.textContent='Selected, press Ctrl+C'}setTimeout(()=>{b.textContent='Copy all of it'},1800)};
-const keep=()=>{remember();for(const m of live)if(m.querySelector('iframe'))start(m);if(still)hero?.rest();else hero?.wake()};
+const keep=()=>{remember();for(const m of live)if(m.querySelector('iframe'))start(m);if(still)hero.rest();else hero.wake()};
 $('motion').onclick=()=>{still=!still;keep()};
 /* Coming back with the Back button: another page may have changed the pause setting */
 addEventListener('pageshow',e=>{if(!e.persisted)return;let s=still;try{s=localStorage.getItem('mx-paused')==='1'}catch{}if(s!==still){still=s;keep()}});

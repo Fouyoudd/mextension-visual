@@ -11,5 +11,5 @@ const {EFFECTS,make}=new Function('const still=false;'+src('effects.js')+doc.sli
 const want=process.argv.slice(2),jobs=EFFECTS.filter(e=>!want.length||want.includes(e.id));
 const one=async()=>{for(let e;e=jobs.shift();){const p=await b.newPage({viewport:{width:1200,height:630}});await p.setContent(make(e));await p.waitForTimeout(WHEN[e.id]??1900);await p.screenshot({path:new URL(e.id+'.jpg',dir).pathname,type:'jpeg',quality:78});await p.close()}};
 await Promise.all([one(),one(),one()]);
-if(!want.length||want.includes('home')){const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto(new URL('public/index.html',import.meta.url).href);await p.addStyleTag({content:'.hero{height:630px}#nav,#motion{display:none!important}'});await p.waitForTimeout(6000);await p.screenshot({path:new URL('home.jpg',dir).pathname,type:'jpeg',quality:84})}
+if(!want.length||want.includes('home')){const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto(new URL('public/index.html',import.meta.url).href);await p.addStyleTag({content:'.hero{height:630px}#nav,#motion{display:none!important}'});await p.waitForTimeout(2600);await p.mouse.move(752,300);await p.waitForTimeout(1500);await p.screenshot({path:new URL('home.jpg',dir).pathname,type:'jpeg',quality:84})}
 await b.close();

@@ -20,10 +20,10 @@ const bundle={'style.css':src('style.css'),'effects.js':src('effects.js'),'home.
 const v={};
 fs.rmSync(new URL('public/assets',import.meta.url),{recursive:true,force:true});
 for(const[n,t]of Object.entries(bundle)){v[n]=n.replace('.',`.${createHash('sha256').update(t).digest('hex').slice(0,8)}.`);out('assets/'+v[n],t)}
-out('assets/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1590"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#ff9478" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+out('assets/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1590"/><path d="M12 47V18l10 15 10-15v29" fill="none" stroke="#fff" stroke-width="7"/><path d="M39 21.5h17" stroke="#ff9478" stroke-width="7"/></svg>');
 
 const slug=c=>c.toLowerCase().replace(/ /g,'-');
-const nav=(base,home)=>{const u=home?'':base;return`<header id="nav" class="wrap"><a href="${home?'#top':base}">Mextension</a><nav aria-label="Main"><a href="${home?'#effects':`${base}#effects`}"${home?'':' data-back'}>Effects</a><a href="${u}#use">How to use</a><a href="#help">Get help</a></nav></header>`};
+const nav=(base,home)=>{const u=home?'':base;return`<header id="nav" class="wrap"><a href="${home?'#top':base}" aria-label="Mextension, home">Mex<i></i>tension</a><nav aria-label="Main"><a href="${home?'#effects':`${base}#effects`}"${home?'':' data-back'}>Effects</a><a href="${u}#use">How to use</a><a href="#help">Get help</a></nav></header>`};
 const page=({title,desc,path,img,base,script,body,ld,expect=''})=>`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,7 +36,7 @@ const page=({title,desc,path,img,base,script,body,ld,expect=''})=>`<!DOCTYPE htm
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
 <link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${base}assets/${v['style.css']}">${expect}
 <script>
 ${src('transition.js')}</script>
@@ -56,8 +56,8 @@ const card=e=>`<article class="card" id="${e.id}"><div class="media">${shot(e,''
 const sample=EFFECTS.find(e=>e.id==='confetti-pop'),sc=codeOf(sample,{color:sample.color,speed:1,size:1});
 const how=`${sc.HTML}\n\n<style>\n${sc.CSS}\n</style>\n\n<script>\n${sc.JavaScript}\n</script>`;
 const home=`<div class="hero" id="top">
- <div id="word"></div>
- <div class="say wrap"><h1>Mextension is ${EFFECTS.length} website effects you can play with here, then copy into your own site for free.</h1><button id="motion">Pause effects</button></div>
+ <div id="word" role="img" aria-label="Mextension"></div>
+ <div class="say wrap"><h1>${EFFECTS.length} website effects you can play with here, then copy into your own site for free.</h1><button id="motion">Pause effects</button></div>
 </div>
 <main id="effects">
  <div id="tools" class="wrap"><input id="q" type="search" placeholder="Search ${EFFECTS.length} effects" aria-label="Search effects"><select id="lvl" aria-label="Filter by level"><option value="">Any level</option><option>Easy</option><option>Advanced</option></select></div>

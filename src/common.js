@@ -16,8 +16,8 @@ const frame=(e,o,mode)=>{const f=document.createElement('iframe');f.title=e.name
  if(mode==='card'&&e.scroll){f.tabIndex=-1;f.style.pointerEvents='none'}
  f.onload=()=>f.classList.add('on');f.srcdoc=doc(e,o,mode);return f};
 
-/* Titles widen into place the first time they are seen. No bounce. */
-const to=new IntersectionObserver(x=>x.forEach(e=>{if(!e.isIntersecting)return;to.unobserve(e.target);if(!still)e.target.animate({fontStretch:['60%','125%'],opacity:[0,1]},{duration:700,easing:'cubic-bezier(.16,1,.3,1)'})}),{threshold:.4});
+/* Titles slide open from the left the first time they are seen */
+const to=new IntersectionObserver(x=>x.forEach(e=>{if(!e.isIntersecting)return;to.unobserve(e.target);if(!still)e.target.animate({clipPath:['inset(-10% 100% -20% 0)','inset(-10% -5% -20% 0)']},{duration:700,easing:'cubic-bezier(.76,0,.18,1)'})}),{threshold:.4});
 document.querySelectorAll('h2').forEach(h=>to.observe(h));
 /* The bar on top marks the part of the page you are in */
 {const links=[...document.querySelectorAll('#nav nav a[href^="#"]')],mark=()=>{let on;for(const a of links){const t=$(a.hash.slice(1));if(t&&t.getBoundingClientRect().top<innerHeight*.45)on=a}for(const a of links)a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};let w=0;
