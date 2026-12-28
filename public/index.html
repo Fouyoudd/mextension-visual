@@ -1,198 +1,264 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mextension: 40 free website effects to copy and paste</title>
-<meta name="description" content="Play with 40 original website effects: buttons, cursors, text, transitions, backgrounds and more. Change them, then copy plain HTML, CSS and JavaScript for free.">
+<title>Mextension: free website effects</title>
+<meta name="description" content="40 free website effects: backgrounds, transitions, cursor effects and buttons. Play with each one, change the color, speed and size, then copy the code or download the files.">
 <link rel="canonical" href="https://mextension.shop/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension">
-<meta property="og:title" content="Mextension: 40 free website effects to copy and paste"><meta property="og:description" content="Play with 40 original website effects: buttons, cursors, text, transitions, backgrounds and more. Change them, then copy plain HTML, CSS and JavaScript for free.">
-<meta property="og:url" content="https://mextension.shop/"><meta property="og:image" content="https://mextension.shop/shots/home.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
-<link rel="icon" href="app/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="app/touch.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="app/style.8f6fe983.css">
-<link rel="expect" href="#use" blocking="render">
-<script>
-/* The card you pick grows into the demo on the next page, and shrinks back when you return.
-   This runs in the <head>, so it is ready before the page is first drawn. */
-(()=>{
- const idOf=u=>u&&(new URL(u).pathname.match(/\/effects\/([\w-]+)\//)||[])[1];
- const paused=()=>{try{return localStorage.getItem('mx-paused')==='1'}catch{return false}};
- const name=(id,vt)=>{const m=document.querySelector(`#${CSS.escape(id)} .media`);if(!m)return;const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;m.style.transform='';m.style.viewTransitionName='stage';vt.finished.catch(()=>{}).then(()=>{m.style.viewTransitionName=''})};
- addEventListener('pageswap',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();const id=idOf(e.activation?.entry?.url);if(id&&!document.getElementById('stage'))name(id,v)});
- addEventListener('pagereveal',e=>{const v=e.viewTransition;if(!v)return;if(paused())return v.skipTransition();v.ready.catch(()=>{});
-  const from=idOf(self.navigation?.activation?.from?.url);
-  if(from&&!document.getElementById('stage')){const c=document.getElementById(from);if(c&&location.hash==='#'+from)c.scrollIntoView({block:'center',behavior:'instant'});if(c)name(from,v)}
-  else document.documentElement.dataset.go='in'});
-})();
-</script>
-<script defer src="app/effects.9e52056a.js"></script>
-<script defer src="app/home.22f26355.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mextension","url":"https://mextension.shop/"}</script>
-</head><body>
-<header id="nav" class="wrap"><a href="#top" aria-label="Mextension, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -5.71 874.84 108.21" aria-hidden="true" style="--from:502.55px"><path class="a" fill="currentColor" d="M0 100V0H21.29L50.43 43.14L79.57 0H100.71V100H81.29V30.57L50.43 76L19.57 30.71V100ZM143.36 101.71Q132.79 101.71 124.64 96.93Q116.5 92.14 111.86 83.71Q107.21 75.29 107.21 64.29Q107.21 53.29 112 44.86Q116.79 36.43 125.14 31.64Q133.5 26.86 144.36 26.86Q153.79 26.86 161.71 31.79Q169.64 36.71 174.43 46.21Q179.21 55.71 179.21 69.29H126.93Q127.64 76.43 133.07 80.64Q138.5 84.86 145.36 84.86Q151.21 84.86 154.93 82.36Q158.64 79.86 160.64 75.86L177.5 82.43Q174.5 88.43 169.71 92.79Q164.93 97.14 158.36 99.43Q151.79 101.71 143.36 101.71ZM127.93 55.29H158.79Q158.36 50.86 155.93 48.14Q153.5 45.43 150.21 44.14Q146.93 42.86 143.79 42.86Q140.79 42.86 137.29 44.07Q133.79 45.29 131.14 48Q128.5 50.71 127.93 55.29ZM181.41 100 207.99 63 183.27 28.57H205.56L218.41 47.71L231.13 28.57H253.41L228.84 63.14L255.13 100H232.7L218.41 78.43L203.99 100ZM293.3 101.71Q281.44 101.71 275.37 95.86Q269.3 90 269.3 79.14V44.57H257.73V28.57H269.3V6.29H288.16V28.57H306.01V44.57H288.16V75Q288.16 79.57 290.16 81.93Q292.16 84.29 296.01 84.29Q297.44 84.29 299.16 83.64Q300.87 83 302.73 81.71L309.3 95.86Q305.87 98.43 301.66 100.07Q297.44 101.71 293.3 101.71ZM349.04 101.71Q338.47 101.71 330.33 96.93Q322.19 92.14 317.54 83.71Q312.9 75.29 312.9 64.29Q312.9 53.29 317.69 44.86Q322.47 36.43 330.83 31.64Q339.19 26.86 350.04 26.86Q359.47 26.86 367.4 31.79Q375.33 36.71 380.11 46.21Q384.9 55.71 384.9 69.29H332.61Q333.33 76.43 338.76 80.64Q344.19 84.86 351.04 84.86Q356.9 84.86 360.61 82.36Q364.33 79.86 366.33 75.86L383.19 82.43Q380.19 88.43 375.4 92.79Q370.61 97.14 364.04 99.43Q357.47 101.71 349.04 101.71ZM333.61 55.29H364.47Q364.04 50.86 361.61 48.14Q359.19 45.43 355.9 44.14Q352.61 42.86 349.47 42.86Q346.47 42.86 342.97 44.07Q339.47 45.29 336.83 48Q334.19 50.71 333.61 55.29ZM391.9 100V28.57H409.61L410.47 38.29Q413.9 32.71 419.26 29.79Q424.61 26.86 431.47 26.86Q439.9 26.86 445.9 30.29Q451.9 33.71 455.04 40.93Q458.19 48.14 458.04 59.57V100H439.19V63.43Q439.19 56.14 437.54 52.14Q435.9 48.14 432.9 46.36Q429.9 44.57 425.9 44.57Q418.61 44.43 414.69 49Q410.76 53.57 410.76 62.57V100ZM502.55 28.57H488.58A22.04 22.04 0 0 0 488.58 72.64H502.55V55.93H488.58A5.32 5.32 0 0 1 488.58 45.29H502.55ZM466.55 83.29H502.55V100H466.55Z"/><path class="b" fill="#ff9478" d="M502.55 28.57H652.55V45.29H502.55ZM502.55 55.93H652.55V72.64H502.55ZM502.55 83.29H652.55V100H502.55Z"/><path class="c" fill="currentColor" d="M652.55 28.57H688.55V45.29H652.55ZM652.55 55.93H666.51A22.04 22.04 0 0 1 666.51 100H652.55V83.29H666.51A5.32 5.32 0 0 0 666.51 72.64H652.55ZM698.98 100V28.57H717.83V100ZM708.41 17Q704.12 17 700.83 13.79Q697.55 10.57 697.55 6.14Q697.55 1.71 700.83 -1.5Q704.12 -4.71 708.41 -4.71Q712.83 -4.71 716.05 -1.5Q719.26 1.71 719.26 6.14Q719.26 10.57 716.05 13.79Q712.83 17 708.41 17ZM763.19 101.71Q752.33 101.71 743.83 96.93Q735.33 92.14 730.55 83.71Q725.76 75.29 725.76 64.29Q725.76 53.29 730.48 44.86Q735.19 36.43 743.62 31.64Q752.05 26.86 762.91 26.86Q773.91 26.86 782.33 31.64Q790.76 36.43 795.48 44.86Q800.19 53.29 800.19 64.29Q800.19 75.29 795.48 83.71Q790.76 92.14 782.41 96.93Q774.05 101.71 763.19 101.71ZM763.19 84.29Q768.48 84.29 772.48 81.71Q776.48 79.14 778.69 74.64Q780.91 70.14 780.91 64.29Q780.91 58.43 778.62 53.93Q776.33 49.43 772.26 46.86Q768.19 44.29 762.91 44.29Q757.76 44.29 753.69 46.86Q749.62 49.43 747.33 53.93Q745.05 58.43 745.05 64.29Q745.05 70.14 747.33 74.64Q749.62 79.14 753.76 81.71Q757.91 84.29 763.19 84.29ZM808.69 100V28.57H826.41L827.26 38.29Q830.69 32.71 836.05 29.79Q841.41 26.86 848.26 26.86Q856.69 26.86 862.69 30.29Q868.69 33.71 871.83 40.93Q874.98 48.14 874.83 59.57V100H855.98V63.43Q855.98 56.14 854.33 52.14Q852.69 48.14 849.69 46.36Q846.69 44.57 842.69 44.57Q835.41 44.43 831.48 49Q827.55 53.57 827.55 62.57V100Z"/></svg></a><nav aria-label="Main"><a href="#effects">Effects</a><a href="#use">How to use</a><a href="#help">Get help</a></nav></header>
-<div class="hero" id="top">
- <div id="word" role="img" aria-label="Mextension"></div>
- <div class="say wrap"><h1>40 website effects you can play with here, then copy into your own site for free.</h1><button id="motion">Pause effects</button></div>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="touch.png"><meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mextension"><meta property="og:url" content="https://mextension.shop/">
+<meta property="og:title" content="Mextension: free website effects"><meta property="og:description" content="40 free website effects: backgrounds, transitions, cursor effects and buttons. Play with each one, change the color, speed and size, then copy the code or download the files.">
+<meta property="og:image" content="https://mextension.shop/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mextension: 40 website effects, free to use on anything you make">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--blue:#0c1450;--blue2:#151f70;--ink:#fff;--soft:#aeb6e4;--hot:#ff8f70;--dark:#140720;--r:clamp(24px,3vw,44px);--gap:clamp(10px,1.2vw,18px);--ease:cubic-bezier(.3,1.25,.4,1)} /* 60% black, 30% dark blue, 10% salmon */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:110px;background:var(--bg)}
+body{margin:0;padding:var(--gap);background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}a{color:inherit;text-decoration:none}[hidden]{display:none!important}
+h1,h2{font-weight:600;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px)}.soft{color:var(--soft)}
+iframe{border:0;display:block;background:#02030f}
+:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+input{font:16px Figtree,system-ui,sans-serif;color:#fff}
+.field{min-height:52px;width:100%;padding:0 24px;border:0;border-radius:99px;background:var(--blue)}.field::placeholder{color:var(--soft)}
+/* Buttons: a small dot extends until it fills the button */
+.btn{--fill:var(--hot);--on:var(--dark);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px 0 44px;border:0;border-radius:99px;background:var(--blue2);color:#fff;font:600 16px/1.1 Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:color .28s .06s,transform .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--fill);border-radius:99px;clip-path:inset(calc(50% - 4px) calc(100% - 30px) calc(50% - 4px) 22px round 99px);transition:clip-path .5s cubic-bezier(.6,0,.15,1)}
+.btn:hover,.btn:focus-visible,.btn[aria-pressed=true]{color:var(--on)}.btn:hover::before,.btn:focus-visible::before,.btn[aria-pressed=true]::before{clip-path:inset(-2px round 99px)}
+.btn:active{transform:scale(.96);transition-duration:.08s}
+.go{--fill:var(--dark);--on:#fff;background:var(--hot);color:var(--dark)}.small{min-height:44px;padding:0 20px 0 38px;font-size:15px}.small::before{clip-path:inset(calc(50% - 3.5px) calc(100% - 26px) calc(50% - 3.5px) 19px round 99px)}
+.calm,.calm *{animation:none!important;transition:none!important;scroll-behavior:auto}
+</style></head><body>
+
+<style>
+#bar{position:sticky;top:var(--gap);z-index:9;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 20px;padding:8px 8px 8px 26px;border-radius:34px;background:#10131f;margin-bottom:var(--gap)}
+#bar>a{justify-self:start;display:flex;align-items:center;min-height:44px}#bar>a svg{height:17px;width:auto;overflow:visible}
+#tabsC{position:relative;display:flex}#tabsC a{position:relative;z-index:1;display:flex;align-items:center;min-height:48px;padding:0 20px;font-weight:600;color:var(--soft);transition:color .25s}#tabsC a:hover,#tabsC a.on{color:#fff}
+#pill{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--blue2);opacity:0}
+#motion{justify-self:end}
+@media(max-width:900px){#bar{grid-template-columns:1fr auto;padding:8px 8px 8px 20px;border-radius:30px}#motion{grid-area:1/2}#tabsC{grid-area:2/1/3/3;margin-left:-12px;justify-content:space-between}#tabsC a{padding:0 clamp(8px,2.9vw,18px);font-size:15px;min-height:44px}html{scroll-padding-top:150px}}
+</style>
+<header id="bar"><a href="#top" aria-label="Mextension, home"><svg id="mini" aria-hidden="true"></svg></a><nav id="tabsC" aria-label="Categories"><span id="pill"></span></nav><button id="motion" class="btn small">Pause effects</button></header>
+
+<div id="home">
+<style>
+#hero{background:var(--blue);border-radius:var(--r);padding:clamp(22px,4vw,64px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(70px,13vh,170px)}
+#logo{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y;cursor:ew-resize}
+#hero div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px 40px;align-items:end}
+h1{font-size:clamp(32px,4.7vw,68px);max-width:15em}#hero p{margin-top:16px;max-width:44ch;font-size:clamp(17px,1.4vw,20px)}
+@media(max-width:760px){#hero div{grid-template-columns:minmax(0,1fr)}#hero .btn{justify-self:start}#hero{gap:clamp(64px,13vh,130px)}}
+</style>
+<section id="hero"><svg id="logo" role="img" aria-label="Mextension"></svg><div><div style="display:block"><h1>40 website effects, free to use on anything you make</h1><p class="soft">Play with one, tune it to your brand, then copy the code or download the files.</p></div><a class="btn go" href="#backgrounds">Browse effects</a></div></section>
+
+<style>
+#list{padding-block:clamp(56px,8vw,120px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:20px 48px;align-items:end;padding-inline:clamp(6px,1.4vw,22px);margin-bottom:clamp(24px,3vw,44px)}.head p{margin-top:12px;max-width:46ch}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,2.4vw,38px) var(--gap);grid-auto-flow:dense}
+.tile{display:flex;flex-direction:column}
+.view{position:relative;height:clamp(180px,18vw,330px);overflow:hidden;border-radius:clamp(20px,2vw,32px);background:#02030f;transform:translateZ(0)}
+.view iframe{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;transition:opacity .5s}.view iframe.ready{opacity:1}
+.tile>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:10px;padding-left:clamp(6px,.8vw,14px);font-weight:600;border-radius:99px}
+.tile>a>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* The round arrow extends into "Get code" */
+.ext{flex:none;display:grid;grid-template-columns:0fr 44px;align-items:center;height:44px;border-radius:99px;background:var(--blue);transition:grid-template-columns .5s cubic-bezier(.6,0,.15,1),background .3s,color .3s}
+.ext span{overflow:hidden;white-space:nowrap;font-size:15px;text-indent:18px}.ext svg{justify-self:center;width:16px;height:16px;transition:transform .5s cubic-bezier(.6,0,.15,1)}
+.tile>a:hover .ext,.tile>a:focus-visible .ext{grid-template-columns:1fr 44px;background:var(--hot);color:var(--dark)}.tile>a:hover .ext svg,.tile>a:focus-visible .ext svg{transform:rotate(45deg)}
+#grid.in .tile{animation:in .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*28ms)}@keyframes in{from{opacity:0;transform:translateY(22px)}}
+@media(min-width:761px){.big{grid-column:span 2;grid-row:span 2}.big .view{height:auto;flex:1}}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}#grid{grid-template-columns:repeat(2,minmax(0,1fr))}.big{grid-column:span 2}.view{height:44vw}.big .view{height:68vw}.tile:not(.big) .ext{width:36px;height:36px;grid-template-columns:0 36px!important}.tile>a{font-size:15px}}
+#none{padding:20px 22px 60px}
+</style>
+<main id="list"><div class="head"><div><h2 id="title"></h2><p id="about" class="soft"></p></div><input id="q" class="field" type="search" placeholder="Search all 40 effects" aria-label="Search all effects"></div>
+<div id="grid"></div><p id="none" class="soft" role="status" hidden>No effect matches that. Try "water", "glass" or "light".</p></main>
 </div>
-<main id="effects">
- <div id="tools" class="wrap"><input id="q" type="search" placeholder="Search 40 effects" aria-label="Search effects"><select id="lvl" aria-label="Filter by level"><option value="">Any level</option><option>Easy</option><option>Advanced</option></select></div>
- <div class="strip"><nav id="cats" aria-label="Categories"><div class="row"><a href="#glass-and-liquid">Glass and liquid</a><a href="#backgrounds">Backgrounds</a><a href="#transitions">Transitions</a><a href="#cursor">Cursor</a><a href="#text">Text</a><a href="#button-clicks">Button clicks</a><a href="#scroll">Scroll</a><a href="#cards-and-images">Cards and images</a><a href="#intro-and-loading">Intro and loading</a><a href="#pixel-and-retro">Pixel and retro</a></div></nav></div>
- <div id="list" class="wrap">
-<section class="group" id="glass-and-liquid"><h2>Glass and liquid</h2><div class="set a"><article class="card" id="liquid-glass"><div class="media"><img src="shots/liquid-glass.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/liquid-glass/"><h3>Liquid glass</h3><span>Advanced</span></a></article>
-<article class="card" id="gooey-blobs"><div class="media"><img src="shots/gooey-blobs.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/gooey-blobs/"><h3>Gooey blobs</h3><span>Easy</span></a></article>
-<article class="card" id="water-ripples"><div class="media"><img src="shots/water-ripples.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/water-ripples/"><h3>Water ripples</h3><span>Advanced</span></a></article>
-<article class="card" id="lava-lamp"><div class="media"><img src="shots/lava-lamp.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/lava-lamp/"><h3>Lava lamp</h3><span>Advanced</span></a></article></div></section>
-<section class="group" id="backgrounds"><h2>Backgrounds</h2><div class="set d"><article class="card" id="bending-grid"><div class="media"><img src="shots/bending-grid.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/bending-grid/"><h3>Bending grid</h3><span>Advanced</span></a></article>
-<article class="card" id="northern-lights"><div class="media"><img src="shots/northern-lights.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/northern-lights/"><h3>Northern lights</h3><span>Advanced</span></a></article>
-<article class="card" id="topographic-lines"><div class="media"><img src="shots/topographic-lines.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/topographic-lines/"><h3>Topographic lines</h3><span>Advanced</span></a></article>
-<article class="card" id="starfield-warp"><div class="media"><img src="shots/starfield-warp.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/starfield-warp/"><h3>Starfield warp</h3><span>Easy</span></a></article></div></section>
-<section class="group" id="transitions"><h2>Transitions</h2><div class="set b"><article class="card" id="ripple-swap"><div class="media"><img src="shots/ripple-swap.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/ripple-swap/"><h3>Ripple swap</h3><span>Easy</span></a></article>
-<article class="card" id="strip-slices"><div class="media"><img src="shots/strip-slices.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/strip-slices/"><h3>Strip slices</h3><span>Easy</span></a></article>
-<article class="card" id="page-peel"><div class="media"><img src="shots/page-peel.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/page-peel/"><h3>Page peel</h3><span>Advanced</span></a></article>
-<article class="card" id="glitch-cut"><div class="media"><img src="shots/glitch-cut.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/glitch-cut/"><h3>Glitch cut</h3><span>Easy</span></a></article></div></section>
-<section class="group" id="cursor"><h2>Cursor</h2><div class="set c"><article class="card" id="pixel-trail"><div class="media"><img src="shots/pixel-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/pixel-trail/"><h3>Pixel trail</h3><span>Easy</span></a></article>
-<article class="card" id="magnetic-ring"><div class="media"><img src="shots/magnetic-ring.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/magnetic-ring/"><h3>Magnetic ring</h3><span>Easy</span></a></article>
-<article class="card" id="flashlight-reveal"><div class="media"><img src="shots/flashlight-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/flashlight-reveal/"><h3>Flashlight reveal</h3><span>Easy</span></a></article>
-<article class="card" id="smoke-trail"><div class="media"><img src="shots/smoke-trail.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/smoke-trail/"><h3>Smoke trail</h3><span>Advanced</span></a></article></div></section>
-<section class="group" id="text"><h2>Text</h2><div class="set a"><article class="card" id="falling-letters"><div class="media"><img src="shots/falling-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/falling-letters/"><h3>Falling letters</h3><span>Advanced</span></a></article>
-<article class="card" id="scramble-decode"><div class="media"><img src="shots/scramble-decode.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/scramble-decode/"><h3>Scramble decode</h3><span>Easy</span></a></article>
-<article class="card" id="split-flap-board"><div class="media"><img src="shots/split-flap-board.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/split-flap-board/"><h3>Split-flap board</h3><span>Advanced</span></a></article>
-<article class="card" id="dodging-letters"><div class="media"><img src="shots/dodging-letters.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/dodging-letters/"><h3>Dodging letters</h3><span>Easy</span></a></article></div></section>
-<section class="group" id="button-clicks"><h2>Button clicks</h2><div class="set d"><article class="card" id="press-burst"><div class="media"><img src="shots/press-burst.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/press-burst/"><h3>Press burst</h3><span>Easy</span></a></article>
-<article class="card" id="water-fill"><div class="media"><img src="shots/water-fill.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/water-fill/"><h3>Water fill</h3><span>Advanced</span></a></article>
-<article class="card" id="eight-bit-press"><div class="media"><img src="shots/eight-bit-press.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/eight-bit-press/"><h3>8-bit press</h3><span>Easy</span></a></article>
-<article class="card" id="confetti-pop"><div class="media"><img src="shots/confetti-pop.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/confetti-pop/"><h3>Confetti pop</h3><span>Easy</span></a></article></div></section>
-<section class="group" id="scroll"><h2>Scroll</h2><div class="set b"><article class="card" id="blind-reveal"><div class="media"><img src="shots/blind-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/blind-reveal/"><h3>Blind reveal</h3><span>Easy</span></a></article>
-<article class="card" id="zoom-through-word"><div class="media"><img src="shots/zoom-through-word.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/zoom-through-word/"><h3>Zoom through a word</h3><span>Advanced</span></a></article>
-<article class="card" id="stacking-cards"><div class="media"><img src="shots/stacking-cards.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/stacking-cards/"><h3>Stacking cards</h3><span>Easy</span></a></article>
-<article class="card" id="line-draws-itself"><div class="media"><img src="shots/line-draws-itself.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/line-draws-itself/"><h3>Line draws itself</h3><span>Easy</span></a></article></div></section>
-<section class="group" id="cards-and-images"><h2>Cards and images</h2><div class="set c"><article class="card" id="holographic-card"><div class="media"><img src="shots/holographic-card.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/holographic-card/"><h3>Holographic card</h3><span>Easy</span></a></article>
-<article class="card" id="tilt-depth-card"><div class="media"><img src="shots/tilt-depth-card.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/tilt-depth-card/"><h3>3D tilt with light</h3><span>Easy</span></a></article>
-<article class="card" id="magnifying-lens"><div class="media"><img src="shots/magnifying-lens.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/magnifying-lens/"><h3>Magnifying lens</h3><span>Easy</span></a></article>
-<article class="card" id="x-ray-reveal"><div class="media"><img src="shots/x-ray-reveal.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/x-ray-reveal/"><h3>X-ray reveal</h3><span>Easy</span></a></article></div></section>
-<section class="group" id="intro-and-loading"><h2>Intro and loading</h2><div class="set a"><article class="card" id="curtain-opening"><div class="media"><img src="shots/curtain-opening.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/curtain-opening/"><h3>Curtain opening</h3><span>Advanced</span></a></article>
-<article class="card" id="counter-burst"><div class="media"><img src="shots/counter-burst.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/counter-burst/"><h3>Counter burst</h3><span>Advanced</span></a></article>
-<article class="card" id="shape-grow"><div class="media"><img src="shots/shape-grow.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/shape-grow/"><h3>Shape grows into page</h3><span>Easy</span></a></article>
-<article class="card" id="logo-draw"><div class="media"><img src="shots/logo-draw.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/logo-draw/"><h3>Logo draws itself</h3><span>Easy</span></a></article></div></section>
-<section class="group" id="pixel-and-retro"><h2>Pixel and retro</h2><div class="set d"><article class="card" id="live-ascii"><div class="media"><img src="shots/live-ascii.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/live-ascii/"><h3>Live ASCII art</h3><span>Advanced</span></a></article>
-<article class="card" id="pixel-dissolve"><div class="media"><img src="shots/pixel-dissolve.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/pixel-dissolve/"><h3>Pixel dissolve</h3><span>Easy</span></a></article>
-<article class="card" id="old-tv"><div class="media"><img src="shots/old-tv.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/old-tv/"><h3>Old TV screen</h3><span>Advanced</span></a></article>
-<article class="card" id="dithering"><div class="media"><img src="shots/dithering.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div><a href="effects/dithering/"><h3>Dithering</h3><span>Advanced</span></a></article></div></section>
- <p id="none" class="soft" role="status" hidden></p></div>
+
+<style>
+#fx>*{margin-bottom:var(--gap)}
+#stage{width:100%;height:clamp(360px,66vh,760px);border-radius:var(--r)}
+#info{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 40px;align-items:end;padding:clamp(18px,2.4vw,34px) clamp(6px,1.4vw,22px)}#name{font-size:clamp(38px,5.6vw,80px);outline:0}#desc{margin-top:12px;max-width:56ch;font-size:19px}#info>div:last-child{display:flex;gap:8px}
+.panel{background:var(--blue);border-radius:var(--r);padding:clamp(20px,2.4vw,36px)}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:20px clamp(20px,3vw,48px);align-items:end}
+.ctl label{display:grid;gap:8px;font-weight:600}.ctl label span{display:flex;justify-content:space-between}.ctl output{font-weight:400;color:var(--soft)}.ctl>div{display:flex;gap:8px}.ctl .btn:not(.go){background:#000}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--hot) var(--v,50%),#000 var(--v,50%))}input[type=range]::-moz-range-track{height:12px;border-radius:99px;background:#000}input[type=range]::-moz-range-progress{height:12px;border-radius:99px;background:var(--hot)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:99px;background:#fff;transition:width .35s var(--ease)}input[type=range]:active::-webkit-slider-thumb{width:44px}input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:99px;background:#fff}
+input[type=color]{width:100%;height:44px;padding:0;border:0;border-radius:99px;background:none;cursor:pointer;overflow:hidden}input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:99px}input[type=color]::-moz-color-swatch{border:0;border-radius:99px}
+#take{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}#take h2{font-size:clamp(24px,2.4vw,34px)}#take p{margin:8px 0 22px;max-width:44ch}#take .panel>div{display:flex;flex-wrap:wrap;gap:8px}
+.salmon{background:var(--hot);color:var(--dark)}.salmon .soft{color:#4a2030}.salmon .btn{--fill:#fff;--on:var(--dark);background:var(--dark);color:#fff}
+.codes{background:#080b22}.codes>div{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}pre{margin:0;max-height:520px;overflow:auto;font:14px/1.65 ui-monospace,Menlo,Consolas,monospace;tab-size:2}
+@media(max-width:900px){.ctl,#info,#take{grid-template-columns:minmax(0,1fr)}.ctl>div>*{flex:1}#stage{height:56vh}}
+dialog{width:min(480px,calc(100vw - 28px));padding:clamp(24px,5vw,40px);border:0;border-radius:36px;background:var(--blue);color:#fff}dialog::backdrop{background:#000c}dialog[open]{animation:pop .4s var(--ease)}@keyframes pop{from{opacity:0;transform:scale(.94) translateY(16px)}}
+dialog h2{font-size:32px;padding-right:44px}dialog p{margin:12px 0 22px}dialog form{display:grid;gap:14px}dialog label{font-weight:600;display:grid;gap:8px}dialog .field{background:#000}dialog .tick{display:flex;gap:12px;align-items:center;font-weight:400;min-height:44px}.tick input{width:22px;height:22px;flex:none;accent-color:var(--hot)}#say{margin:0;min-height:1.5em;font-size:15px}#shut{position:absolute;right:20px;top:20px;width:44px;height:44px;border:0;border-radius:99px;background:#000;color:#fff;font:400 24px/1 Figtree,sans-serif;cursor:pointer}
+</style>
+<main id="fx" hidden>
+<iframe id="stage" title="Live effect" sandbox="allow-scripts" allow="autoplay"></iframe>
+<div id="info"><div><h1 id="name" tabindex="-1"></h1><p id="desc" class="soft"></p></div><div><a class="btn" id="prev">Previous</a><a class="btn" id="next">Next</a></div></div>
+<div class="panel ctl"><label for="color" id="colorL">Color<input type="color" id="color"></label>
+<label for="speed"><span>Speed <output id="speedO"></output></span><input type="range" id="speed" min="50" max="200" step="10"></label>
+<label for="size"><span>Size <output id="sizeO"></output></span><input type="range" id="size" min="60" max="160" step="10"></label>
+<div><button id="replay" class="btn go">Replay</button><button id="reset" class="btn">Reset</button></div></div>
+<div id="take"><div class="panel"><h2>Copy it</h2><p class="soft">Free, no email. Paste it straight into your site, or give the prompt to your AI tool.</p><div><button id="copyA" class="btn go">Copy all code</button><button id="copyP" class="btn" style="background:#000">Copy AI prompt</button></div></div>
+<div class="panel salmon"><h2>Download it</h2><p class="soft">A zip with a page that already works, plus separate CSS and JavaScript files.</p><div><button id="down" class="btn">Download files</button></div></div></div>
+<div class="panel codes"><div id="tabs" role="group" aria-label="Code language"></div><pre id="code" tabindex="0"></pre></div>
 </main>
-<section id="use"><div><h2>How to use</h2><p>This is a whole effect. Paste it into any page and the button on this screen is yours. Every effect works the same way.</p><pre id="how" tabindex="0">&lt;!-- Made with Mextension: free website effects at mextension.shop --&gt;
-&lt;button class=&quot;confetti-pop&quot;&gt;Place order&lt;/button&gt;
+<dialog id="ask1" aria-labelledby="askT"><button id="shut" aria-label="Close">&times;</button><h2 id="askT">Get the files</h2><p class="soft">Enter your email and the download starts right away. You only do this once.</p>
+<form id="form" novalidate><label for="email">Email<input id="email" class="field" type="email" autocomplete="email" placeholder="you@example.com" required></label><label class="tick" for="news"><input id="news" type="checkbox">Email me when new effects arrive</label><button class="btn go" id="send">Download files</button><p id="say" class="soft" role="status"></p><p class="soft" style="margin:0;font-size:14px">Mextension keeps your email to know who uses the effects. Write to us any time to have it deleted.</p></form></dialog>
 
-&lt;style&gt;
-/* Made with Mextension: free website effects at mextension.shop */
-.confetti-pop {
-  --color: #ff9478;
-  --speed: 1;
-  --size: 1;
-  border: 0;
-  border-radius: 999px;
-  padding: calc(22px * var(--size)) calc(42px * var(--size));
-  background: var(--color);
-  color: #000000;
-  font: 700 calc(22px * var(--size))/1.2 system-ui, sans-serif;
-  cursor: pointer;
-  touch-action: manipulation;
+<style>
+#help{margin-top:clamp(56px,8vw,120px);display:flex;flex-wrap:wrap;gap:26px 40px;align-items:center;justify-content:space-between;padding:clamp(28px,5vw,72px);border-radius:var(--r);background:var(--blue)}#help p{margin-top:14px;max-width:50ch}#mail{overflow-wrap:anywhere;user-select:all}
+footer{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding:34px clamp(6px,1.4vw,22px) 20px}footer svg{height:16px;overflow:visible}footer button{background:none;border:0;padding:12px 0;color:var(--hot);font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+#inbox ul{list-style:none;margin:0 0 20px;padding:0;max-height:46vh;overflow:auto}#inbox li{padding:10px 0;border-bottom:1px solid #ffffff1f;overflow-wrap:anywhere}#inbox small{display:block;color:var(--soft);font-size:14px}
+</style>
+<section id="help" hidden><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p id="mail"></p></div><a class="btn go" id="ask">Ask us to add it</a></section>
+<footer><svg id="foot" aria-hidden="true"></svg><span class="soft">Free to copy and use.</span><button id="mine" hidden></button></footer>
+<dialog id="inbox" aria-label="Your emails"><h2>Your emails</h2><p class="soft">Everyone who downloaded an effect. Only you can see this.</p><ul></ul><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" id="csv">Download list</button><button class="btn" id="shut2" style="background:#000">Close</button></div></dialog>
+
+<script src="pics.js"></script><script src="fx/lib.js"></script><script src="fx/run.js"></script>
+<script src="fx/backgrounds.js"></script><script src="fx/transitions.js"></script><script src="fx/cursor.js"></script><script src="fx/buttons.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+
+/* ---------- The wordmark: one line thickness, and strokes that extend ---------- */
+const H=100,S=18,GAP=13,BASE=56,WORD=[...'MEXTENSION'];
+const draw={
+ M:(l,r)=>`M${l} 91V9L${(l+r)/2} 62L${r} 9V91`,N:(l,r)=>`M${l} 91V9L${r} 91V9`,X:(l,r)=>`M${l} 9L${r} 91M${r} 9L${l} 91`,
+ E:(l,r)=>`M${r} 9H${l}V91H${r}`,T:(l,r)=>`M${l} 9H${r}M${(l+r)/2} 9V91`,I:l=>`M${l} 9V91`,
+ S:(l,r)=>`M${r} 9H${l+20.5}a20.5 20.5 0 0 0 0 41H${r-20.5}a20.5 20.5 0 0 1 0 41H${l}`,
+ O:(l,r)=>{const k=Math.min(41,(r-l)/2);return`M${l+k} 9H${r-k}A${k} 41 0 0 1 ${r-k} 91H${l+k}A${k} 41 0 0 1 ${l+k} 9Z`}};
+const least=WORD.reduce((t,c)=>t+(c==='I'?S:BASE),0)+GAP*9;
+function mark(svg,color='#fff'){svg.innerHTML=`<g fill="none" stroke="${color}" stroke-width="${S}" stroke-linecap="round" stroke-linejoin="round">${WORD.map(()=>'<path/>').join('')}<path stroke="#ff8f70"/><path/></g>`;
+ const p=[...svg.querySelectorAll('path')];
+ return(extra,share)=>{let x=0;WORD.forEach((c,i)=>{const w=c==='I'?S:BASE+extra*share[i],l=x+9,r=x+w-9;p[i].setAttribute('d',draw[c](l,r));if(c==='E')p[i===1?10:11].setAttribute('d',`M${l} 50H${r-(i===1?0:6)}`);x+=w+GAP});svg.setAttribute('viewBox',`0 0 ${x-GAP} ${H}`)}}
+const only=n=>WORD.map((_,i)=>+(i===n));
+for(const i of['mini','foot'])mark($(i))(46,only(1));
+const big=mark($('logo'));let extra=300,at=8,to=1,vel=0,wide=1,raf=0,last=0;
+const paint=()=>{const g=WORD.map((c,i)=>c==='I'?0:Math.exp(-((i-at)**2)/(2*wide**2))),s=g.reduce((a,b)=>a+b)||1;big(extra,g.map(v=>v/s))};
+let still=false;try{still=localStorage.getItem('mx-paused')==='1'}catch{}
+let goalWide=.3;
+function move(ms){const dt=Math.min(.03,(ms-last)/1000||.016);last=ms;vel+=((to-at)*70-vel*13)*dt;at+=vel*dt;wide+=(goalWide-wide)*(1-Math.exp(-dt*6));paint();raf=Math.abs(to-at)+Math.abs(vel)+Math.abs(goalWide-wide)>.006?requestAnimationFrame(move):0}
+const nudge=()=>{if(still){at=to;wide=goalWide;paint()}else if(!raf){last=performance.now();raf=requestAnimationFrame(move)}};
+$('logo').addEventListener('pointermove',e=>{const r=$('logo').getBoundingClientRect();to=(e.clientX-r.left)/r.width*10-.5;goalWide=.75;nudge()});
+$('logo').addEventListener('pointerleave',()=>{to=1;goalWide=.3;nudge()});
+new ResizeObserver(([e])=>{const w=e.contentRect.width;if(!w)return;extra=Math.max(120,(w<600?880:1040)-least);paint()}).observe($('hero'));
+
+/* ---------- Library ---------- */
+const CATS={Backgrounds:'Living scenes to put behind your content. They all react to the pointer.',Transitions:'Ways to get from one picture to the next. Click a preview to run it.',Cursor:'What happens when a visitor moves. Try them with your mouse or finger.',Buttons:'Presses worth pressing twice. Hover, click and hold.'};
+const BIG={Backgrounds:['silk-folds','ember-current'],Transitions:['burn-through','shatter-glass'],Cursor:['ink-smoke','liquid-invert'],Buttons:['paper-plane','black-hole']};
+const slug=c=>c.toLowerCase(),st={q:'',cat:'Backgrounds',v:{}},def=e=>({color:e.color,speed:1,size:1}),find=i=>FX.find(e=>e.id===i);
+let cur;const mode=m=>still?'paused':m;
+/* Previews always play, because seeing them is why people come. The button in the bar stops everything and is remembered. */
+const EMPTY='<style>html{background:#02030f}</style>';
+/* A new frame each time, so previews never add steps to the browser's Back button */
+const fresh=(f,html,ready)=>{const n=f.cloneNode(false);n.classList.remove('ready');n.onload=ready?()=>ready(n):null;n.srcdoc=html;f.replaceWith(n);return n};
+const ARROW='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M5 3.5h7.500v7.500"/></svg>';
+const tile=(e,big,n)=>`<article class="tile${big?' big':''}" style="--n:${n}"><div class="view"><iframe data-id="${e.id}" title="${e.name}, live preview" tabindex="-1" sandbox="allow-scripts"></iframe></div><a href="#${e.id}" aria-label="Get the code for ${e.name}"><span>${e.name}</span><span class="ext"><span>Get code</span>${ARROW}</span></a></article>`;
+const size=v=>{const f=v.firstElementChild,w=v.clientWidth,h=v.clientHeight,k=Math.max(1,480/w);f.style.width=w*k+'px';f.style.height=h*k+'px';f.style.transform=`scale(${1/k})`};
+const on=(v,yes)=>{const f=v.firstElementChild;if(yes&&!f.dataset.on){f.dataset.on=1;size(v);const e=find(f.dataset.id);fresh(f,demo(e,{...def(e),size:e.cat==='Buttons'?1.35:1},mode('card')),n=>n.classList.add('ready'))}else if(!yes&&f.dataset.on){delete f.dataset.on;fresh(f,EMPTY)}};
+let seen,sizes;
+function list(enter){
+ const q=st.q.trim().toLowerCase(),big=q?[]:BIG[st.cat];let l=FX.filter(e=>q?(e.name+' '+e.cat+' '+e.level+' '+e.desc).toLowerCase().includes(q):e.cat===st.cat);
+ if(!q){const a=l.filter(e=>!big.includes(e.id));l=[find(big[0]),...a.slice(0,6),find(big[1]),...a.slice(6)]}
+ $('title').textContent=q?l.length+(l.length===1?' match':' matches'):st.cat;$('about').textContent=q?'':CATS[st.cat];
+ $('grid').className=enter&&!still?'in':'';$('grid').innerHTML=l.map((e,n)=>tile(e,big.includes(e.id),n)).join('');$('none').hidden=l.length>0;
+ seen?.disconnect();sizes?.disconnect();
+ seen=new IntersectionObserver(x=>x.forEach(i=>on(i.target,i.isIntersecting)),{rootMargin:'60px'});sizes=new ResizeObserver(x=>x.forEach(i=>size(i.target)));
+ document.querySelectorAll('.view').forEach(v=>{sizes.observe(v);seen.observe(v)});tabs()}
+/* If the graphics card drops a preview, load it again */
+addEventListener('message',e=>{if(e.data!=='lost')return;const f=[...document.querySelectorAll('.view iframe')].find(f=>f.contentWindow===e.source);if(!f?.dataset.on||(f.dataset.lost=+(f.dataset.lost||0)+1)>4)return;const v=f.parentNode;setTimeout(()=>{const f=v.firstElementChild;if(f?.dataset.on){delete f.dataset.on;on(v,true)}},400)});
+$('q').oninput=e=>{st.q=e.target.value;list()};
+/* The marker behind the active tab extends to the new one, then lets go of the old one */
+$('tabsC').insertAdjacentHTML('beforeend',Object.keys(CATS).map(c=>`<a href="#${slug(c)}">${c}</a>`).join(''));
+let was=null,anim;
+function tabs(){const c=cur?cur.cat:st.q.trim()?null:st.cat,p=$('pill');let a=null;for(const t of $('tabsC').querySelectorAll('a')){const on=t.hash==='#'+(c&&slug(c));t.classList.toggle('on',on);if(on)a=t}
+ if(!a){p.style.opacity=0;was=null;return}const l=a.offsetLeft,w=a.offsetWidth;p.style.opacity=1;p.style.left=l+'px';p.style.width=w+'px';
+ if(was&&was.l!==l&&!still){anim?.cancel();const x=Math.min(l,was.l),r=Math.max(l+w,was.l+was.w);anim=p.animate([{left:was.l+'px',width:was.w+'px'},{left:x+'px',width:r-x+'px',offset:.45},{left:l+'px',width:w+'px'}],{duration:460,easing:'cubic-bezier(.4,0,.2,1)'})}was={l,w}}
+new ResizeObserver(()=>{was=null;tabs()}).observe($('tabsC'));
+
+/* ---------- Effect page ---------- */
+let tab='HTML',timer;
+const code=()=>({HTML:cur.html,CSS:cur.css(st.v[cur.id]),JavaScript:cur.js});
+const RULE={Backgrounds:'It fills a full-height section behind any content and follows the pointer smoothly.',Transitions:'It works on a box that holds any number of images. A click, tap, Enter or Space runs it from the pressed point to the next image and loops; presses are ignored while it runs.',Cursor:'It works inside one section with mouse and touch, and rests when the pointer leaves.',Buttons:'It is a real button element that works with mouse, touch and keyboard.'};
+const prompt=()=>{const o=st.v[cur.id];return`Create a website effect called "${cur.name}" in plain HTML, CSS and JavaScript with no libraries.\n\nWhat it looks like: ${cur.look}.\n\n${RULE[cur.cat]}\n${cur.noColor?'':`Main color: ${o.color}. `}Speed: ${o.speed}x. Size: ${Math.round(o.size*100)}%. Put these in CSS variables so they are easy to change.\n\nKeep it smooth on normal phones, stop drawing while it is off screen, handle resizing, and use a calm version when the device asks for reduced motion.`};
+$('tabs').innerHTML=['HTML','CSS','JavaScript'].map(t=>`<button class="btn small" data-t="${t}">${t}</button>`).join('')+'<button id="copy" class="btn small" style="margin-left:auto"></button>';
+function show(){const o=st.v[cur.id];$('color').value=o.color;$('colorL').hidden=!!cur.noColor;$('speed').value=o.speed*100;$('size').value=o.size*100;for(const i of['speed','size']){const r=$(i);r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%')}$('speedO').textContent=o.speed+'x';$('sizeO').textContent=Math.round(o.size*100)+'%';$('code').textContent=code()[tab];$('copy').textContent='Copy '+tab;for(const b of $('tabs').querySelectorAll('[data-t]'))b.setAttribute('aria-pressed',b.dataset.t===tab)}
+const load=()=>fresh($('stage'),demo(cur,st.v[cur.id],mode('stage')));
+$('tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tab=b.dataset.t;show()}};
+for(const k of['color','speed','size'])$(k).oninput=e=>{st.v[cur.id][k]=k==='color'?e.target.value:e.target.value/100;show();clearTimeout(timer);timer=setTimeout(load,250)};
+$('replay').onclick=()=>still?pause(false):$('stage').contentWindow.postMessage('play','*');
+$('reset').onclick=()=>{st.v[cur.id]=def(cur);show();load()};
+const whole=()=>`${cur.html}\n\n<style>\n${code().CSS}\n</style>\n\n<script>\n${cur.js}\n<\/script>\n`;
+async function copy(b,text){const name=b.id==='copy'?'Copy '+tab:b.dataset.n??=b.textContent;try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{$('code').textContent=text;getSelection().selectAllChildren($('code'));$('code').scrollIntoView({block:'center'});b.textContent='Selected, press Ctrl+C'}setTimeout(()=>{b.textContent=b.id==='copy'?'Copy '+tab:name},1800)}
+$('copy').onclick=()=>copy($('copy'),code()[tab]);$('copyA').onclick=()=>copy($('copyA'),whole());$('copyP').onclick=()=>copy($('copyP'),prompt());
+
+/* ---------- Download: a zip made in the browser ---------- */
+const bytes=t=>new TextEncoder().encode(t);
+const TABLE=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^n>>>1:n>>>1;return n});
+const crc=b=>{let c=-1;for(const v of b)c=TABLE[(c^v)&255]^c>>>8;return~c>>>0};
+function zip(files){const parts=[],index=[];let at=0;const d=new Date(),time=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,date=d.getFullYear()-1980<<9|d.getMonth()+1<<5|d.getDate();
+ const block=f=>{const b=new Uint8Array(f.reduce((t,[,s])=>t+s,0)),v=new DataView(b.buffer);let o=0;for(const[n,s]of f){s===2?v.setUint16(o,n,true):v.setUint32(o,n,true);o+=s}return b};
+ for(const[name,data]of files){const n=bytes(name),c=crc(data),same=[[20,2],[2048,2],[0,2],[time,2],[date,2],[c,4],[data.length,4],[data.length,4],[n.length,2],[0,2]];
+  parts.push(block([[0x04034b50,4],...same]),n,data);index.push(block([[0x02014b50,4],[20,2],...same,[0,2],[0,2],[0,2],[0,4],[at,4]]),n);at+=30+n.length+data.length}
+ const len=index.reduce((t,b)=>t+b.length,0);return new Blob([...parts,...index,block([[0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[len,4],[at,4],[0,2]])],{type:'application/zip'})}
+function pack(){const c=code(),n=cur.id,shots=[...new Set((cur.html+c.CSS+cur.js).match(/photo-\d\.jpg/g)||[])],center=cur.cat==='Buttons'?'\n    body { min-height: 100vh; display: grid; place-items: center; }':'';
+ const f=[[`${n}/index.html`,bytes(`<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>${cur.name}</title>\n  <style>\n    body { margin: 0; background: #02030f; }${center}\n  </style>\n  <link rel="stylesheet" href="style.css">\n</head>\n<body>\n\n${cur.html}\n\n${shots.length?'<script src="demo-photos.js"><\/script>\n':''}<script src="script.js"><\/script>\n</body>\n</html>\n`)],[`${n}/style.css`,bytes(c.CSS+'\n')],[`${n}/script.js`,bytes(cur.js+'\n')],
+ [`${n}/README.txt`,bytes(`${cur.name}, from Mextension\n\n1. Open index.html in your browser to see it working.\n2. To use it on your site, copy the part inside <body> into your page,\n   then add style.css and script.js.\n3. Color, speed and size are at the top of style.css.\n${/photo-\d/.test(cur.html)?'4. Swap the photo files for your own pictures. Keep them on the same website\n   as the page.\n5. demo-photos.js only lets the pictures work when you open index.html straight\n   from your computer. Leave it out of your website.\n':''}\nFree to use in personal and client websites.\n`)]];
+ if(shots.length)f.push([`${n}/demo-photos.js`,bytes(`// Only for opening index.html straight from your computer. Not needed on a website.\nif (location.protocol === 'file:') {\n  const photos = ${JSON.stringify(Object.fromEntries(shots.map(k=>[k,PICS[k[6]-1]])))};\n  document.querySelectorAll('img').forEach(i => { i.src = photos[i.getAttribute('src')] || i.src; });\n}\n`)]);
+ for(const k of shots)f.push([`${n}/${k}`,Uint8Array.from(atob(PICS[k[6]-1].split(',')[1]),c=>c.charCodeAt(0))]);
+ return zip(f)}
+
+/* ---------- Emails ----------
+   On the live website, put the address of your own form handler here. It gets { email, news, effect } as JSON.
+   While this is empty, the preview keeps emails in its own private storage, which only its owner can read. */
+const EMAIL_URL='/api/email';
+const ability=n=>Promise.race([window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null),new Promise(r=>setTimeout(r,8000,null))]);
+let store,saver,known='';const ready=Promise.all([ability('db'),ability('downloads')]).then(([a,b])=>{store=a;saver=b;inbox()});
+try{known=localStorage.getItem('mx-email')||''}catch{}
+async function keep(email,news){
+ if(EMAIL_URL){const r=await fetch(EMAIL_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,news,effect:cur.name})});if(!r.ok)throw 0;return}
+ await ready;if(!store)throw 0;
+ const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes(email)))].slice(0,12).map(b=>b.toString(16).padStart(2,'0')).join(''),d=store.doc('emails/'+id),s=await d.get(),o=s.exists?s.data():{};
+ await d.set({email,news:news||!!o.news,effects:[...new Set([...(o.effects||[]),cur.name])],first:o.first||new Date().toISOString(),last:new Date().toISOString()});inbox()}
+async function save(name,data){await ready;if(saver){await saver.save({filename:name,data});return}const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}
+async function give(tell){try{await save(cur.id+'.zip',pack());tell('Your files are on the way.');return true}catch(e){tell(e?.code==='declined'?'Download cancelled. Press the button to try again.':'The download did not start. Please try again.');return false}}
+const flash=t=>{const b=$('down');b.textContent=t;setTimeout(()=>b.textContent='Download files',2600)};
+$('down').onclick=async()=>{if(!known){$('askT').textContent='Get '+cur.name;$('say').textContent='';$('ask1').showModal();$('email').focus();return}keep(known,false).catch(()=>{});give(flash)};
+$('form').onsubmit=async e=>{e.preventDefault();const m=$('email').value.trim().toLowerCase(),say=t=>$('say').textContent=t;
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){say('That email looks incomplete. Check it and try again.');$('email').focus();return}
+ $('send').disabled=true;say('One moment.');
+ try{await keep(m,$('news').checked)}catch{say('Your email could not be saved, so the download has not started. Please try again.');$('send').disabled=false;return}
+ known=m;try{localStorage.setItem('mx-email',m)}catch{}
+ if(await give(say))setTimeout(()=>$('ask1').close(),1400);$('send').disabled=false};
+$('shut').onclick=()=>$('ask1').close();$('shut2').onclick=()=>$('inbox').close();
+for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+let people=[];
+async function inbox(){if(!store)return;try{const s=await store.collection('emails').limit(1000).get();people=s.docs.map(d=>d.data()).sort((a,b)=>a.last<b.last?1:-1)}catch{return}
+ $('mine').hidden=!people.length;$('mine').textContent=`Your emails (${people.length})`;const u=$('inbox').querySelector('ul');u.textContent='';for(const p of people){const li=document.createElement('li'),s=document.createElement('small');li.textContent=p.email;s.textContent=`${(p.effects||[]).join(', ')}${p.news?'. Wants news':''}`;li.append(s);u.append(li)}}
+$('mine').onclick=()=>$('inbox').showModal();
+$('csv').onclick=()=>{const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};save('mextension-emails.csv',new Blob([['Email','Wants news','Effects','First download','Last download'].map(c).join(',')+'\n'+people.map(p=>[p.email,p.news?'yes':'no',(p.effects||[]).join('; '),p.first,p.last].map(c).join(',')).join('\n')],{type:'text/csv'})).catch(()=>{})};
+
+/* Your public contact: 'mailto:you@example.com' or 'https://...'. The offer above the footer stays hidden while this is empty. */
+const CONTACT='mailto:clydebusinessnarido@gmail.com';
+const contact=()=>{if(!CONTACT)return;const m=CONTACT.startsWith('mailto:');$('ask').href=CONTACT+(m?'?subject='+encodeURIComponent('Add an effect to my site'+(cur?': '+cur.name:'')):'');$('mail').textContent=m?'Or write to '+CONTACT.slice(7):'';$('help').hidden=false};
+
+function pause(v){still=v;try{localStorage.setItem('mx-paused',v?'1':'0')}catch{}mood();list();if(cur)load()}
+const mood=()=>{document.documentElement.classList.toggle('calm',still);$('motion').textContent=still?'Play effects':'Pause effects'};
+$('motion').onclick=()=>pause(!still);mood();
+
+/* ---------- Views: #effect-id opens an effect, #cursor and the like open a category ---------- */
+function route(first){
+ const h=location.hash.slice(1),e=find(h),before=cur,c=Object.keys(CATS).find(c=>slug(c)===h);cur=e;contact();$('home').hidden=!!e;$('fx').hidden=!e;
+ if(e){st.v[e.id]??=def(e);st.cat=e.cat;tab='HTML';$('name').textContent=e.name;$('desc').textContent=e.desc;const l=FX.filter(x=>x.cat===e.cat),n=l.indexOf(e);$('prev').href='#'+l[(n+l.length-1)%l.length].id;$('next').href='#'+l[(n+1)%l.length].id;show();load();tabs();scrollTo({top:0,behavior:'instant'});if(!first)$('name').focus({preventScroll:true});return}
+ if(before)fresh($('stage'),EMPTY);
+ if(c){st.cat=c;st.q=$('q').value=''}list(!!c);
+ if(c)document.querySelector('.head').scrollIntoView({behavior:before||first?'instant':'smooth'});else if(!first)scrollTo({top:0,behavior:before?'instant':'smooth'})}
+addEventListener('hashchange',()=>route());
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();route()}});
+function start(d){if(d?.v){Object.assign(st,d);$('q').value=st.q}route(true);goalWide=.3;to=1;nudge()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>st);hot?.ready?hot.ready(start):start(hot?.data);
 }
-.confetti-pop:focus-visible { outline: 3px solid #fff; outline-offset: 5px; }
-.confetti-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 999;
-}
-&lt;/style&gt;
-
-&lt;script&gt;
-// Made with Mextension: free website effects at mextension.shop
-document.querySelectorAll('.confetti-pop').forEach(btn =&gt; {
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = getComputedStyle(btn);
-  const speed = +css.getPropertyValue('--speed'), size = +css.getPropertyValue('--size');
-  const COLORS = [css.getPropertyValue('--color'), '#ffffff', '#3a49e6', css.getPropertyValue('--color')];
-  const canvas = document.createElement('canvas');
-  canvas.className = 'confetti-canvas';
-  const ctx = canvas.getContext('2d');
-  let papers = [], running = false, last = 0, dpr = 1;
-
-  function fire() {
-    const r = btn.getBoundingClientRect();
-    if (!running) {
-      dpr = Math.min(2, devicePixelRatio);
-      canvas.width = innerWidth * dpr;
-      canvas.height = innerHeight * dpr;
-      document.body.append(canvas);
-    }
-    for (let n = 0; n &lt; 90; n++) {
-      const side = Math.random() - .5;
-      const angle = -Math.PI / 2 + side * 1.9;
-      const push = (420 + Math.random() * 760) * Math.sqrt(size);
-      papers.push({
-        x: r.left + r.width * (.5 + side * .7), y: r.top + r.height * .3,
-        vx: Math.cos(angle) * push, vy: Math.sin(angle) * push,
-        streamer: n % 9 === 0, color: COLORS[n % 4],
-        w: (6 + Math.random() * 7) * size, h: (9 + Math.random() * 8) * size,
-        flip: Math.random() * 7, vflip: 5 + Math.random() * 9,
-        turn: Math.random() * 7, vturn: (Math.random() - .5) * 6, seed: Math.random() * 7
-      });
-    }
-    if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
-  }
-
-  function frame(now) {
-    const dt = Math.min(.032, (now - last) / 1000) * speed;
-    last = now;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    papers = papers.filter(p =&gt; p.y &lt; innerHeight + 60);
-    for (const p of papers) {
-      // Paper leaves fast, is stopped by the air, then flutters
-      const drag = Math.exp(-2.6 * dt);
-      p.vx = p.vx * drag + Math.sin(p.flip * .6 + p.seed) * 190 * dt;
-      p.vy = p.vy * drag + 620 * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-      p.flip += p.vflip * dt;
-      p.turn += p.vturn * dt;
-      const cos = Math.cos(p.turn) * dpr, sin = Math.sin(p.turn) * dpr;
-      ctx.setTransform(cos, sin, -sin, cos, p.x * dpr, p.y * dpr);
-      if (p.streamer) {
-        ctx.strokeStyle = p.color;
-        ctx.lineWidth = 3 * size;
-        ctx.beginPath();
-        for (let k = 0; k &lt;= 14; k++) ctx.lineTo(Math.sin(k * .9 + p.flip) * 6 * size, (k - 7) * 4 * size);
-        ctx.stroke();
-      } else {
-        const face = Math.cos(p.flip);   // turning over makes it look thin, then shows the back
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2 * face, p.w, p.h * face);
-        if (face &lt; 0) {
-          ctx.fillStyle = 'rgba(0, 0, 0, .3)';
-          ctx.fillRect(-p.w / 2, -p.h / 2 * face, p.w, p.h * face);
-        }
-      }
-    }
-    running = papers.length &gt; 0;
-    if (running) requestAnimationFrame(frame);
-    else canvas.remove();
-  }
-
-  btn.addEventListener('click', () =&gt; {
-    if (calm) return;
-    btn.animate({ transform: ['scale(1)', 'scale(1.12, .72)', 'scale(.9, 1.2)', 'scale(1.05, .95)', 'scale(1)'], offset: [0, .25, .5, .75, 1] },
-      { duration: 420 / speed, easing: 'ease-out' });
-    setTimeout(fire, 130 / speed);
-  });
-});
-&lt;/script&gt;</pre><button id="copyHow" class="go">Copy all of it</button></div><div class="media" data-demo="confetti-pop"><img src="shots/confetti-pop.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></div></section>
-<section id="help" class="wrap"><h2>Want one on your site?</h2><p class="soft">Write to us with your website and the effect you like, and we will add it for you. The code stays free either way.</p><a href="mailto:clydebusinessnarido@gmail.com?subject=Add%20an%20effect%20to%20my%20site">clydebusinessnarido@gmail.com</a></section>
-<footer class="wrap"><div><b>Glass and liquid</b><a href="effects/liquid-glass/">Liquid glass</a><a href="effects/gooey-blobs/">Gooey blobs</a><a href="effects/water-ripples/">Water ripples</a><a href="effects/lava-lamp/">Lava lamp</a></div><div><b>Backgrounds</b><a href="effects/bending-grid/">Bending grid</a><a href="effects/northern-lights/">Northern lights</a><a href="effects/topographic-lines/">Topographic lines</a><a href="effects/starfield-warp/">Starfield warp</a></div><div><b>Transitions</b><a href="effects/ripple-swap/">Ripple swap</a><a href="effects/strip-slices/">Strip slices</a><a href="effects/page-peel/">Page peel</a><a href="effects/glitch-cut/">Glitch cut</a></div><div><b>Cursor</b><a href="effects/pixel-trail/">Pixel trail</a><a href="effects/magnetic-ring/">Magnetic ring</a><a href="effects/flashlight-reveal/">Flashlight reveal</a><a href="effects/smoke-trail/">Smoke trail</a></div><div><b>Text</b><a href="effects/falling-letters/">Falling letters</a><a href="effects/scramble-decode/">Scramble decode</a><a href="effects/split-flap-board/">Split-flap board</a><a href="effects/dodging-letters/">Dodging letters</a></div><div><b>Button clicks</b><a href="effects/press-burst/">Press burst</a><a href="effects/water-fill/">Water fill</a><a href="effects/eight-bit-press/">8-bit press</a><a href="effects/confetti-pop/">Confetti pop</a></div><div><b>Scroll</b><a href="effects/blind-reveal/">Blind reveal</a><a href="effects/zoom-through-word/">Zoom through a word</a><a href="effects/stacking-cards/">Stacking cards</a><a href="effects/line-draws-itself/">Line draws itself</a></div><div><b>Cards and images</b><a href="effects/holographic-card/">Holographic card</a><a href="effects/tilt-depth-card/">3D tilt with light</a><a href="effects/magnifying-lens/">Magnifying lens</a><a href="effects/x-ray-reveal/">X-ray reveal</a></div><div><b>Intro and loading</b><a href="effects/curtain-opening/">Curtain opening</a><a href="effects/counter-burst/">Counter burst</a><a href="effects/shape-grow/">Shape grows into page</a><a href="effects/logo-draw/">Logo draws itself</a></div><div><b>Pixel and retro</b><a href="effects/live-ascii/">Live ASCII art</a><a href="effects/pixel-dissolve/">Pixel dissolve</a><a href="effects/old-tv/">Old TV screen</a><a href="effects/dithering/">Dithering</a></div><p>Mextension. Every effect is free to copy and use.</p></footer>
+/* mextension.shop redirected elsewhere for a day, and browsers remember that. Ask for the homepage once more, so they forget it. */
+try{if(!localStorage.getItem('mx-fresh'))fetch('/',{cache:'reload'}).then(r=>{if(r.ok)localStorage.setItem('mx-fresh','1')}).catch(()=>{})}catch{}
+</script>
 </body></html>
