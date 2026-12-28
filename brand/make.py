@@ -35,10 +35,12 @@ vb = f'0 {r(top)} {r(x)} {r(H)}'
 (here / 'logo.svg').write_text(svg(vb, word('#fff', '#ff9478')))
 (here / 'logo-on-light.svg').write_text(svg(vb, word('#000', '#ff9478')))
 (here / 'logo-inline.svg').write_text(svg(vb, word('currentColor', '#ff9478'), f' aria-hidden="true" style="--from:{r(barx)}px"').strip())
-def icon(size, w, bar, round_=0):
-    a, m, c, _ = ess((size - w) / 2, (size - 5 * bar) / 2, bar, bar, w * .25, w * .5, w * .25)
-    # keep curves inside the white ends
-    return svg(f'0 0 {size} {size}', f'<rect width="{size}" height="{size}" rx="{round_}"/><path fill="#fff" d="{a}{c}"/><path fill="#ff9478" d="{m}"/>')
-(here / 'icon.svg').write_text(icon(64, 52, 8, 12))       # browser tab: fuller, on the pixel grid
-(here / 'profile.svg').write_text(icon(1000, 640, 64))    # fits inside a round crop
+def icon(size, k, round_=0):               # the M: white, with its right leg cut into the three bars. Drawn on a 52 by 40 grid.
+    X, Y = (size - 52 * k) / 2, (size - 40 * k) / 2
+    pt = lambda x, y: f'{r(X + x * k)} {r(Y + y * k)}'
+    white = 'M' + 'L'.join(pt(*p) for p in ((0, 0), (12, 0), (26, 19.5), (40, 0), (40, 16.5), (26, 36), (12, 16.5), (12, 40), (0, 40))) + 'Z'
+    bars = ''.join('M' + 'L'.join(pt(*p) for p in ((40, y), (52, y), (52, y + 12), (40, y + 12))) + 'Z' for y in (0, 14, 28))
+    return svg(f'0 0 {size} {size}', f'<rect width="{size}" height="{size}" rx="{round_}"/><path fill="#fff" d="{white}"/><path fill="#ff9478" d="{bars}"/>')
+(here / 'icon.svg').write_text(icon(64, 1, 12))        # browser tab: on the pixel grid
+(here / 'profile.svg').write_text(icon(1000, 12.5))    # fits inside a round crop
 print('viewBox', vb, 'x-height', r(XH), 'bar', r(b), 'gap', r(g))
