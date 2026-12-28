@@ -16,32 +16,12 @@ const frame=(e,o,mode)=>{const f=document.createElement('iframe');f.title=e.name
  if(mode==='card'&&e.scroll){f.tabIndex=-1;f.style.pointerEvents='none'}
  f.onload=()=>f.classList.add('on');f.srcdoc=doc(e,o,mode);return f};
 
-/* Set by the homepage */
-let onPull=()=>{};const live=new Set();
-/* Elastic page: edges sag, cards stretch and letters lag with scroll speed. One loop, asleep when nothing moves. */
-const edges=[...document.querySelectorAll('.edge')].map(el=>{el.innerHTML='<path/><path/>';const[a,b]=el.children;a.style.fill=el.dataset.over;b.style.fill=el.dataset.under;return{el,a,b,s:0,v:0,x:.5,on:false}});
-const eo=new IntersectionObserver(x=>x.forEach(e=>{edges.find(o=>o.el===e.target).on=e.isIntersecting}),{rootMargin:'120px'});edges.forEach(e=>eo.observe(e.el));
-let ey=scrollY,ev=0,es=0,esv=0,eraf=0,elast=0;
-function elastic(now){
- const dt=Math.min(.034,(now-elast)/1000||.016);elast=now;
- const v=(scrollY-ey)/dt;ey=scrollY;ev+=(Math.max(-4000,Math.min(4000,v))-ev)*Math.min(1,dt*14);
- esv+=((ev/4000-es)*170-esv*17)*dt;es+=esv*dt;
- let busy=Math.abs(ev)>4||Math.abs(es)>.0008||Math.abs(esv)>.004;
- const k=busy?Math.min(.09,Math.abs(es)*.11):0;
- for(const c of live)c.style.transform=k>.0006?`scale(${1-k*.3},${1+k})`:'';
- for(const e of edges){if(!e.on)continue;
-  e.v+=((-es*95-e.s)*150-e.v*7)*dt;e.s+=e.v*dt;if(Math.abs(e.s)+Math.abs(e.v)>.3)busy=true;else e.s=e.v=0;
-  const w=innerWidth,d=`M0 100C${w*e.x*.55} 100 ${w*(e.x-.12)} ${100+e.s*1.35} ${w*e.x} ${100+e.s*1.35}S${w*(1-(1-e.x)*.55)} 100 ${w} 100Z`;
-  e.a.setAttribute('d',e.s>0?d:'');e.b.setAttribute('d',e.s<0?d:'')}
- eraf=busy?requestAnimationFrame(elastic):0}
-const nudge=()=>{if(!eraf&&!still){elast=performance.now();ey=scrollY;eraf=requestAnimationFrame(elastic)}};
-let sy=scrollY;
-addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(still)return;if(scrollY<innerHeight)onPull(Math.max(-60,Math.min(60,d))*-46);if(!eraf){elast=performance.now()-16;ey=scrollY-d;eraf=requestAnimationFrame(elastic)}},{passive:true});
-addEventListener('pointermove',e=>{if(still||e.pointerType==='touch')return;for(const o of edges){if(!o.on)continue;const y=o.el.getBoundingClientRect().top+100;
- if((o.py-y)*(e.clientY-y)<0){o.x=Math.max(.12,Math.min(.88,e.clientX/innerWidth));o.v+=Math.max(-900,Math.min(900,(e.clientY-o.py)*22));nudge()}o.py=e.clientY}},{passive:true});
-/* Titles open up sideways the first time they are seen */
-const to=new IntersectionObserver(x=>x.forEach(e=>{if(!e.isIntersecting)return;to.unobserve(e.target);if(!still)e.target.animate({fontStretch:['50%','135%','110%'],opacity:[0,1,1]},{duration:1000,easing:'cubic-bezier(.2,.8,.2,1)'})}),{threshold:.4});
+/* Titles widen into place the first time they are seen. No bounce. */
+const to=new IntersectionObserver(x=>x.forEach(e=>{if(!e.isIntersecting)return;to.unobserve(e.target);if(!still)e.target.animate({fontStretch:['60%','125%'],opacity:[0,1]},{duration:700,easing:'cubic-bezier(.16,1,.3,1)'})}),{threshold:.4});
 document.querySelectorAll('h2').forEach(h=>to.observe(h));
+/* The bar on top marks the part of the page you are in */
+{const links=[...document.querySelectorAll('#nav nav a[href^="#"]')],mark=()=>{let on;for(const a of links){const t=$(a.hash.slice(1));if(t&&t.getBoundingClientRect().top<innerHeight*.45)on=a}for(const a of links)a===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')};let w=0;
+ addEventListener('scroll',()=>{w||=requestAnimationFrame(()=>{w=0;mark()})},{passive:true});mark()}
 /* One effect: live demo, controls and code. The page already holds the standard code; this keeps it in step with the controls. */
 const cur=EFFECTS.find(e=>e.id===$('fx').dataset.id),def=()=>({color:cur.color,speed:1,size:1});
 let o=def(),tab='HTML',timer;
