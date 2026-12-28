@@ -4,6 +4,7 @@
 
 - `public/` is the website: `index.html` (the page), `pics.js` (demo pictures) and `fx/` (the effects).
 - `worker/index.js` is the server part. It answers `/api/email` (saves an email before a download) and `/admin` (the private list).
+- `worker/summary.js` sends the owner one email a day about new people, only when there are any. The time is in `wrangler.toml`.
 - `worker/schema.sql` describes the private database. Emails are never stored in this repository.
 - `brand/` holds logo files.
 

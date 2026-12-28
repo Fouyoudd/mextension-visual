@@ -12,3 +12,11 @@ run_worker_first = ["/api/*", "/admin", "/admin/*"]
 binding = "DB"
 database_name = "mextension-emails"
 database_id = "94e218ff-6305-4e15-8aed-e182ea503043"
+
+# The daily summary email. 23:47 UTC is 7:47 in the morning in the Philippines.
+[triggers]
+crons = ["47 23 * * *"]
+
+[[send_email]]
+name = "MAIL"
+destination_address = "clydebusinessnarido@gmail.com"

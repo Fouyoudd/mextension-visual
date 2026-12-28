@@ -1,5 +1,6 @@
 /* The server part of mextension.shop. It only answers /api/email and /admin; every other address is a plain file.
    Nothing secret is written here. The admin password is stored in the database as a slow hash. */
+import{sendSummary}from'./summary.js';
 const EFFECTS=new Set(["Silk folds","Polar lights","Living map","Gravity well","Star warp","Mercury","Rainy window","Dot ocean","Ember current","Pool light","Shockwave","Burn through","Page curl","Melt down","Shattered glass","Signal loss","Turning columns","Whirlpool","Hyper zoom","Light smear","Ink smoke","Satin ribbon","Magnetic ring","Night torch","Welding sparks","Liquid invert","Photo trail","Tesla touch","Compass field","Sand picture","Water tank","Confetti cannon","Jelly body","Break and mend","Neon sign","Hold to launch","Send and check","Paper plane","Chunky key","Black hole"]);
 const MIN=60,HOUR=60*MIN,ROUNDS=20000,LONG=12;
 const now=()=>Math.floor(Date.now()/1000),bytes=t=>new TextEncoder().encode(t);
@@ -96,7 +97,9 @@ async function admin(request,url,db){
 <div class="row"><a class="btn" href="/admin/emails.csv">Download CSV</a><form method="post" action="/admin/logout"><button class="dim">Sign out</button></form></div>
 <ul>${results.map(p=>`<li><b>${esc(p.email)}</b><small>${esc(p.effects||'')}<br>${p.news?'Wants news. ':''}First ${day(p.first)}, last ${day(p.last)}</small><details><summary>Delete</summary><form method="post" action="/admin/delete"><input type="hidden" name="email" value="${esc(p.email)}"><button class="dim">Yes, delete</button></form></details></li>`).join('')||'<li><small>Nobody yet. New emails appear here right after a download.</small></li>'}</ul></main>`)}
 
-export default{async fetch(request,env){
+export default{
+ scheduled(event,env,ctx){ctx.waitUntil(sendSummary(env))},
+ async fetch(request,env){
  const url=new URL(request.url),api=url.pathname==='/api/email',private_=url.pathname==='/admin'||url.pathname.startsWith('/admin/');
  if(!api&&!private_)return url.pathname.startsWith('/api/')?reply(404,{error:'Not found.'}):env.ASSETS.fetch(request);
  try{return api?await saveEmail(request,url,env.DB):await admin(request,url,env.DB)}
