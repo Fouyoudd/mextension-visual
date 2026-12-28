@@ -20,6 +20,11 @@ For a new effect, take its picture, then build:
 node shots.mjs effect-id
 ```
 
-## Going live on Cloudflare Pages
+## Hosting
 
-Connect this repository and use build command `node build.mjs` and output folder `public`.
+Live at https://mextension.shop: a Cloudflare Worker with static assets named `mextension-effects`, which serves `public/`.
+The test copy is the Cloudflare Pages project `mextension-test`. Build it with its own address:
+
+```bash
+SITE=https://mextension-test.pages.dev node build.mjs
+```
