@@ -28,3 +28,9 @@ The test copy is the Cloudflare Pages project `mextension-test`. Build it with i
 ```bash
 SITE=https://mextension-test.pages.dev node build.mjs
 ```
+
+After updating the live site, tell Bing and other IndexNow search engines what changed:
+
+```bash
+node indexnow.mjs
+```
