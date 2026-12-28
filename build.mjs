@@ -16,8 +16,10 @@ const NOUN={'Button clicks':'button click effect','Transitions':'page transition
 
 // Assets get a version from their content, so browsers can keep them for a year
 const bundle={'style.css':src('style.css'),'effects.js':src('effects.js'),'home.js':src('common.js')+src('hero.js')+src('home.js'),'effect.js':src('common.js')+src('effect.js')};
+// The version is part of the file name, so a visitor who arrives during an update never keeps a mix of old and new
 const v={};
-for(const[n,t]of Object.entries(bundle)){v[n]=createHash('sha256').update(t).digest('hex').slice(0,8);out('assets/'+n,t)}
+fs.rmSync(new URL('public/assets',import.meta.url),{recursive:true,force:true});
+for(const[n,t]of Object.entries(bundle)){v[n]=n.replace('.',`.${createHash('sha256').update(t).digest('hex').slice(0,8)}.`);out('assets/'+v[n],t)}
 out('assets/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1590"/><path d="M15 47V19l17 19 17-19v28" fill="none" stroke="#ff9478" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>');
 
 const slug=c=>c.toLowerCase().replace(/ /g,'-');
@@ -35,11 +37,11 @@ const page=({title,desc,path,img,base,script,body,ld,expect=''})=>`<!DOCTYPE htm
 <link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="${base}assets/style.css?v=${v['style.css']}">${expect}
+<link rel="stylesheet" href="${base}assets/${v['style.css']}">${expect}
 <script>
 ${src('transition.js')}</script>
-<script defer src="${base}assets/effects.js?v=${v['effects.js']}"></script>
-<script defer src="${base}assets/${script}?v=${v[script]}"></script>
+<script defer src="${base}assets/${v['effects.js']}"></script>
+<script defer src="${base}assets/${v[script]}"></script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,'\\u003c')}</script>
 </head><body>
 ${nav(base,script==='home.js')}
