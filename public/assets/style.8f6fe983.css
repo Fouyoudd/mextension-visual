@@ -15,14 +15,15 @@ select,input[type=search]{font:16px Figtree,sans-serif;min-height:44px;padding:0
 
 /* Bar on top, on every page */
 #nav{position:sticky;top:0;z-index:20;background:#000;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;height:60px;view-transition-name:nav}
-#nav>a{display:flex;font:700 20px Figtree,sans-serif;letter-spacing:-.03em;text-decoration:none}
+#nav>a{display:flex;align-items:center;height:100%}
 /* The logo does what the big name does: it extends */
-#nav>a i{width:20px;height:3px;margin-top:9.5px;background:var(--hot);transition:width .4s var(--cut)}#nav>a:hover i{width:38px}
+#nav svg{width:160px;overflow:visible}#nav svg .b,#nav svg .c{transition:transform .4s var(--cut)}#nav svg .b{transform-origin:var(--from) 0}
+@media(hover:hover){#nav>a:hover .b{transform:scaleX(1.5)}#nav>a:hover .c{transform:translateX(75px)}}
 #nav nav{display:flex;height:100%;gap:clamp(14px,2.6vw,36px)}
 #nav nav a{position:relative;display:flex;align-items:center;text-decoration:none;font-weight:500;white-space:nowrap}
 #nav nav a::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--hot);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--cut)}
 #nav nav a:hover::after,#nav nav a[aria-current]::after{transform:none}
-@media(max-width:480px){#nav{gap:10px}#nav>a{font-size:17px}#nav>a i{width:10px;height:2.5px;margin-top:8px}#nav nav a{font-size:15px}}
+@media(max-width:480px){#nav{gap:10px}#nav svg{width:116px}#nav nav a{font-size:15px}}
 
 /* First screen */
 .hero{position:relative;height:calc(100svh - 60px);min-height:480px;max-height:1000px;overflow:hidden}

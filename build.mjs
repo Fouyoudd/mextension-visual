@@ -20,10 +20,12 @@ const bundle={'style.css':src('style.css'),'effects.js':src('effects.js'),'home.
 const v={};
 fs.rmSync(new URL('public/assets',import.meta.url),{recursive:true,force:true});
 for(const[n,t]of Object.entries(bundle)){v[n]=n.replace('.',`.${createHash('sha256').update(t).digest('hex').slice(0,8)}.`);out('assets/'+v[n],t)}
-out('assets/icon.svg','<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b1590"/><path d="M12 47V18l10 15 10-15v29" fill="none" stroke="#fff" stroke-width="7"/><path d="M39 21.5h17" stroke="#ff9478" stroke-width="7"/></svg>');
+const brand=n=>new URL('brand/'+n,import.meta.url),logo=fs.readFileSync(brand('logo-inline.svg'),'utf8');
+fs.copyFileSync(brand('icon.svg'),new URL('public/assets/icon.svg',import.meta.url));
+fs.copyFileSync(brand('touch.png'),new URL('public/assets/touch.png',import.meta.url));
 
 const slug=c=>c.toLowerCase().replace(/ /g,'-');
-const nav=(base,home)=>{const u=home?'':base;return`<header id="nav" class="wrap"><a href="${home?'#top':base}" aria-label="Mextension, home">Mex<i></i>tension</a><nav aria-label="Main"><a href="${home?'#effects':`${base}#effects`}"${home?'':' data-back'}>Effects</a><a href="${u}#use">How to use</a><a href="#help">Get help</a></nav></header>`};
+const nav=(base,home)=>{const u=home?'':base;return`<header id="nav" class="wrap"><a href="${home?'#top':base}" aria-label="Mextension, home">${logo}</a><nav aria-label="Main"><a href="${home?'#effects':`${base}#effects`}"${home?'':' data-back'}>Effects</a><a href="${u}#use">How to use</a><a href="#help">Get help</a></nav></header>`};
 const page=({title,desc,path,img,base,script,body,ld,expect=''})=>`<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -34,7 +36,7 @@ const page=({title,desc,path,img,base,script,body,ld,expect=''})=>`<!DOCTYPE htm
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${path}"><meta property="og:image" content="${SITE}/shots/${img}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0b1590">
-<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="${base}assets/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${base}assets/touch.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="${base}assets/${v['style.css']}">${expect}

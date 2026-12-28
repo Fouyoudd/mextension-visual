@@ -5,6 +5,7 @@
 - `public/` is the finished website. Upload this folder to go live.
 - `src/effects.js` holds every effect. Add an entry to `EFFECTS` to add one.
 - `build.mjs` makes `public/` from `src/`.
+- `brand/` holds the logo files. `brand/make.py` draws them.
 - `shots.mjs` takes the preview pictures (needs Playwright).
 
 After a change:
