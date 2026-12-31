@@ -107,11 +107,11 @@ dialog h2{font-size:32px;padding-right:44px}dialog p{margin:12px 0 22px}dialog f
 
 <style>
 #help{margin-top:clamp(56px,8vw,120px);display:flex;flex-wrap:wrap;gap:26px 40px;align-items:center;justify-content:space-between;padding:clamp(28px,5vw,72px);border-radius:var(--r);background:var(--blue)}#help p{margin-top:14px;max-width:50ch}#mail{overflow-wrap:anywhere;user-select:all}
-footer{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding:34px clamp(6px,1.4vw,22px) 20px}footer svg{height:16px;overflow:visible}footer button{background:none;border:0;padding:12px 0;color:var(--hot);font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
+footer{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;padding:34px clamp(6px,1.4vw,22px) 20px}footer svg{height:16px;overflow:visible}footer a{display:inline-block;padding:10px 0;color:var(--hot);font-weight:600;text-decoration:underline;text-underline-offset:5px}footer button{background:none;border:0;padding:12px 0;color:var(--hot);font:600 16px Figtree,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:5px}
 #inbox ul{list-style:none;margin:0 0 20px;padding:0;max-height:46vh;overflow:auto}#inbox li{padding:10px 0;border-bottom:1px solid #ffffff1f;overflow-wrap:anywhere}#inbox small{display:block;color:var(--soft);font-size:14px}
 </style>
 <section id="help" hidden><div><h2>Want this on your site?</h2><p class="soft">Tell us which effect you like and we will add it for you. The code stays free either way.</p><p id="mail"></p></div><a class="btn go" id="ask">Ask us to add it</a></section>
-<footer><svg id="foot" aria-hidden="true"></svg><span class="soft">Free to copy and use.</span><button id="mine" hidden></button></footer>
+<footer><svg id="foot" aria-hidden="true"></svg><span class="soft">Free to copy and use.</span><span class="soft">Looking for real estate websites? That is now <a href="https://bahaysite.com/">BahaySite</a></span><button id="mine" hidden></button></footer>
 <dialog id="inbox" aria-label="Your emails"><h2>Your emails</h2><p class="soft">Everyone who downloaded an effect. Only you can see this.</p><ul></ul><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn go" id="csv">Download list</button><button class="btn" id="shut2" style="background:#000">Close</button></div></dialog>
 
 <script src="pics.js"></script><script src="fx/lib.js"></script><script src="fx/run.js"></script>
